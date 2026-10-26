@@ -1,0 +1,39 @@
+
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "Top down camera", menuName = "Camera Data/Top Down Camera")]
+public class TopDownCamera : CameraData
+{
+    public float angle;
+    public Vector3 offset = new Vector3( 0f, 16f, -10f );
+    private Quaternion rotationEuler;
+    private Vector3 currentVelocity;
+    // on init
+    public override void onStart(Camera camera, Transform target, InputBroker input = null)
+    {
+        base.onStart(camera, target);
+        rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
+        camera.transform.rotation = rotationEuler;
+        currentVelocity = Vector3.zero;
+    }
+
+    public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
+    {
+        base.onLateUpdate(camera, target, dt);
+        Vector3 desiredPos = target.position + offset;
+        camera.transform.position = Vector3.SmoothDamp(camera.transform.position, desiredPos, ref currentVelocity, lerpValue);
+
+        Ray ray = camera.ScreenPointToRay(input.getMousePos());
+        Plane plane = new Plane(Vector3.up, new Vector3(0f, target.position.y, 0f));
+        if(plane.Raycast(ray, out float enterDist ))
+        {
+            Vector3 worldHitPoint = ray.GetPoint(enterDist);
+            orientationProvider.updateOrientation(worldHitPoint, target.transform.position);
+        }
+    }
+
+    public override void onExit()
+    {
+        base.onExit();
+    }
+}
