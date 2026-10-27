@@ -48,6 +48,9 @@ public class LocomotionController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (tags.has("state.movement_locked"))
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+
         move(1);
     }
     public void jump()

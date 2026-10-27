@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopDownCamera
   orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
   type: 0
-  lerpValue: 0.4
+  lerpValue: 0.35
   fov: 0
   angle: 55
   offset: {x: 0, y: 16, z: -10}

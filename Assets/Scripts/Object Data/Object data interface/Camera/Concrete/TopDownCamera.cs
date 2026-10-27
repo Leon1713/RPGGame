@@ -12,9 +12,11 @@ public class TopDownCamera : CameraData
     public override void onStart(Camera camera, Transform target, InputBroker input = null)
     {
         base.onStart(camera, target);
+        Vector3 desiredPos = target.position + offset;
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
         camera.transform.rotation = rotationEuler;
         currentVelocity = Vector3.zero;
+        camera.transform.position = desiredPos;
     }
 
     public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
@@ -22,6 +24,8 @@ public class TopDownCamera : CameraData
         base.onLateUpdate(camera, target, dt);
         Vector3 desiredPos = target.position + offset;
         camera.transform.position = Vector3.SmoothDamp(camera.transform.position, desiredPos, ref currentVelocity, lerpValue);
+        rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
+        camera.transform.rotation = rotationEuler;
 
         Ray ray = camera.ScreenPointToRay(input.getMousePos());
         Plane plane = new Plane(Vector3.up, new Vector3(0f, target.position.y, 0f));
