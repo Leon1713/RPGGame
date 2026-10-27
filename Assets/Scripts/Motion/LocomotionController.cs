@@ -35,11 +35,19 @@ public class LocomotionController : MonoBehaviour
         Vector3 targetVel = (tags.has("state.movement_locked")) ? Vector3.zero : moveDir * data.maxSpeed;
         Vector3 currentHorizontalVel = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
 
+        // prevents sliding
+        if (targetVel.sqrMagnitude < 0.01f && currentHorizontalVel.sqrMagnitude < 0.01f)
+        {
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            return;
+        }
+
         targetVel = Vector3.Lerp(currentHorizontalVel, targetVel, lerpAmount);
 
         // XZ Axis calculation
         Vector3 VelDif = targetVel - currentHorizontalVel;
         float accelRate = ((targetVel.sqrMagnitude) > 0.01f) ? data.acceleration : data.deceleration;
+ 
         float forceMag = VelDif.magnitude * accelRate;
         Vector3 result = VelDif.normalized * forceMag;
 

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Player
   m_EditorClassIdentifier: Assembly-CSharp::LocomotionData
   maxSpeed: 8
-  acceleration: 15
-  deceleration: 12
+  acceleration: 22
+  deceleration: 19
   drag: 1
   jumpForce: 4
   lastJumpBufferTime: 0.2
