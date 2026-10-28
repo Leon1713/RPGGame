@@ -1,0 +1,38 @@
+using System.Collections.Generic;
+using UnityEngine;
+/// <summary>
+/// Base class for all abilities
+/// Provide basic method to manage an ability lifecycle
+/// </summary>
+[CreateAssetMenu(fileName = "AbilitySO", menuName = "Scriptable Objects/AbilitySO")]
+public class AbilitySO : ScriptableObject
+{
+    public string abilityName;
+    public List<string> tagsAddedOnActivate; // tags that will be added on ability activation
+    public List<string> requiredTags; // tags that must be present for ability to activate
+    public List<string> interuptIfPresentTags; // tags that will cancel the ability if added
+    public List<string> blockingTags; // tags that must not be present to activate ability
+
+    public float m_CoolDown;
+    public float m_Duration;
+
+    public virtual void onActivate(abilityPayload payload) { } // when the ability just start
+    public virtual void onTick(abilityPayload payload, float dt) {
+        
+    } // runs every frame
+    public virtual void onPhysicsTick(abilityPayload payload, float fixedDt) { } // runs in fixedUpdate
+    public virtual void onDeactivate(abilityPayload payload) { } // run everytime ability ends or cancelled
+
+    public bool canActivate(TagSystem tags)
+    {
+        if(!tags.hasAll(requiredTags) || tags.hasAny(blockingTags) ||tags.hasAny(interuptIfPresentTags))
+        {
+            return false;
+        }
+        return true;
+    }
+    public bool canInterupt(TagSystem tags)
+    {
+        return tags.hasAll(interuptIfPresentTags);
+    }
+}
