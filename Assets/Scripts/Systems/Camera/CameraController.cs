@@ -38,6 +38,13 @@ public class CameraController : MonoBehaviour
             return;
         activeCam.onLateUpdate(mainCamera, player, Time.deltaTime, inputBroker);
     }
+
+    private void FixedUpdate()
+    {
+        if (!activeCam)
+            return;
+        activeCam.onFixedUpdate(mainCamera, player, Time.fixedDeltaTime, inputBroker);
+    }
     public void switchCamera(int index)
     {
         if(ListExtensions.TryGetAtIndex<CameraData>(cameras,index, out CameraData active))

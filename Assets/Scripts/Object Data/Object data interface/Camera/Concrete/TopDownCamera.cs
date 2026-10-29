@@ -22,6 +22,12 @@ public class TopDownCamera : CameraData
     public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
     {
         base.onLateUpdate(camera, target, dt);
+        
+    }
+
+    public override void onFixedUpdate(Camera camera, Transform target, float fixedDt, InputBroker input = null)
+    {
+        base.onFixedUpdate(camera, target, fixedDt, input);
         Vector3 desiredPos = target.position + offset;
         camera.transform.position = Vector3.SmoothDamp(camera.transform.position, desiredPos, ref currentVelocity, lerpValue);
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
@@ -29,7 +35,7 @@ public class TopDownCamera : CameraData
 
         Ray ray = camera.ScreenPointToRay(input.getMousePos());
         Plane plane = new Plane(Vector3.up, new Vector3(0f, target.position.y, 0f));
-        if(plane.Raycast(ray, out float enterDist ))
+        if (plane.Raycast(ray, out float enterDist))
         {
             Vector3 worldHitPoint = ray.GetPoint(enterDist);
             orientationProvider.updateOrientation(worldHitPoint, target.transform.position);
