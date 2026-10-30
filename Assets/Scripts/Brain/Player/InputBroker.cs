@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(InputHandler))]
 public class InputBroker : MonoBehaviour
@@ -7,6 +8,8 @@ public class InputBroker : MonoBehaviour
     GameObject player;
     public CameraController camController;
     OrientationController orientationController;
+
+    AbilitySystem abilitySystem = null;
     Vector2 mousePos;
     InputHandler input;
     Vector3 moveDir;
@@ -17,6 +20,7 @@ public class InputBroker : MonoBehaviour
         camController = player.GetComponent<CameraController>();
         input = player.GetComponent<InputHandler>();
         locomotionController = player.GetComponent<LocomotionController>();
+        abilitySystem = player.GetComponent<AbilitySystem>();
         orientationController = player.GetComponent<OrientationController>();
 
 
@@ -28,6 +32,11 @@ public class InputBroker : MonoBehaviour
         mousePos = input.getMousePos();
         moveDir = Vector3.right * input.getMovementInput().x + Vector3.forward * input.getMovementInput().y;
         locomotionController.setMoveDir(moveDir);
+
+        if (InputSystem.actions["Player/Jump"].WasPressedThisFrame())
+        {
+            abilitySystem.onInputPressed(AbilityInput.Jump);
+        }
     }
 
     public Vector2 getMousePos()

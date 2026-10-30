@@ -1,0 +1,33 @@
+using UnityEngine;
+
+public static class GameplayTags
+{
+    public static class State
+    {
+        public const string grounded = "state.grounded";
+        public const string hit = "state.hit";
+    }
+    public static class Locked
+    {
+        public const string movementLock = "lock.movement";
+        public const string jumpLock = "lock.Jump";
+    }
+    public static class Counter
+    {
+        public const string countAirJump = "count.air_jump";
+    }
+    public static class Element
+    {
+        public const string none = "element.none";
+        public const string fire = "element.fire";
+        public const string frost = "element.frost";
+        public const string thunder = "element.thunder";
+    }
+
+    public static class StatusEffect
+    {
+        public const string burning = "status.burn";
+        public const string frozen = "status.froze";
+        public const string stunned = "status.stunned";
+    }
+}

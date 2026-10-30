@@ -15,11 +15,11 @@ public class AbilitySystem : MonoBehaviour
         public AbilitySO data;
         public bool isActive = false;
         public float coolDownTimer = 0; // <= 0 means cooldown finished > 0 still cooling
-        public float durationTimer = 0; // <= 0 means ability is done, > 0 ability is still undergoing
+        public float durationTimer = 0; // <= 0 means ability is done, > 0 ability is still undergoing,  -1 means inf
 
         public void updateTimers()
         {
-            if(isActive)
+            if(isActive && durationTimer > -1) // countdown duration only when duration not inf
             durationTimer -= Time.deltaTime;
 
             coolDownTimer -= Time.deltaTime;
@@ -31,25 +31,23 @@ public class AbilitySystem : MonoBehaviour
         }
         public bool isDurationDone()
         {
-            return durationTimer <= 0;
+            return durationTimer <= 0 && durationTimer > -1;
         }
-
         public AbilityRuntime(AbilitySO data)
         {
             this.data = data;
         }
-
     }
     public GameObject rootEntity;
     public List<AbilitySO> abilities;
     public Dictionary<string, AbilityRuntime> runtimes = new Dictionary<string, AbilityRuntime>();
-    abilityPayload payload = null;
+    AbilityPayload payload = null;
 
     TagSystem tags; // strings that are used to manage state.
 
     public void init()
     {
-        payload = new abilityPayload(rootEntity, rootEntity.GetComponent<LocomotionController>(), tags);
+        payload = new AbilityPayload(rootEntity,tags);
 
         if (abilities.Count > 0)
         {
@@ -60,29 +58,55 @@ public class AbilitySystem : MonoBehaviour
         }
     }
 
+    public void registerAbility(AbilitySO ability)
+    {
+        abilities.Add(ability);
+        runtimes.Add(ability.abilityName, new AbilityRuntime(ability));
+    }
+
+    public void lostAbility(AbilitySO ability)
+    {
+        abilities.Remove(ability);
+        runtimes.Remove(ability.abilityName);
+    }
+    private void Start()
+    {
+        init();
+    }
     private void Update()
     {
         foreach(AbilityRuntime runtime in runtimes.Values)
         {
             if(runtime.isActive)
             {
-                runtime.data.onTick(payload, Time.deltaTime);
+                // deactivate if timer is not inf and is up
+                if(runtime.durationTimer <= 0 && runtime.durationTimer > -1 && runtime.isActive)
+                {
+                    tryDeactivate(runtime.data.abilityName);
+                }
+                else if (runtime.data.canInterupt(tags)) // deactivate if interupting tags present
+                {
+                    tryDeactivate(runtime.data.abilityName);
+                }
+                else
+                {
+                    runtime.data.onTick(payload, Time.deltaTime);
+                }
                 // check for interrupt
-                if(runtime.data.canInterupt(tags))
-                {
-                    tryDeactivate(runtime.data.name);
-                }
                 // deactivate when ability finished
-                if(runtime.durationTimer <= 0 && runtime.isActive)
-                {
-                    tryDeactivate(runtime.data.name);
-                }
             }
-
             runtime.updateTimers();
         }
     }
-
+    /// <summary>
+    ///  Method to activate all abilities.
+    ///  All ability activation needs to be route to this method
+    ///  call to activate an given ability
+    /// </summary>
+    /// <param name="abilityName"></param>
+    /// <returns>
+    /// the outcome of the activation
+    /// </returns>
     public bool tryActivate(string abilityName)
     {
         if (payload == null) return false;
@@ -100,6 +124,47 @@ public class AbilitySystem : MonoBehaviour
         return true;
 
     }
+
+    /// <summary>
+    /// Handles ability activation when an ability input is pressed.
+    /// Iterates through the registered abilities and attempts to activate
+    /// any ability assigned to the pressed input.
+    /// </summary>
+    /// <param name="input">The ability input that was pressed.</param>
+    public void onInputPressed(AbilityInput input)
+    {
+        foreach (var ability in abilities)
+        {
+            if (ability.input == input)
+            {
+                tryActivate(ability.abilityName);
+            }
+        }
+    }
+    /// <summary>
+    /// Handles ability deactivation when an ability input is released.
+    /// Iterates through the registered abilities and attempts to deactivate
+    /// any ability assigned to the pressed input.
+    /// </summary>
+    /// <param name="input">The ability input that was released.</param>
+    public void onInputReleased(AbilityInput input)
+    {
+        foreach (var ability in abilities)
+        {
+            if (ability.m_Duration == -1 && ability.input == input)
+            {
+                tryDeactivate(ability.abilityName);
+            }
+        }
+    }
+    /// <summary>
+    /// Method to deactivate all abilities specified in parameter
+    /// call to deactivate an ability
+    /// </summary>
+    /// <param name="abilityName"></param>
+    /// <returns>
+    /// the outcome of the deactivation
+    /// </returns>
     public bool tryDeactivate(string abilityName) {
         if (!runtimes.TryGetValue(abilityName, out var runtime)) return false;
         if (!runtime.isActive) return false;
@@ -108,8 +173,10 @@ public class AbilitySystem : MonoBehaviour
         runtime.data.onDeactivate(payload);
 
         runtime.isActive = false;
-        runtime.durationTimer = 0;
 
+        if(runtime.durationTimer > -1)
+        runtime.durationTimer = 0;
+        
         return true;
     }
 }

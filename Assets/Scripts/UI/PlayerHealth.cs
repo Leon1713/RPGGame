@@ -15,6 +15,11 @@ public class PlayerHealth : MonoBehaviour
             healthBarSlider.maxValue = maxHealth;
             healthBarSlider.value = currentHealth;
         }
+
+        if (PlayerHUDController.Instance != null)
+        {
+            PlayerHUDController.Instance.InitHUD(maxHealth);
+        }
     }
 
     public void TakeDamage(float amount)
@@ -25,6 +30,11 @@ public class PlayerHealth : MonoBehaviour
         if (healthBarSlider != null)
         {
             healthBarSlider.value = currentHealth;
+        }
+
+        if (PlayerHUDController.Instance != null)
+        {
+            PlayerHUDController.Instance.SetHealth(currentHealth);
         }
 
         if (currentHealth <= 0)

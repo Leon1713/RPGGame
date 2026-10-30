@@ -16,16 +16,19 @@ public class AbilitySO : ScriptableObject
     public float m_CoolDown;
     public float m_Duration;
 
-    public virtual void onActivate(abilityPayload payload) { } // when the ability just start
-    public virtual void onTick(abilityPayload payload, float dt) {
-        
+    public AbilityInput input;
+
+    public virtual void onActivate(AbilityPayload payload) { } // when the ability just start
+    public virtual void onTick(AbilityPayload payload, float dt)
+    {
+
     } // runs every frame
-    public virtual void onPhysicsTick(abilityPayload payload, float fixedDt) { } // runs in fixedUpdate
-    public virtual void onDeactivate(abilityPayload payload) { } // run everytime ability ends or cancelled
+    public virtual void onPhysicsTick(AbilityPayload payload, float fixedDt) { } // runs in fixedUpdate
+    public virtual void onDeactivate(AbilityPayload payload) { } // run everytime ability ends or cancelled
 
     public bool canActivate(TagSystem tags)
     {
-        if(!tags.hasAll(requiredTags) || tags.hasAny(blockingTags) ||tags.hasAny(interuptIfPresentTags))
+        if (!tags.hasAll(requiredTags) || tags.hasAny(blockingTags) || tags.hasAny(interuptIfPresentTags))
         {
             return false;
         }

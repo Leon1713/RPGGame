@@ -1,10 +1,12 @@
+using Sherbert.Framework.Generic;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TagSystem : MonoBehaviour
 {
-    private readonly Dictionary<string, int> tagCounts = new Dictionary<string, int>();
+    [SerializeField]
+    private SerializableDictionary<string, int> tagCounts = new SerializableDictionary<string, int>();
 
     public event Action<String> onTagAdded;
     public event Action<String> onTagRemoved;

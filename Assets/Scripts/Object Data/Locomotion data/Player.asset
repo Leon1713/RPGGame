@@ -18,4 +18,4 @@ MonoBehaviour:
   drag: 1
   jumpForce: 4
   lastJumpBufferTime: 0.2
-  lastGroundBufferTime: 0.2
+  lastGroundBufferTime: 0.1
