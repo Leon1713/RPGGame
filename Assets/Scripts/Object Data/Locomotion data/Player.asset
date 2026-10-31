@@ -17,5 +17,5 @@ MonoBehaviour:
   deceleration: 19
   drag: 1
   jumpForce: 4
-  lastJumpBufferTime: 0.2
+  lastJumpBufferTime: 0.1
   lastGroundBufferTime: 0.1

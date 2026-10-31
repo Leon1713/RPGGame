@@ -31,6 +31,7 @@ public class CameraController : MonoBehaviour
         if (!activeCam)
             return;
         activeCam.onUpdate(mainCamera, player, Time.deltaTime, inputBroker);
+        player.GetComponent<OrientationController>().isRotateWithAim = activeCam.canRotateWithAim;
     }
     private void LateUpdate()
     {
@@ -47,7 +48,7 @@ public class CameraController : MonoBehaviour
     }
     public void switchCamera(int index)
     {
-        if(ListExtensions.TryGetAtIndex<CameraData>(cameras,index, out CameraData active))
+        if(!ListExtensions.TryGetAtIndex<CameraData>(cameras,index, out CameraData active))
         {
             return;
         }

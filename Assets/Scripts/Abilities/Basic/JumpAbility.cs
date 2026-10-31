@@ -31,6 +31,10 @@ public class JumpAbility : AbilitySO
         else
         {
             Jump(locomotionController);
+            Debug.Log("Jumped");
+            locomotionController.lastGroundedTime = float.NegativeInfinity;
+            locomotionController.isGrounded = false;
+            tagSystem.removeStack(GameplayTags.State.grounded);
         }
     }
 
@@ -39,5 +43,6 @@ public class JumpAbility : AbilitySO
         float velDifY = InitialJumpVelocity - locomotionController.rigidBody.linearVelocity.y;
         locomotionController.setForce(Vector3.up * velDifY, ForceMode.Impulse);
         locomotionController.lastJumpTime = Time.time;
+        locomotionController.isJumping = true;
     }
 }

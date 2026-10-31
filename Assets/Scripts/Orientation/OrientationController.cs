@@ -6,7 +6,9 @@ public class OrientationController : MonoBehaviour
     public OrientationProvider orientationProvider;
     public GameObject target;
 
-    Vector3 forward, right;
+    public bool isRotateWithAim;
+
+    Vector3 forward, right, moveForward, moveRight;
 
     private void Start()
     {
@@ -16,6 +18,7 @@ public class OrientationController : MonoBehaviour
     private void Update()
     {
         updateRightAndForward();
+        if(isRotateWithAim)
         target.transform.rotation = orientationProvider.targetRotation;
 
     }
@@ -23,6 +26,20 @@ public class OrientationController : MonoBehaviour
     {
         forward = orientationProvider.lookAtDirection;
         right = Vector3.Cross(Vector3.up, forward);
+    }
+
+    void updateRightAndForwardMove(bool global = false)
+    {
+        if(global)
+        {
+            moveRight = Vector3.right;
+            moveForward = Vector3.forward;
+        }
+        else
+        {
+            moveRight = right;
+            moveForward = forward;
+        }
     }
 
     public Vector3 getForward()

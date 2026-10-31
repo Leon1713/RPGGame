@@ -4,6 +4,8 @@ using UnityEngine;
 public abstract class CameraData : ScriptableObject
 {
     public OrientationProvider orientationProvider;
+
+    public bool canRotateWithAim;
     public enum cameraType
     {
         Top_Down,

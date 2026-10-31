@@ -5,5 +5,6 @@ public enum AbilityInput
     none,
     primary,
     secondary,
-    Jump
+    Jump,
+    COUNT_INPUT
 }

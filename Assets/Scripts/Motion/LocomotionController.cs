@@ -27,6 +27,8 @@ public class LocomotionController : MonoBehaviour
     Vector3 bufferedForce = Vector3.zero;
     ForceMode bufferedForceMode = ForceMode.Force;
 
+    public float jumpGroundDelay => (data != null && data.lastJumpBufferTime > 0.01f) ? data.lastJumpBufferTime : 0.2f;
+
     private void Awake()
     {
         rb = this.GetComponent<Rigidbody>();
@@ -91,43 +93,74 @@ public class LocomotionController : MonoBehaviour
     public void moveSlope(float LerpAmount)
     {
 
+
         Vector3 slopeNormal = Vector3.up;
-        if (isGrounded)
+        bool physicallyGrounded = isGrounded && !isJumping;
+
+        if (physicallyGrounded)
         {
-            if (Physics.Raycast(groundCheck.transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 100f, groundLayer))
+            if (Physics.Raycast(groundCheck.transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 0.4f, groundLayer))
             {
                 slopeNormal = hit.normal;
 
-                if (Vector3.Dot(oldSlopeNormal, slopeNormal) < 0.999f && !isJumping)
+                if (Vector3.Dot(oldSlopeNormal, slopeNormal) < 0.999f)
                 {
                     onEnterSlope();
                 }
 
                 oldSlopeNormal = slopeNormal;
             }
-
+        }
+        else
+        {
+            oldSlopeNormal = Vector3.up;
         }
 
-        Vector3 slopeMoveDir = Vector3.ProjectOnPlane(moveDir, slopeNormal);
-        Vector3 targetVel = (tags.has("state.movement_locked")) ? Vector3.zero : slopeMoveDir * data.maxSpeed;
-        Vector3 currentVel = (isGrounded && !isJumping) ? rb.linearVelocity : new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+        bool onSlope = physicallyGrounded && Vector3.Angle(Vector3.up, slopeNormal) > 0.1f;
+        rb.useGravity = !onSlope;
 
-        // XZ Axis calculation
+        Vector3 targetVel;
+        if (tags.has(GameplayTags.Locked.movementLock))
+        {
+            targetVel = Vector3.zero;
+        }
+        else if (onSlope)
+        {
+            Vector3 slopeMoveDir = Vector3.ProjectOnPlane(moveDir, slopeNormal);
+            if (moveDir.sqrMagnitude > 0.001f && slopeMoveDir.sqrMagnitude > 0.001f)
+            {
+                slopeMoveDir = slopeMoveDir.normalized * moveDir.magnitude;
+            }
+            targetVel = slopeMoveDir * data.maxSpeed;
+        }
+        else
+        {
+            // When not on a slope (flat ground or airborne/jumping), strictly horizontal movement
+            targetVel = moveDir * data.maxSpeed;
+            targetVel.y = 0f;
+        }
+
+        Vector3 currentVel = onSlope ? rb.linearVelocity : new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+
+        // Prevents sliding on flat ground when stationary
+        if (!onSlope && targetVel.sqrMagnitude < 0.01f && currentVel.sqrMagnitude < 0.01f)
+        {
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            return;
+        }
+
+        // Velocity difference calculation
         Vector3 VelDif = targetVel - currentVel;
         float accelRate = ((targetVel.sqrMagnitude) > 0.01f) ? data.acceleration : data.deceleration;
-        float forceMag = VelDif.magnitude * accelRate;
+        Vector3 result = VelDif * accelRate;
 
-        Vector3 result = VelDif.normalized * forceMag;
-
-        bool onSlope = isGrounded && !isJumping && Vector3.Angle(Vector3.up, slopeNormal) > 0.1f;
-        rb.useGravity = !onSlope;
         rb.AddForce(result, ForceMode.Force);
-
     }
+
     private void FixedUpdate()
     {
-        isGrounded = isGround();
         checkJump();
+        isGrounded = isGround();
 
         applyCustomGravity();
         applyBufferedForce();
@@ -136,33 +169,41 @@ public class LocomotionController : MonoBehaviour
 
         if (tags.has(GameplayTags.Locked.movementLock))
             rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
-
     }
+
     private bool isGround()
     {
+        if (isJumping || Time.time - lastJumpTime < jumpGroundDelay)
+        {
+            tags.removeStack(GameplayTags.State.grounded);
+            return false;
+        }
+
         if (Physics.CheckSphere(groundCheck.transform.position, 0.1f, groundLayer))
         {
             lastGroundedTime = Time.time;
         }
 
-        if(Time.time - lastGroundedTime <= data.lastGroundBufferTime)
+        float groundBuffer = (data != null) ? data.lastGroundBufferTime : 0.1f;
+        if (Time.time - lastGroundedTime <= groundBuffer)
         {
             // cleanse air tags
             tags.removeStack(GameplayTags.Locked.jumpLock);
             tags.removeStack(GameplayTags.Counter.countAirJump);
             
-            if (!tags.has("state.grounded"))
+            if (!tags.has(GameplayTags.State.grounded))
             {
-                tags.add("state.grounded");
+                tags.add(GameplayTags.State.grounded);
             }
             return true;
         }
         else
         {
-            tags.removeStack("state.grounded");
+            tags.removeStack(GameplayTags.State.grounded);
             return false;
         }
     }
+
     public void addImpulseForce(Vector3 forceDir)
     {
         rb.AddForce(forceDir, ForceMode.Impulse);
@@ -183,9 +224,10 @@ public class LocomotionController : MonoBehaviour
             bufferedForceMode = ForceMode.Force;
         }
     }
+
     void checkJump()
     {
-        if(Time.time - lastJumpTime <= data.lastJumpBufferTime)
+        if (Time.time - lastJumpTime <= jumpGroundDelay)
         {
             isJumping = true;
         }
