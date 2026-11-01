@@ -1,16 +1,25 @@
+using System;
 using UnityEngine;
 
 public class HealthComponent : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public event Action<float, float> OnHealthChanged;
+    public float maxHealth = 100f;
+    [SerializeField]
+    private float currentHealth;
+
+    public float CurrentHealth
     {
-        
+        get { return currentHealth; }
+        set
+        {
+            OnHealthChanged?.Invoke(currentHealth, value);
+            currentHealth = Mathf.Clamp(value, 0, maxHealth);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        CurrentHealth = maxHealth;
     }
 }

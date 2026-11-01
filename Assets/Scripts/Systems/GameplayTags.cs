@@ -6,6 +6,8 @@ public static class GameplayTags
     {
         public const string grounded = "state.grounded";
         public const string hit = "state.hit";
+        public const string shieldBroken = "state.shield_broken";
+        public const string dead = "state.dead";
     }
     public static class Locked
     {
