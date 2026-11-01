@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Top down camera
   m_EditorClassIdentifier: Assembly-CSharp::TopDownCamera
   orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
-  canRotateWithAim: 0
+  canRotateWithAim: 1
   type: 0
   lerpValue: 0.35
   fov: 0

@@ -1,25 +1,71 @@
-using System;
 using UnityEngine;
-
+using System;
+[RequireComponent(typeof(TagSystem))]
 public class HealthComponent : MonoBehaviour
 {
-    public event Action<float, float> OnHealthChanged;
-    public float maxHealth = 100f;
-    [SerializeField]
-    private float currentHealth;
-
-    public float CurrentHealth
+    public bool mustSpecifyElementToDamage = false; // If true, damage must have a valid element to be applied
+    public string specifiedElementToDamage = GameplayTags.Element.none; // If mustSpecifyElementToDamage is true, this is the only element that can damage this entity
+    [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float currentHealth;
+    private ElementalShieldComponent shield;
+    private TagSystem tags;
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+    public event Action<float, float> onHealthChanged; // (oldVal, newVal)
+    public event Action onDeath;
+    private void Awake()
     {
-        get { return currentHealth; }
-        set
+        currentHealth = maxHealth;
+        shield = GetComponent<ElementalShieldComponent>();
+        tags = GetComponent<TagSystem>();
+    }
+    public void TakeDamage(DamageData damage)
+    {
+        if (currentHealth <= 0) return;
+        float damageToHP = damage.amount;
+        // 1. Absorb via shield if present
+        if (shield != null && shield.HasShield)
         {
-            OnHealthChanged?.Invoke(currentHealth, value);
-            currentHealth = Mathf.Clamp(value, 0, maxHealth);
+            damageToHP = shield.AbsorbDamage(damage);
+        }
+        // 2. Apply damage to health
+        if (damageToHP > 0f)
+        {
+            // Check if the damage element is allowed
+            if (mustSpecifyElementToDamage && damage.element != specifiedElementToDamage)
+            {
+                return;
+            }
+
+            float oldHealth = currentHealth;
+            currentHealth = Mathf.Max(0f, currentHealth - damageToHP);
+            onHealthChanged?.Invoke(oldHealth, currentHealth);
+            // Apply incoming element tag so StatusEffectListener can react
+            if (!string.IsNullOrEmpty(damage.element) && damage.element != GameplayTags.Element.none)
+            {
+                switch(damage.element)
+                {
+                    case GameplayTags.Element.fire:
+                        tags.add(GameplayTags.StatusEffect.burning);
+                        break;
+                    case GameplayTags.Element.frost:
+                        tags.add(GameplayTags.StatusEffect.frozen);
+                        break;
+                    case GameplayTags.Element.thunder:
+                        tags.add(GameplayTags.StatusEffect.stunned);
+                        tags.add(GameplayTags.StatusEffect.thunder_chain_source);
+                        break;
+                }
+            }
+            if (currentHealth <= 0)
+            {
+                Die();
+            }
         }
     }
-
-    void Start()
+    private void Die()
     {
-        CurrentHealth = maxHealth;
+        onDeath?.Invoke();
+        Debug.Log($"{gameObject.name} died.");
     }
 }

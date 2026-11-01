@@ -52,7 +52,6 @@ GameObject:
   - component: {fileID: 5924877831378839178}
   - component: {fileID: 6413811510546300539}
   - component: {fileID: 6875858452629836228}
-  - component: {fileID: 8713047829650653206}
   - component: {fileID: 244909663827342489}
   m_Layer: 0
   m_Name: Player
@@ -70,7 +69,7 @@ Transform:
   m_GameObject: {fileID: 1271096956749367878}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.056, y: 1.812, z: -5.569}
+  m_LocalPosition: {x: -2.1849797, y: 1.8500005, z: -6.499585}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -199,6 +198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OrientationController
   orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
   target: {fileID: 1271096956749367878}
+  isRotateWithAim: 0
 --- !u!54 &6242098426921376678
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -223,8 +223,8 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
+  m_Interpolate: 1
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &5924877831378839178
 MonoBehaviour:
@@ -279,22 +279,9 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   player: {fileID: 5337945478279531645}
   cameras:
+  - {fileID: 11400000, guid: 8120f47fd9d0e2841880b38f7bd9c1a7, type: 2}
   - {fileID: 11400000, guid: 18643bab7461d9a418593f61c249bbae, type: 2}
---- !u!114 &8713047829650653206
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271096956749367878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df04d5d74dde74a30bc16692d7c15405, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 100
-  currentHealth: 0
-  healthBarSlider: {fileID: 0}
+  currentCameraIndex: 0
 --- !u!114 &244909663827342489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,6 +297,10 @@ MonoBehaviour:
   rootEntity: {fileID: 1271096956749367878}
   abilities:
   - {fileID: 11400000, guid: 8316a6922837bcc469e230131d3790c9, type: 2}
+  bufferedInput: 0
+  inputBufferTimer: 0
+  bufferedPriority: -1
+  inputBufferTime: 0.2
 --- !u!1 &2531857752699510519
 GameObject:
   m_ObjectHideFlags: 0

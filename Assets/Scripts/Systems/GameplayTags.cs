@@ -31,5 +31,17 @@ public static class GameplayTags
         public const string burning = "status.burning";
         public const string frozen = "status.frozen";
         public const string stunned = "status.stunned";
+        public const string thunder_chain_source = "status.thunder_chain_source";
+    }
+    public static class Weapon
+    {
+        public const string melee = "weapon.melee";
+        public const string ranged = "weapon.ranged";
+    }
+    public static class Shield
+    {
+        public const string fire = "shield.fire";
+        public const string frost = "shield.frost";
+        public const string thunder = "shield.thunder";
     }
 }
