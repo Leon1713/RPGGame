@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Third Person Camera
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
   orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
-  canRotateWithAim: 1
+  canRotateWithAim: 0
   type: 1
   lerpValue: 0.15
   fov: 0
-  yaw: 5431.139
-  pitch: -90.54867
+  yaw: 5796.907
+  pitch: -101.05161
   startPitch: 20.001509
   offset: {x: 0, y: 1.82, z: -5}
