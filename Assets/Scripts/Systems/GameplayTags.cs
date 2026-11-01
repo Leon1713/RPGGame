@@ -10,7 +10,7 @@ public static class GameplayTags
     public static class Locked
     {
         public const string movementLock = "lock.movement";
-        public const string jumpLock = "lock.Jump";
+        public const string jumpLock = "lock.jump";
     }
     public static class Counter
     {
@@ -26,8 +26,8 @@ public static class GameplayTags
 
     public static class StatusEffect
     {
-        public const string burning = "status.burn";
-        public const string frozen = "status.froze";
+        public const string burning = "status.burning";
+        public const string frozen = "status.frozen";
         public const string stunned = "status.stunned";
     }
 }

@@ -441,6 +441,10 @@ PrefabInstance:
       propertyPath: m_Constraints
       value: 112
       objectReference: {fileID: 0}
+    - target: {fileID: 6242098426921376678, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6875858452629836228, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
       propertyPath: m_Enabled
       value: 1

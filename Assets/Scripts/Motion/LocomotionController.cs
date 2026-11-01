@@ -68,7 +68,7 @@ public class LocomotionController : MonoBehaviour
 
     public void move(float lerpAmount)
     {
-        Vector3 targetVel = (tags.has("state.movement_locked")) ? Vector3.zero : moveDir * data.maxSpeed;
+        Vector3 targetVel = (tags.has(GameplayTags.Locked.movementLock)) ? Vector3.zero : moveDir * data.maxSpeed;
         Vector3 currentHorizontalVel = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
 
         // prevents sliding

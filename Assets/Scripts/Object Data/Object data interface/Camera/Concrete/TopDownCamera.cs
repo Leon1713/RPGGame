@@ -23,12 +23,6 @@ public class TopDownCamera : CameraData
     public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
     {
         base.onLateUpdate(camera, target, dt);
-        
-    }
-
-    public override void onFixedUpdate(Camera camera, Transform target, float fixedDt, InputBroker input = null)
-    {
-        base.onFixedUpdate(camera, target, fixedDt, input);
         Vector3 desiredPos = target.position + offset;
         camera.transform.position = Vector3.SmoothDamp(camera.transform.position, desiredPos, ref currentVelocity, lerpValue);
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
@@ -41,6 +35,13 @@ public class TopDownCamera : CameraData
             Vector3 worldHitPoint = ray.GetPoint(enterDist);
             orientationProvider.updateOrientation(worldHitPoint, target.transform.position);
         }
+
+    }
+
+    public override void onFixedUpdate(Camera camera, Transform target, float fixedDt, InputBroker input = null)
+    {
+        base.onFixedUpdate(camera, target, fixedDt, input);
+       
     }
 
     public override void onExit()

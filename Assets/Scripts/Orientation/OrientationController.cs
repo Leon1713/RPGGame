@@ -6,8 +6,10 @@ public class OrientationController : MonoBehaviour
     public OrientationProvider orientationProvider;
     public GameObject target;
 
+    private bool isUseRigidbodyRotation;
     public bool isRotateWithAim;
 
+    private Rigidbody rb = null;
     private Vector3 movementDirection;
     private Transform lockOnTarget;
     private float lockOnRotationSpeed;
@@ -15,6 +17,19 @@ public class OrientationController : MonoBehaviour
     private bool useWorldMovementAxes = true;
 
     private Transform RotationTarget => target != null ? target.transform : transform;
+
+    private void Awake()
+    {
+        if (target.TryGetComponent<Rigidbody>(out Rigidbody rbb))
+        {
+            rb = rbb;
+            isUseRigidbodyRotation = true;
+        }
+        else
+        {
+            isUseRigidbodyRotation = false;
+        }
+    }
 
     private void LateUpdate()
     {
@@ -43,7 +58,14 @@ public class OrientationController : MonoBehaviour
                 lockOnRotationSpeed * Time.deltaTime);
         }
 
-        RotationTarget.rotation = rotation;
+        if(isUseRigidbodyRotation && rb != null)
+        {
+            rb.MoveRotation(rotation);
+        }
+        else
+        {
+            RotationTarget.rotation = rotation;
+        }
     }
 
     public void setMovementDirection(Vector3 direction)
