@@ -1,64 +1,100 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [CreateAssetMenu(fileName = "Third Person Camera", menuName = "Camera Data/Third Person Camera")]
 public class ThirdPersonCamera : CameraData
 {
-    public float yaw, pitch, startPitch;
-    public Vector3 offset;
+    [Header("Camera Distance & Height")]
+    public float distance = 5.0f;
+    public float targetHeight = 1.5f;
 
-    private Vector3 currentVel;
+    [Header("Rotation Limits")]
+    public float minPitch = -20f;
+    public float maxPitch = 60f;
+    public float mouseSensitivity = 3f;
+
+    public float defaultPitch = 15f;
+
+    [System.NonSerialized] private float yawInput;
+    [System.NonSerialized] private float pitchInput;
+    [System.NonSerialized] private Vector3 offsetVelocity;
+    [System.NonSerialized] private float distanceVelocity;
+    [System.NonSerialized] private float pitchVelocity;
+    [System.NonSerialized] private float currentDistance;
+    [System.NonSerialized] private float currentPitch;
+    [System.NonSerialized] private Vector3 currentOffSet;
+    [System.NonSerialized] private Vector3 currentPivot;
+
 
     public override void onEnter(Camera camera, Transform target, InputBroker input = null)
     {
         base.onEnter(camera, target, input);
-    }
-
-    public override void onExit()
-    {
-        base.onExit();
-    }
-
-    public override void onFixedUpdate(Camera camera, Transform target, float fixedDt, InputBroker input = null)
-    {
-        base.onFixedUpdate(camera, target, fixedDt, input);
-               
-        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
-        
-        camera.transform.position = Vector3.SmoothDamp(camera.transform.position, target.position + Vector3.up + (rotation * offset),ref currentVel,lerpValue);
-        camera.transform.LookAt(target.position + Vector3.up);
-
-        Vector3 forward = Vector3.Cross(camera.transform.right, Vector3.up);
-        orientationProvider.setExplicitForward(forward);
-
-        
-    }
-
-    public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
-    {
-        base.onLateUpdate(camera, target, dt, input);
+        ResetState(camera, target);
     }
 
     public override void onStart(Camera camera, Transform target, InputBroker input = null)
     {
         base.onStart(camera, target, input);
-        camera.transform.position = target.position + Vector3.up + offset;
-        camera.transform.LookAt(target.position + Vector3.up);
+        ResetState(camera, target);
+    }
 
-        pitch = camera.transform.rotation.eulerAngles.x;
-        if (pitch > 180)
+    private void ResetState(Camera camera, Transform target)
+    {
+        if (target != null)
         {
-            pitch -= 360;
+            yawInput = target.eulerAngles.y;
         }
-        startPitch = pitch;
+
+        pitchInput = defaultPitch;
+        currentDistance = Vector3.Distance(target.position + Vector3.up * targetHeight, camera.transform.position);
+        Vector3 flatForward = new Vector3(camera.transform.forward.x, 0f, camera.transform.forward.z).normalized;
+        float pitchAngle = Vector3.Angle(flatForward, camera.transform.forward);
+        Vector3 pivot = target.position + Vector3.up * targetHeight;
+        // Unity's forward vector y-axis tells us if we are looking up or down
+        currentPitch = (camera.transform.forward.y > 0) ? -pitchAngle : pitchAngle;
+        //yawInput = Mathf.Atan2(flatForward.x, flatForward.z) * Mathf.Rad2Deg;
+        
+        distanceVelocity = 0.0f;
+        pitchVelocity = 0.0f;
+        offsetVelocity = Vector3.zero;
+        currentPivot = pivot;
+
+
     }
 
     public override void onUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
     {
-        pitch -= Input.GetAxisRaw("Mouse Y") * 3;
-        yaw += Input.GetAxisRaw("Mouse X") * 3;
-        pitch = Mathf.Clamp(pitch, -89.9f - startPitch, 89.9f - startPitch);
-
         base.onUpdate(camera, target, dt, input);
+
+        yawInput += Input.GetAxisRaw("Mouse X") * mouseSensitivity;
+        pitchInput -= Input.GetAxisRaw("Mouse Y") * mouseSensitivity;
+        pitchInput = Mathf.Clamp(pitchInput, minPitch, maxPitch);
+    }
+
+    public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
+    {
+        base.onLateUpdate(camera, target, dt, input);
+
+        if (target == null || camera == null) return;
+
+        // Smoothly interpolate the camera's position and rotation
+        currentDistance = Mathf.SmoothDamp(currentDistance, distance, ref distanceVelocity, lerpValue);
+        currentPitch = Mathf.SmoothDamp(currentPitch, pitchInput, ref pitchVelocity, lerpValue);
+        currentPivot = Vector3.SmoothDamp(currentPivot, target.position + Vector3.up * targetHeight, ref offsetVelocity, lerpValue);
+        Quaternion rotation = Quaternion.Euler(currentPitch, yawInput, 0f);
+
+        currentOffSet = (rotation * Vector3.back * currentDistance);
+
+        Vector3 desiredPosition = currentPivot + currentOffSet;
+
+
+        camera.transform.position = desiredPosition;
+        camera.transform.rotation = rotation;
+
+        if (orientationProvider != null)
+        {
+            Vector3 forward = Vector3.Cross(camera.transform.right, Vector3.up);
+            orientationProvider.setExplicitForward(forward);
+        }
     }
 }
-

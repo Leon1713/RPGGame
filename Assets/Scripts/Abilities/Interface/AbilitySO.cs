@@ -44,7 +44,7 @@ public class AbilitySO : ScriptableObject
     public bool canInterupt(TagSystem tags)
     {
         if (interuptIfPresentTags.Count > 0)
-            return tags.hasAll(interuptIfPresentTags);
+            return tags.hasAny(interuptIfPresentTags);
         else
             return false;
     }

@@ -137,7 +137,7 @@ public class AbilitySystem : MonoBehaviour
         
         runtime.durationTimer = runtime.data.m_Duration;
         runtime.coolDownTimer = runtime.data.m_CoolDown;
-
+        tags.addAll(runtime.data.tagsAddedOnActivate);
         // clean buffer on successful activation
         if (runtime.data.input == bufferedInput && runtime.data.input != AbilityInput.none)
         {
@@ -205,6 +205,8 @@ public class AbilitySystem : MonoBehaviour
         if (!runtime.isActive) return false;
         if(payload == null) return false;
 
+        tags.removeAll(runtime.data.tagsAddedOnActivate);
+        
         runtime.data.onDeactivate(payload);
         runtime.isActive = false;
 

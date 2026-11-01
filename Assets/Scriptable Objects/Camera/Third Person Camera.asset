@@ -15,9 +15,9 @@ MonoBehaviour:
   orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
   canRotateWithAim: 0
   type: 1
-  lerpValue: 0.15
+  lerpValue: 0.2
   fov: 0
-  yaw: 5796.907
-  pitch: -101.05161
+  yaw: 7607.227
+  pitch: -14.498564
   startPitch: 20.001509
   offset: {x: 0, y: 1.82, z: -5}

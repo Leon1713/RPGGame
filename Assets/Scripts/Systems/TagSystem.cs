@@ -14,6 +14,8 @@ public class TagSystem : MonoBehaviour
 
     public bool has(string tag)
     {
+        if(tag == "") return false;
+
         return tagCounts.ContainsKey(tag);
     }
 
@@ -21,6 +23,8 @@ public class TagSystem : MonoBehaviour
     {
         foreach (var tag in tags)
         {
+            if (tag == "") continue;
+
             if (has(tag))
             {
                 return true;
@@ -33,6 +37,8 @@ public class TagSystem : MonoBehaviour
     {
         foreach (var tag in tags)
         {
+            if (tag == "") continue;
+
             if (!has(tag))
             {
                 return false;
@@ -51,6 +57,8 @@ public class TagSystem : MonoBehaviour
     }
     public void add(string tag)
     {
+        if (tag == "") return;
+
         if (tagCounts.ContainsKey(tag))
         {
             tagCounts[tag]++;
@@ -63,8 +71,28 @@ public class TagSystem : MonoBehaviour
         }
     }
 
+    public void addAll(List<string> tags)
+    {
+        foreach (var tag in tags)
+        {
+            if (tag == "") continue;
+
+           if(tagCounts.ContainsKey(tag))
+            {
+                tagCounts[tag]++;
+                onTagIncrement?.Invoke(tag);
+            }
+            else
+            {
+                tagCounts[tag] = 1;
+                onTagAdded?.Invoke(tag);
+            }
+        }
+    }
     public int getCount(string tag)
     {
+        if(tag == "") return 0;
+
         return tagCounts.ContainsKey(tag) ? tagCounts[tag] : 0;
     } 
     public void remove(string tag)
@@ -76,6 +104,24 @@ public class TagSystem : MonoBehaviour
             {
                 tagCounts.Remove(tag);
                 onTagRemoved?.Invoke(tag);
+            }
+        }
+    }
+
+    public void removeAll(List<string> tags)
+    {
+        foreach (var tag in tags)
+        {
+            if (tag == "") continue;
+
+            if (tagCounts.ContainsKey(tag))
+            {
+                tagCounts[tag]--;
+                if (tagCounts[tag] <= 0)
+                {
+                    tagCounts.Remove(tag);
+                    onTagRemoved?.Invoke(tag);
+                }
             }
         }
     }
