@@ -30,16 +30,18 @@ public class InputBroker : MonoBehaviour
     void Update()
     {
         mousePos = input.getMousePos();
-        moveDir = orientationController.getRight() * input.getMovementInput().x + orientationController.getForward() * input.getMovementInput().y;
-        if(moveDir != Vector3.zero && !orientationController.isRotateWithAim)
-        {
-            player.transform.rotation = Quaternion.LookRotation(moveDir);
-        }
+        Vector2 movementInput = input.getMovementInput();
+        moveDir = orientationController.getRight() * movementInput.x + orientationController.getForward() * movementInput.y;
+        orientationController.setMovementDirection(moveDir);
         locomotionController.setMoveDir(moveDir);
 
         if (InputSystem.actions["Player/Jump"].WasPressedThisFrame())
         {
             abilitySystem.onInputPressed(AbilityInput.Jump);
+        }
+        if(Input.GetKeyDown(KeyCode.E))
+        {
+            camController.nextCamera();
         }
     }
 

@@ -6,6 +6,7 @@ public abstract class CameraData : ScriptableObject
     public OrientationProvider orientationProvider;
 
     public bool canRotateWithAim;
+    public virtual bool usesWorldMovementAxes => false;
     public enum cameraType
     {
         Top_Down,

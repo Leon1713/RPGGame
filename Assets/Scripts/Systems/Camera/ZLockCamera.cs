@@ -12,6 +12,13 @@ public class ZLockCamera : MonoBehaviour
     public KeyCode lockKey = KeyCode.Mouse2;           // Middle Click to lock on
 
     private bool isLockedOn = false;
+    private OrientationController orientationController;
+
+    void Start()
+    {
+        if (player != null)
+            orientationController = player.GetComponent<OrientationController>();
+    }
 
     void Update()
     {
@@ -20,6 +27,15 @@ public class ZLockCamera : MonoBehaviour
         {
             isLockedOn = !isLockedOn;
         }
+
+        if (orientationController != null)
+            orientationController.setLockOnTarget(isLockedOn ? enemy : null, smoothSpeed);
+    }
+
+    void OnDisable()
+    {
+        if (orientationController != null)
+            orientationController.setLockOnTarget(null);
     }
 
     void LateUpdate()
@@ -58,12 +74,5 @@ public class ZLockCamera : MonoBehaviour
         // 2. Direct the camera to stare at the enemy
         transform.LookAt(enemy.position);
 
-        // 3. Force the player to rotate and face the enemy directly on the ground (Y axis)
-        Vector3 lookDirection = enemy.position - player.position;
-        lookDirection.y = 0; // Prevent the player from tilting up/down
-        if (lookDirection != Vector3.zero)
-        {
-            player.rotation = Quaternion.Slerp(player.rotation, Quaternion.LookRotation(lookDirection), smoothSpeed * Time.deltaTime);
-        }
     }
 }

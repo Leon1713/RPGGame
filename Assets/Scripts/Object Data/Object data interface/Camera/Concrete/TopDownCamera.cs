@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Top down camera", menuName = "Camera Data/Top Down Camera")]
 public class TopDownCamera : CameraData
 {
+    public override bool usesWorldMovementAxes => true;
     public float angle;
     public Vector3 offset = new Vector3( 0f, 16f, -10f );
     private Quaternion rotationEuler;

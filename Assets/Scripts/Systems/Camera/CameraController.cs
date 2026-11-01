@@ -9,14 +9,18 @@ public class CameraController : MonoBehaviour
     public Transform player;
     CameraData activeCam = null;
     public List<CameraData> cameras;
+    public int currentCameraIndex = 0;
+    private OrientationController orientationController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        orientationController = player.GetComponent<OrientationController>();
         if(cameras.Count > 0)
         {
             activeCam = cameras[0];
+            currentCameraIndex = 0;
             activeCam.onStart(mainCamera, player, inputBroker);
+            configureOrientation();
         }
     }
 
@@ -31,7 +35,7 @@ public class CameraController : MonoBehaviour
         if (!activeCam)
             return;
         activeCam.onUpdate(mainCamera, player, Time.deltaTime, inputBroker);
-        player.GetComponent<OrientationController>().isRotateWithAim = activeCam.canRotateWithAim;
+        configureOrientation();
     }
     private void LateUpdate()
     {
@@ -46,6 +50,15 @@ public class CameraController : MonoBehaviour
             return;
         activeCam.onFixedUpdate(mainCamera, player, Time.fixedDeltaTime, inputBroker);
     }
+
+    public void nextCamera()
+    {
+        if (cameras.Count == 0)
+            return;
+        int nextIndex = (currentCameraIndex + 1) % cameras.Count;
+        switchCamera(nextIndex);
+        currentCameraIndex = nextIndex;
+    }
     public void switchCamera(int index)
     {
         if(!ListExtensions.TryGetAtIndex<CameraData>(cameras,index, out CameraData active))
@@ -57,5 +70,14 @@ public class CameraController : MonoBehaviour
             activeCam.onExit();
         activeCam = cameras[index];
         activeCam.onEnter(mainCamera, player, inputBroker);
+        configureOrientation();
+    }
+
+    private void configureOrientation()
+    {
+        if (orientationController == null || activeCam == null) return;
+        orientationController.isRotateWithAim = activeCam.canRotateWithAim;
+        orientationController.setMovementReference(
+            mainCamera != null ? mainCamera.transform : null, activeCam.usesWorldMovementAxes);
     }
 }
