@@ -93,7 +93,6 @@ public class LocomotionController : MonoBehaviour
     public void moveSlope(float LerpAmount)
     {
 
-
         Vector3 slopeNormal = Vector3.up;
         bool physicallyGrounded = isGrounded && !isJumping;
 
@@ -164,7 +163,7 @@ public class LocomotionController : MonoBehaviour
 
         applyCustomGravity();
         applyBufferedForce();
-        
+        if(!tags.has(GameplayTags.State.hitStun))
         moveSlope(1);
 
         if (tags.has(GameplayTags.Locked.movementLock))

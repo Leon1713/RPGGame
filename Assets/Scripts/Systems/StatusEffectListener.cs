@@ -21,6 +21,9 @@ public class StatusEffectListener : MonoBehaviour
     [SerializeField] private float thunderChainDamage = 0f;
     [SerializeField] private LayerMask enemyLayerMask = ~0;
 
+    [SerializeField]
+    private float hitStunDuration = 0.5f; // Duration of hit stun when taking damage
+
     private TagSystem tags;
     private HealthComponent health;
     private readonly Dictionary<string, Coroutine> activeRoutines = new Dictionary<string, Coroutine>();
@@ -72,9 +75,11 @@ public class StatusEffectListener : MonoBehaviour
                 ChainThunderToNearby();
                 tags.removeStack(GameplayTags.StatusEffect.thunder_chain_source);
                 break;
+            case GameplayTags.State.hitStun:
+                StartEffectRoutine(tag, TimedTagRoutine(tag, hitStunDuration));
+                break;
         }
     }
-
     private void HandleTagIncremented(string tag)
     {
         // Refresh duration when re-applied

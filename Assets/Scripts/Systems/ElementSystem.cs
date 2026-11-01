@@ -12,6 +12,8 @@ public class ElementSystem : MonoBehaviour
 
     private void Start()
     {
+        tags = GetComponent<TagSystem>();
+        tags.add(GameplayTags.Element.none);
         unlockedElements.Add(currentSelectedElement);
     }
     public void switchElement(string element)

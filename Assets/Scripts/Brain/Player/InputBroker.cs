@@ -43,6 +43,10 @@ public class InputBroker : MonoBehaviour
         {
             camController.nextCamera();
         }
+        if (InputSystem.actions["Player/Attack"].WasPressedThisFrame())
+        {
+            abilitySystem.onInputPressed(AbilityInput.primary);
+        }
     }
 
     public Vector2 getMousePos()

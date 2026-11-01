@@ -17,6 +17,7 @@ public class HealthComponent : MonoBehaviour
     {
         currentHealth = maxHealth;
         shield = GetComponent<ElementalShieldComponent>();
+
         tags = GetComponent<TagSystem>();
     }
     public void TakeDamage(DamageData damage)
@@ -24,7 +25,7 @@ public class HealthComponent : MonoBehaviour
         if (currentHealth <= 0) return;
         float damageToHP = damage.amount;
         // 1. Absorb via shield if present
-        if (shield != null && shield.HasShield)
+        if (shield != null && shield.HasShield && shield.isActiveAndEnabled)
         {
             damageToHP = shield.AbsorbDamage(damage);
         }
