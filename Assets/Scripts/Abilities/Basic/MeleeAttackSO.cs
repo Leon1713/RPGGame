@@ -125,6 +125,12 @@ public class MeleeAttackSO : AbilitySO
                 DamageData damage = new DamageData(baseDamage, elementTag, payload.Entity);
                 targetHealth.TakeDamage(damage);
             }
+            if(col.GetComponentInParent<Puzzle>() != null)
+            {
+                Puzzle puzzle = col.GetComponentInParent<Puzzle>();
+                DamageData damage = new DamageData(baseDamage, elementTag, payload.Entity);
+                puzzle.OnDamaged(damage);
+            }
         }
 
         // Draw live debug visualization in Scene/Game view

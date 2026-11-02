@@ -4,13 +4,13 @@ using UnityEngine;
 [RequireComponent(typeof(IceSurface))]
 [RequireComponent(typeof(FreezableWaterBridge))]
 [RequireComponent(typeof(TagSystem))]
-public class IcePuzzle : MonoBehaviour
+public class IcePuzzle : Puzzle
 {
     // acts as a listener for interaction events and triggers the freezing/melting of the ice bridge
     TagSystem tags;
 
     public string defaultState = GameplayTags.Puzzle.ice; // solid;
-    public void OnDamaged(DamageData damage)
+    public override void OnDamaged(DamageData damage)
     {
         if(damage.element == GameplayTags.Element.fire)
         {

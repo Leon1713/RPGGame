@@ -1,18 +1,21 @@
-
 using UnityEngine;
 
+/// <summary>
+/// Top-down fixed angle camera profile with cursor-plane raycasting.
+/// </summary>
 [CreateAssetMenu(fileName = "Top down camera", menuName = "Camera Data/Top Down Camera")]
 public class TopDownCamera : CameraData
 {
     public override bool usesWorldMovementAxes => true;
     public float angle;
-    public Vector3 offset = new Vector3( 0f, 16f, -10f );
+    public Vector3 offset = new Vector3(0f, 16f, -10f);
     private Quaternion rotationEuler;
     private Vector3 currentVelocity;
-    // on init
+
     public override void onStart(Camera camera, Transform target, InputBroker input = null)
     {
-        base.onStart(camera, target);
+        base.onStart(camera, target, input);
+        if (target == null || camera == null) return;
         Vector3 desiredPos = target.position + offset;
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
         camera.transform.rotation = rotationEuler;
@@ -22,26 +25,30 @@ public class TopDownCamera : CameraData
 
     public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
     {
-        base.onLateUpdate(camera, target, dt);
+        base.onLateUpdate(camera, target, dt, input);
+        if (target == null || camera == null) return;
+
         Vector3 desiredPos = target.position + offset;
         camera.transform.position = Vector3.SmoothDamp(camera.transform.position, desiredPos, ref currentVelocity, lerpValue);
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
         camera.transform.rotation = rotationEuler;
 
-        Ray ray = camera.ScreenPointToRay(input.getMousePos());
+        Vector2 mousePos = input != null ? input.getMousePos() : (Vector2)Input.mousePosition;
+        Ray ray = camera.ScreenPointToRay(mousePos);
         Plane plane = new Plane(Vector3.up, new Vector3(0f, target.position.y, 0f));
         if (plane.Raycast(ray, out float enterDist))
         {
             Vector3 worldHitPoint = ray.GetPoint(enterDist);
-            orientationProvider.updateOrientation(worldHitPoint, target.transform.position);
+            if (orientationProvider != null)
+            {
+                orientationProvider.updateOrientation(worldHitPoint, target.transform.position);
+            }
         }
-
     }
 
     public override void onFixedUpdate(Camera camera, Transform target, float fixedDt, InputBroker input = null)
     {
         base.onFixedUpdate(camera, target, fixedDt, input);
-       
     }
 
     public override void onExit()

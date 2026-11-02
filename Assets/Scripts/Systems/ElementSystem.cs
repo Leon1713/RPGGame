@@ -7,13 +7,13 @@ using UnityEngine;
 public class ElementSystem : MonoBehaviour
 {
     TagSystem tags;
-    string currentSelectedElement = GameplayTags.Element.none;
+    public string currentSelectedElement = GameplayTags.Element.none;
     List<string> unlockedElements = new List<string>();
 
     private void Start()
     {
         tags = GetComponent<TagSystem>();
-        tags.add(GameplayTags.Element.none);
+        tags.add(currentSelectedElement);
         unlockedElements.Add(currentSelectedElement);
     }
     public void switchElement(string element)
@@ -47,6 +47,12 @@ public class ElementSystem : MonoBehaviour
                     tags.removeStack(result);
                 }
             }
+        }
+
+        if(Input.GetKeyDown(KeyCode.E))
+        {
+            tags.remove(GameplayTags.Element.frost);
+            tags.add(GameplayTags.Element.thunder);
         }
     }
 }

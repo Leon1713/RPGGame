@@ -2,9 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Third-person orbital camera with a whisker collision system and debug visualization.
-/// Probes for geometry occlusion using center, corner, and edge feelers, resolves safe boom distances,
-/// and applies asymmetric collision smoothing.
+/// Third-person orbital camera with over-the-shoulder aim mode, whisker collision system, and debug visualization.
+/// Features dynamic ADS/Aim zooming, shoulder swapping, multi-ray geometry probing, and asymmetric smoothing.
 /// </summary>
 [CreateAssetMenu(fileName = "Third Person Camera", menuName = "Camera Data/Third Person Camera")]
 public class ThirdPersonCamera : CameraData
@@ -28,6 +27,37 @@ public class ThirdPersonCamera : CameraData
 
     [Tooltip("Initial pitch angle on enter/start.")]
     public float defaultPitch = 15f;
+
+    [Header("Aim Mode (Over-The-Shoulder)")]
+    [Tooltip("Enable over-the-shoulder aim mode.")]
+    public bool enableAimMode = true;
+
+    [Tooltip("Key or mouse button to hold for aiming (default: Right Click / Mouse1).")]
+    public KeyCode aimKey = KeyCode.Mouse1;
+
+    [Tooltip("Key to swap between right and left shoulder (default: Middle Click / Mouse2).")]
+    public KeyCode switchShoulderKey = KeyCode.Mouse2;
+
+    [Tooltip("Camera boom distance while aiming.")]
+    public float aimDistance = 2.2f;
+
+    [Tooltip("Over-the-shoulder offset in camera local coordinates (X = Lateral, Y = Vertical).")]
+    public Vector3 shoulderOffset = new Vector3(0.65f, 0.1f, 0f);
+
+    [Tooltip("Camera Field of View while aiming (zooms in).")]
+    public float aimFOV = 45f;
+
+    [Tooltip("Default camera Field of View when not aiming.")]
+    public float defaultFOV = 60f;
+
+    [Tooltip("Mouse sensitivity multiplier while aiming for precise crosshair control.")]
+    [Range(0.1f, 1f)] public float aimSensitivityMultiplier = 0.7f;
+
+    [Tooltip("Transition smoothing time between normal and aim mode.")]
+    public float aimTransitionTime = 0.12f;
+
+    [Tooltip("Whether the character automatically rotates to match camera aim while aiming.")]
+    public bool rotateCharacterWhenAiming = true;
 
     [Header("Whisker Collision System")]
     [Tooltip("Layers the camera will collide with (excludes Player, UI, and Ignore Raycast by default).")]
@@ -103,6 +133,15 @@ public class ThirdPersonCamera : CameraData
     [System.NonSerialized] private float lastHalfWidth = 0.25f;
     [System.NonSerialized] private float lastHalfHeight = 0.25f;
 
+    // Aim mode runtime state
+    [System.NonSerialized] private bool isAiming;
+    [System.NonSerialized] private bool isLeftShoulder;
+    [System.NonSerialized] private float aimWeight;
+    [System.NonSerialized] private float aimWeightVelocity;
+    [System.NonSerialized] private Vector3 currentShoulderOffset;
+    [System.NonSerialized] private Vector3 shoulderOffsetVelocity;
+    [System.NonSerialized] private float fovVelocity;
+
     private static readonly RaycastHit[] s_HitBuffer = new RaycastHit[16];
 
     [System.Serializable]
@@ -147,6 +186,7 @@ public class ThirdPersonCamera : CameraData
             Vector3 flatForward = new Vector3(camera.transform.forward.x, 0f, camera.transform.forward.z).normalized;
             float pitchAngle = Vector3.Angle(flatForward, camera.transform.forward);
             currentPitch = (camera.transform.forward.y > 0) ? -pitchAngle : pitchAngle;
+            camera.fieldOfView = defaultFOV;
         }
         else
         {
@@ -162,14 +202,28 @@ public class ThirdPersonCamera : CameraData
         currentPivot = pivot;
         lastResolvedPosition = pivot + Quaternion.Euler(currentPitch, yawInput, 0f) * Vector3.back * currentCollisionDistance;
         lastResolvedRotation = Quaternion.Euler(currentPitch, yawInput, 0f);
+
+        aimWeight = 0f;
+        aimWeightVelocity = 0f;
+        currentShoulderOffset = Vector3.zero;
+        shoulderOffsetVelocity = Vector3.zero;
+        fovVelocity = 0f;
+        isAiming = false;
+        isLeftShoulder = false;
     }
 
     public override void onUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
     {
         base.onUpdate(camera, target, dt, input);
 
-        yawInput += Input.GetAxisRaw("Mouse X") * mouseSensitivity;
-        pitchInput -= Input.GetAxisRaw("Mouse Y") * mouseSensitivity;
+        if (enableAimMode && Input.GetKeyDown(switchShoulderKey))
+        {
+            isLeftShoulder = !isLeftShoulder;
+        }
+
+        float sensitivity = mouseSensitivity * Mathf.Lerp(1f, aimSensitivityMultiplier, aimWeight);
+        yawInput += Input.GetAxisRaw("Mouse X") * sensitivity;
+        pitchInput -= Input.GetAxisRaw("Mouse Y") * sensitivity;
         pitchInput = Mathf.Clamp(pitchInput, minPitch, maxPitch);
     }
 
@@ -179,13 +233,54 @@ public class ThirdPersonCamera : CameraData
 
         if (target == null || camera == null) return;
 
-        currentDistance = Mathf.SmoothDamp(currentDistance, distance, ref distanceVelocity, lerpValue);
+        // 1. Evaluate Aim Mode state and transition
+        bool wantsAim = enableAimMode && Input.GetKey(aimKey);
+        aimWeight = Mathf.SmoothDamp(aimWeight, wantsAim ? 1f : 0f, ref aimWeightVelocity, aimTransitionTime);
+        isAiming = aimWeight > 0.05f;
+
+        if (rotateCharacterWhenAiming)
+        {
+            canRotateWithAim = isAiming;
+        }
+
+        // 2. Smooth Field of View (ADS Zoom)
+        float targetFOV = Mathf.Lerp(defaultFOV, aimFOV, aimWeight);
+        camera.fieldOfView = Mathf.SmoothDamp(camera.fieldOfView, targetFOV, ref fovVelocity, aimTransitionTime);
+
+        // 3. Smooth distance, pitch, and pivot position
+        float targetNominalDistance = Mathf.Lerp(distance, aimDistance, aimWeight);
+        currentDistance = Mathf.SmoothDamp(currentDistance, targetNominalDistance, ref distanceVelocity, lerpValue);
         currentPitch = Mathf.SmoothDamp(currentPitch, pitchInput, ref pitchVelocity, lerpValue);
         currentPivot = Vector3.SmoothDamp(currentPivot, target.position + Vector3.up * targetHeight, ref offsetVelocity, lerpValue);
 
         Quaternion rotation = Quaternion.Euler(currentPitch, yawInput, 0f);
 
-        float minSafeDistance = ResolveWhiskerCollisions(camera, target, currentPivot, rotation, currentDistance);
+        // 4. Calculate Shoulder Offset (with wall clearance check)
+        Vector3 targetShoulder = wantsAim
+            ? new Vector3(isLeftShoulder ? -shoulderOffset.x : shoulderOffset.x, shoulderOffset.y, shoulderOffset.z)
+            : Vector3.zero;
+        currentShoulderOffset = Vector3.SmoothDamp(currentShoulderOffset, targetShoulder, ref shoulderOffsetVelocity, aimTransitionTime);
+
+        Vector3 shoulderWorld = rotation * currentShoulderOffset;
+        Vector3 whiskerOrigin = currentPivot;
+
+        if (shoulderWorld.sqrMagnitude > 0.0001f)
+        {
+            float shoulderDist = shoulderWorld.magnitude;
+            Vector3 shoulderDir = shoulderWorld / shoulderDist;
+            if (Physics.Raycast(currentPivot, shoulderDir, out RaycastHit sHit, shoulderDist + collisionMargin, collisionLayers, triggerInteraction))
+            {
+                if (target == null || (sHit.collider.transform != target && !sHit.collider.transform.IsChildOf(target)))
+                {
+                    float clearDist = Mathf.Max(sHit.distance - collisionMargin, 0f);
+                    shoulderWorld = shoulderDir * clearDist;
+                }
+            }
+            whiskerOrigin = currentPivot + shoulderWorld;
+        }
+
+        // 5. Perform Whisker Collision resolution from the shoulder origin
+        float minSafeDistance = ResolveWhiskerCollisions(camera, target, whiskerOrigin, rotation, currentDistance);
 
         if (minSafeDistance < currentCollisionDistance)
         {
@@ -212,7 +307,8 @@ public class ThirdPersonCamera : CameraData
                 Mathf.Max(collisionRecoveryTime, 0.001f));
         }
 
-        currentOffSet = (rotation * Vector3.back * currentCollisionDistance);
+        // 6. Set camera position and rotation
+        currentOffSet = shoulderWorld + (rotation * Vector3.back * currentCollisionDistance);
         Vector3 finalPosition = currentPivot + currentOffSet;
 
         camera.transform.position = finalPosition;
@@ -229,11 +325,11 @@ public class ThirdPersonCamera : CameraData
 
         if (showDebugVisualization && showInGameView)
         {
-            DrawRuntimeDebug();
+            DrawRuntimeDebug(whiskerOrigin);
         }
     }
 
-    private float ResolveWhiskerCollisions(Camera camera, Transform target, Vector3 pivot, Quaternion rotation, float targetDist)
+    private float ResolveWhiskerCollisions(Camera camera, Transform target, Vector3 origin, Quaternion rotation, float targetDist)
     {
         ComputeWhiskerExtents(camera, out float halfWidth, out float halfHeight);
         lastHalfWidth = halfWidth;
@@ -247,12 +343,12 @@ public class ThirdPersonCamera : CameraData
         for (int i = 0; i < activeWhiskers.Count; i++)
         {
             CameraWhisker whisker = activeWhiskers[i];
-            whisker.origin = pivot;
+            whisker.origin = origin;
 
             Vector3 localWhiskerPos = new Vector3(whisker.localOffset.x, whisker.localOffset.y, -targetDist);
-            whisker.target = pivot + (rotation * localWhiskerPos);
+            whisker.target = origin + (rotation * localWhiskerPos);
 
-            Vector3 toTarget = whisker.target - pivot;
+            Vector3 toTarget = whisker.target - origin;
             whisker.maxDistance = toTarget.magnitude;
             whisker.direction = whisker.maxDistance > 0.0001f ? toTarget / whisker.maxDistance : boomDir;
 
@@ -353,7 +449,7 @@ public class ThirdPersonCamera : CameraData
         }
     }
 
-    private void DrawRuntimeDebug()
+    private void DrawRuntimeDebug(Vector3 origin)
     {
         for (int i = 0; i < activeWhiskers.Count; i++)
         {
@@ -370,7 +466,7 @@ public class ThirdPersonCamera : CameraData
             }
         }
 
-        Debug.DrawLine(currentPivot, lastResolvedPosition, resolvedBoomColor);
+        Debug.DrawLine(origin, lastResolvedPosition, resolvedBoomColor);
 
         Vector3 camRight = lastResolvedRotation * Vector3.right * lastHalfWidth;
         Vector3 camUp = lastResolvedRotation * Vector3.up * lastHalfHeight;
