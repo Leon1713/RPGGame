@@ -29,7 +29,7 @@ MonoBehaviour:
   inputPriority: 1
   baseDamage: 20
   elementTag: element.fire
-  attackRange: 2
+  attackRange: 1.5
   attackAngle: 90
   hitboxOffset: {x: 0, y: 1, z: 0.5}
   enemyLayers:

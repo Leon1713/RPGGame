@@ -9,6 +9,7 @@ public class VFXListener : MonoBehaviour
     [SerializeField] private ParticleSystem shieldBreakVFX;
 
     [Header("Looping Status VFX (Active While Tag Exists)")]
+    [SerializeField] private BurningVFX burningVFX;
     [SerializeField] private GameObject frozenIceVFX;
     [SerializeField] private GameObject stunnedStarsVFX;
 
@@ -19,7 +20,6 @@ public class VFXListener : MonoBehaviour
 
     private TagSystem tags;
     private StatusEffectListener statusListener;
-    private BurningVFX burningVFX; // optional procedural burning effect
 
     private LocomotionController motor;
 
@@ -28,7 +28,6 @@ public class VFXListener : MonoBehaviour
         motor = GetComponent<LocomotionController>();
         tags = GetComponent<TagSystem>();
         statusListener = GetComponent<StatusEffectListener>();
-        burningVFX = GetComponent<BurningVFX>();
     }
 
     private void OnEnable()

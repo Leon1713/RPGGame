@@ -29,6 +29,14 @@ public class LocomotionController : MonoBehaviour
 
     public float jumpGroundDelay => (data != null && data.lastJumpBufferTime > 0.01f) ? data.lastJumpBufferTime : 0.2f;
 
+    // Ice: 0 = normal ground, 1 = full ice. Persists while airborne (last surface stood on).
+    [SerializeField]
+    float iceFactor;
+    public float IceFactor => iceFactor;
+    public bool isOnIce => isGrounded && iceFactor > 0.01f;
+    Collider lastSurfaceCollider;
+    IceSurface lastIceSurface;
+
     private void Awake()
     {
         rb = this.GetComponent<Rigidbody>();
@@ -101,6 +109,7 @@ public class LocomotionController : MonoBehaviour
             if (Physics.Raycast(groundCheck.transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 0.4f, groundLayer))
             {
                 slopeNormal = hit.normal;
+                updateSurface(hit.collider);
 
                 if (Vector3.Dot(oldSlopeNormal, slopeNormal) < 0.999f)
                 {
@@ -117,6 +126,13 @@ public class LocomotionController : MonoBehaviour
 
         bool onSlope = physicallyGrounded && Vector3.Angle(Vector3.up, slopeNormal) > 0.1f;
         rb.useGravity = !onSlope;
+        updateIceTag();
+
+        // Ice handling (blended by iceFactor). Airborne keeps the last surface's traction if configured.
+        float ice = (physicallyGrounded || data.iceAffectsAirControl) ? iceFactor : 0f;
+        float maxSpeed = data.maxSpeed * Mathf.Lerp(1f, data.iceMaxSpeedMultiplier, ice);
+        float acceleration = data.acceleration * Mathf.Lerp(1f, data.iceAccelerationMultiplier, ice);
+        float deceleration = data.deceleration * Mathf.Lerp(1f, data.iceDecelerationMultiplier, ice);
 
         Vector3 targetVel;
         if (tags.has(GameplayTags.Locked.movementLock))
@@ -130,13 +146,25 @@ public class LocomotionController : MonoBehaviour
             {
                 slopeMoveDir = slopeMoveDir.normalized * moveDir.magnitude;
             }
-            targetVel = slopeMoveDir * data.maxSpeed;
+            targetVel = slopeMoveDir * maxSpeed;
         }
         else
         {
             // When not on a slope (flat ground or airborne/jumping), strictly horizontal movement
-            targetVel = moveDir * data.maxSpeed;
+            targetVel = moveDir * maxSpeed;
             targetVel.y = 0f;
+        }
+
+        // Icy slopes: gravity pulls the character downhill (gravity is disabled on slopes otherwise)
+        if (onSlope && ice > 0.01f && data.iceSlopeGravityScale > 0f)
+        {
+            Vector3 downhillAccel = Vector3.ProjectOnPlane(customGrav, slopeNormal);
+            if (downhillAccel.sqrMagnitude > 0.0001f)
+            {
+                float downhillSpeed = Vector3.Dot(rb.linearVelocity, downhillAccel.normalized);
+                float speedFalloff = Mathf.Clamp01(1f - downhillSpeed / Mathf.Max(0.01f, data.iceMaxSlideSpeed));
+                rb.AddForce(downhillAccel * (data.iceSlopeGravityScale * ice * speedFalloff), ForceMode.Acceleration);
+            }
         }
 
         Vector3 currentVel = onSlope ? rb.linearVelocity : new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
@@ -148,12 +176,52 @@ public class LocomotionController : MonoBehaviour
             return;
         }
 
+        Vector3 desiredVel = targetVel;
+        targetVel = Vector3.Lerp(currentVel, targetVel, LerpAmount);
         // Velocity difference calculation
         Vector3 VelDif = targetVel - currentVel;
-        float accelRate = ((targetVel.sqrMagnitude) > 0.01f) ? data.acceleration : data.deceleration;
+        // On ice, choose accel/decel from the intended (un-lerped) velocity so releasing input uses ice deceleration
+        Vector3 rateRef = (ice > 0.01f) ? desiredVel : targetVel;
+        float accelRate = ((rateRef.sqrMagnitude) > 0.01f) ? acceleration : deceleration;
         Vector3 result = VelDif * accelRate;
 
         rb.AddForce(result, ForceMode.Force);
+    }
+
+    void updateSurface(Collider col)
+    {
+        if (col != lastSurfaceCollider)
+        {
+            lastSurfaceCollider = col;
+            lastIceSurface = (col != null) ? col.GetComponentInParent<IceSurface>() : null;
+        }
+
+        iceFactor = evaluateIce(col);
+    }
+
+    float evaluateIce(Collider col)
+    {
+        if (col == null || col.isTrigger)
+            return 0f;
+
+        if (lastIceSurface != null && lastIceSurface.enabled)
+            return Mathf.Clamp01(lastIceSurface.slipperiness);
+
+        PhysicsMaterial mat = col.sharedMaterial;
+        if (data.detectIceByFriction && mat != null && mat.dynamicFriction <= data.iceFrictionThreshold)
+            return 1f;
+
+        return 0f;
+    }
+
+    void updateIceTag()
+    {
+        bool onIce = isOnIce;
+        bool hasTag = tags.has(GameplayTags.State.onIce);
+        if (onIce && !hasTag)
+            tags.add(GameplayTags.State.onIce);
+        else if (!onIce && hasTag)
+            tags.removeStack(GameplayTags.State.onIce);
     }
 
     private void FixedUpdate()
@@ -164,9 +232,11 @@ public class LocomotionController : MonoBehaviour
         applyCustomGravity();
         applyBufferedForce();
         if(!tags.has(GameplayTags.State.hitStun))
-        moveSlope(1);
+        moveSlope(1.0f);
 
-        if (tags.has(GameplayTags.Locked.movementLock))
+        // On ice, locked movement keeps sliding (decelerated by moveSlope) instead of stopping dead
+        bool slideLocked = data.iceSlideWhileLocked && iceFactor > 0.01f && !tags.has(GameplayTags.State.hitStun);
+        if (tags.has(GameplayTags.Locked.movementLock) && !slideLocked)
             rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
     }
 
@@ -178,7 +248,7 @@ public class LocomotionController : MonoBehaviour
             return false;
         }
 
-        if (Physics.CheckSphere(groundCheck.transform.position, 0.1f, groundLayer))
+        if (Physics.CheckSphere(groundCheck.transform.position, 0.1f, groundLayer, QueryTriggerInteraction.Ignore))
         {
             lastGroundedTime = Time.time;
         }

@@ -5,6 +5,7 @@ public static class GameplayTags
     public static class State
     {
         public const string grounded = "state.grounded";
+        public const string onIce = "state.on_ice";
         public const string hit = "state.hit";
         public const string hitStun = "state.hit_stun";
         public const string shieldBroken = "state.shield_broken";
@@ -38,6 +39,19 @@ public static class GameplayTags
     {
         public const string melee = "weapon.melee";
         public const string ranged = "weapon.ranged";
+    }
+
+    public static class Puzzle
+    {
+        // ice puzzle
+        public const string water = "puzzle.water";
+        public const string ice = "puzzle.ice";
+        // electric puzzle
+        public const string on = "puzzle.on";
+        public const string off = "puzzle.off";
+        //fire puzzle
+        public const string burn = "puzzle.burn";
+
     }
     public static class Shield
     {

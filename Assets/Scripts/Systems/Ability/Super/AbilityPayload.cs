@@ -10,7 +10,9 @@ public class AbilityPayload
     private LocomotionController _motor;
     public LocomotionController Motor => _motor ??= Entity.GetComponent<LocomotionController>();
     private Animator _animator;
-    public Animator Animator => _animator ??= Entity.GetComponent<Animator>();
+    public Animator Animator => _animator ??= Entity.GetComponentInChildren<Animator>();
+    private CombatAnimationRelay _animRelay;
+    public CombatAnimationRelay AnimRelay => _animRelay ??= Entity.GetComponentInChildren<CombatAnimationRelay>();
     private HealthComponent _health;
     public HealthComponent Health => _health ??= Entity.GetComponent<HealthComponent>();
     // Generic fallback for any special or future components

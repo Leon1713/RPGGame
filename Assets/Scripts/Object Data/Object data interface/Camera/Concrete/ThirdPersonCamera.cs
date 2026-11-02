@@ -87,6 +87,14 @@ public class ThirdPersonCamera : CameraData
 
         Vector3 desiredPosition = currentPivot + currentOffSet;
 
+        //cast ray from player to camera position to check if there is an object in between
+        Ray ray = new Ray(currentPivot, desiredPosition - currentPivot);
+        Debug.DrawRay(ray.origin, ray.direction * currentDistance);
+        if(Physics.Raycast(ray, out RaycastHit hit, currentDistance ))
+        {
+            desiredPosition = hit.point;
+
+        }
 
         camera.transform.position = desiredPosition;
         camera.transform.rotation = rotation;
