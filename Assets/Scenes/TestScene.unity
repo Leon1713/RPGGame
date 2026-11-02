@@ -230,7 +230,7 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
-  orthographic: 0
+  orthographic: 1
   orthographic size: 5
   m_Depth: -1
   m_CullingMask:
@@ -417,6 +417,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 3223011967624326520, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.1849797
@@ -481,6 +485,10 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 265111159}
+    - target: {fileID: 7173053268629738477, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8747617076701382604, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -528,7 +536,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 372451083}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 1ad9cddaf16480845b9816e7b3844656, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -10486,7 +10494,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 655603336}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 1ad9cddaf16480845b9816e7b3844656, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

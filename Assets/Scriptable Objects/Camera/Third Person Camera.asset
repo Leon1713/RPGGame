@@ -17,7 +17,29 @@ MonoBehaviour:
   type: 1
   lerpValue: 0.2
   fov: 0
-  yaw: 7607.227
-  pitch: -14.498564
-  startPitch: 20.001509
-  offset: {x: 0, y: 1.82, z: -5}
+  distance: 5
+  targetHeight: 1.5
+  minPitch: -20
+  maxPitch: 60
+  mouseSensitivity: 3
+  defaultPitch: 15
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 347
+  triggerInteraction: 1
+  minDistance: 0.4
+  collisionMargin: 0.25
+  whiskerRadius: 0.25
+  useFrustumDimensions: 1
+  includeEdgeWhiskers: 1
+  instantOcclusionSnap: 1
+  occlusionSnapTime: 0.02
+  collisionRecoveryTime: 0.2
+  showDebugVisualization: 1
+  showInGameView: 1
+  showGizmos: 1
+  clearWhiskerColor: {r: 0.2, g: 1, b: 0.3, a: 0.75}
+  hitWhiskerColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  penetrationWhiskerColor: {r: 1, g: 0.5, b: 0, a: 0.25}
+  resolvedBoomColor: {r: 0, g: 0.85, b: 1, a: 0.9}
+  cameraVolumeColor: {r: 1, g: 0.92, b: 0.016, a: 0.6}

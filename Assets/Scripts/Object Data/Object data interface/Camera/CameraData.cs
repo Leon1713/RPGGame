@@ -1,6 +1,8 @@
 using UnityEngine;
 
-
+/// <summary>
+/// Base ScriptableObject data container and lifecycle interface for camera controllers.
+/// </summary>
 public abstract class CameraData : ScriptableObject
 {
     public OrientationProvider orientationProvider;
@@ -22,4 +24,5 @@ public abstract class CameraData : ScriptableObject
     public virtual void onFixedUpdate(Camera camera, Transform target, float fixedDt, InputBroker input = null) { }
     public virtual void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null) { }
     public virtual void onExit() { }
+    public virtual void onDrawGizmos(Camera camera, Transform target) { }
 }

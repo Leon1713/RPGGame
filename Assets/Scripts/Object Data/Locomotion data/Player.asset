@@ -19,3 +19,12 @@ MonoBehaviour:
   jumpForce: 4
   lastJumpBufferTime: 0.1
   lastGroundBufferTime: 0.1
+  iceAccelerationMultiplier: 0.25
+  iceDecelerationMultiplier: 0.05
+  iceMaxSpeedMultiplier: 1.2
+  iceSlopeGravityScale: 1
+  iceMaxSlideSpeed: 12
+  iceAffectsAirControl: 1
+  iceSlideWhileLocked: 1
+  detectIceByFriction: 0
+  iceFrictionThreshold: 0.05

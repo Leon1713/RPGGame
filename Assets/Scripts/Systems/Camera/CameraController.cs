@@ -1,7 +1,9 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Manages active camera profiles, delegates lifecycle updates to CameraData, and exposes gizmo visualization.
+/// </summary>
 public class CameraController : MonoBehaviour
 {
     public InputBroker inputBroker;
@@ -11,11 +13,16 @@ public class CameraController : MonoBehaviour
     public List<CameraData> cameras;
     public int currentCameraIndex = 0;
     private OrientationController orientationController;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        orientationController = player.GetComponent<OrientationController>();
-        if(cameras.Count > 0)
+        if (player != null)
+        {
+            orientationController = player.GetComponent<OrientationController>();
+        }
+
+        if (cameras != null && cameras.Count > 0)
         {
             activeCam = cameras[0];
             currentCameraIndex = 0;
@@ -29,6 +36,7 @@ public class CameraController : MonoBehaviour
     {
         cameras.Add(c);
     }
+
     // Update is called once per frame
     void Update()
     {
@@ -37,6 +45,7 @@ public class CameraController : MonoBehaviour
         activeCam.onUpdate(mainCamera, player, Time.deltaTime, inputBroker);
         configureOrientation();
     }
+
     private void LateUpdate()
     {
         if (!activeCam)
@@ -51,6 +60,20 @@ public class CameraController : MonoBehaviour
         activeCam.onFixedUpdate(mainCamera, player, Time.fixedDeltaTime, inputBroker);
     }
 
+    private void OnDrawGizmos()
+    {
+        CameraData camToDraw = activeCam;
+        if (camToDraw == null && cameras != null && currentCameraIndex >= 0 && currentCameraIndex < cameras.Count)
+        {
+            camToDraw = cameras[currentCameraIndex];
+        }
+
+        if (camToDraw != null)
+        {
+            camToDraw.onDrawGizmos(mainCamera, player);
+        }
+    }
+
     public void nextCamera()
     {
         if (cameras.Count == 0)
@@ -59,14 +82,15 @@ public class CameraController : MonoBehaviour
         switchCamera(nextIndex);
         currentCameraIndex = nextIndex;
     }
+
     public void switchCamera(int index)
     {
-        if(!ListExtensions.TryGetAtIndex<CameraData>(cameras,index, out CameraData active))
+        if (!ListExtensions.TryGetAtIndex<CameraData>(cameras, index, out CameraData active))
         {
             return;
         }
 
-        if(activeCam)
+        if (activeCam)
             activeCam.onExit();
         activeCam = cameras[index];
         activeCam.onEnter(mainCamera, player, inputBroker);
