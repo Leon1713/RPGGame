@@ -15,7 +15,6 @@ public class HealthComponent : MonoBehaviour
     public event Action onDeath;
     private void Awake()
     {
-        currentHealth = maxHealth;
         shield = GetComponent<ElementalShieldComponent>();
 
         tags = GetComponent<TagSystem>();
