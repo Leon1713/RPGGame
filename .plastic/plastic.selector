@@ -1,0 +1,4 @@
+repository "RPGGame 2026-11-04_17-30-29/RPGGame@18968420314060@cloud"
+  path "/"
+    br "/main"
+    co "/main"
