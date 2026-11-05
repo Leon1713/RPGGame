@@ -10,6 +10,14 @@ public static class GameplayTags
         public const string hitStun = "state.hit_stun";
         public const string shieldBroken = "state.shield_broken";
         public const string dead = "state.dead";
+        public const string attacking = "state.combat.attacking";
+        public const string jumping = "state.movement.jumping";
+        public const string airborne = "state.movement.airborne";
+    }
+    public static class Cooldown
+    {
+        public const string meleeAttack = "cooldown.melee_attack";
+        public const string jump = "cooldown.jump";
     }
     public static class Locked
     {
