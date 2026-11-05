@@ -11064,7 +11064,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -11117,7 +11117,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -15710,7 +15710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7251879486380165639, guid: c2f6a8962aac3814aa56cb9647c93470, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16024,7 +16024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7251879486380165639, guid: c2f6a8962aac3814aa56cb9647c93470, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -33134,7 +33134,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3879932524450177447}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: a85af8f4946004c4dae0fb945dca0cfd, type: 2}
   m_CullingMode: 0
@@ -33315,7 +33315,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ad0c937df5f09d4a8ce44a7d1cab664, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSystem
-  currentSelectedElement: element.frost
+  currentSelectedElement: element.fire
+  startingElements:
+  - element.fire
+  - element.frost
+  - element.thunder
+  cycleElementKey: 113
+  numberKeysSelectElement: 1
 --- !u!114 &5337945477950489078
 MonoBehaviour:
   m_ObjectHideFlags: 0

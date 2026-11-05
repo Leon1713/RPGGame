@@ -841,7 +841,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSystem
   currentSelectedElement: element.frost
-  startingElements: []
+  startingElements:
+  - element.frost
   cycleElementKey: 113
   numberKeysSelectElement: 1
 --- !u!114 &489690500
