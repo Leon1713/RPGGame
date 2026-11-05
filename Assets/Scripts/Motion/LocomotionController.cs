@@ -2,7 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(TagSystem))]
-public class LocomotionController : MonoBehaviour
+public class LocomotionController : MonoBehaviour, IKnockbackable
 {
     public GameObject groundCheck;
     
@@ -282,6 +282,33 @@ public class LocomotionController : MonoBehaviour
     {
         bufferedForce = force;
         bufferedForceMode = forceMode;
+    }
+
+    public Vector3 Velocity => rb != null ? rb.linearVelocity : Vector3.zero;
+
+    public void ApplyKnockback(Vector3 velocityChange)
+    {
+        setForce(velocityChange, ForceMode.VelocityChange);
+    }
+
+    /// <summary>
+    /// Applies jump gravity and vertical jump impulse while updating ground/jump buffer state.
+    /// </summary>
+    public void PerformJump(float initialJumpVelocity, float gravity, bool clearGroundedState = true)
+    {
+        setCustomGravity(Vector3.down * gravity);
+        float currentVelY = rb != null ? rb.linearVelocity.y : 0f;
+        float velDifY = initialJumpVelocity - currentVelY;
+        setForce(Vector3.up * velDifY, ForceMode.Impulse);
+        lastJumpTime = Time.time;
+        isJumping = true;
+
+        if (clearGroundedState)
+        {
+            lastGroundedTime = float.NegativeInfinity;
+            isGrounded = false;
+            tags?.removeStack(GameplayTags.State.grounded);
+        }
     }
 
     private void applyBufferedForce()

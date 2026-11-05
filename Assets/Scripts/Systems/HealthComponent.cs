@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 [RequireComponent(typeof(TagSystem))]
-public class HealthComponent : MonoBehaviour
+public class HealthComponent : MonoBehaviour, IDamageable
 {
     public bool mustSpecifyElementToDamage = false; // If true, damage must have a valid element to be applied
     public string specifiedElementToDamage = GameplayTags.Element.none; // If mustSpecifyElementToDamage is true, this is the only element that can damage this entity
@@ -65,6 +65,10 @@ public class HealthComponent : MonoBehaviour
     }
     private void Die()
     {
+        if (tags != null && !tags.has(GameplayTags.State.dead))
+        {
+            tags.add(GameplayTags.State.dead);
+        }
         onDeath?.Invoke();
         Debug.Log($"{gameObject.name} died.");
     }
