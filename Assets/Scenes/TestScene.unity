@@ -5234,26 +5234,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 244909663827342489, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
-      propertyPath: abilities.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 244909663827342489, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
-      propertyPath: 'abilities.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e6d350507ee533c47ae909b5823aa0e3, type: 2}
-    - target: {fileID: 244909663827342489, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
-      propertyPath: 'abilities.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: a7cc0c88007fee843a034378674721f5, type: 2}
-    - target: {fileID: 244909663827342489, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
-      propertyPath: 'abilities.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 8df9f7a4c24adaa45969bce5d50f2bdc, type: 2}
-    - target: {fileID: 244909663827342489, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
-      propertyPath: 'abilities.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: dbbb8a05bf4896541ba79f16e8e4c664, type: 2}
     - target: {fileID: 255964410976925500, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -5354,7 +5334,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

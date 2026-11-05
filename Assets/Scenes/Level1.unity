@@ -906,7 +906,12 @@ GameObject:
   - component: {fileID: 780378827}
   - component: {fileID: 780378826}
   - component: {fileID: 780378832}
-  - component: {fileID: 780378833}
+  - component: {fileID: 780378839}
+  - component: {fileID: 780378838}
+  - component: {fileID: 780378837}
+  - component: {fileID: 780378836}
+  - component: {fileID: 780378835}
+  - component: {fileID: 780378834}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1026,11 +1031,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocomotionController
   groundCheck: {fileID: 689990222}
   moveDir: {x: 0, y: 0, z: 0}
+  isGrounded: 0
+  isJumping: 0
   data: {fileID: 11400000, guid: 571b94a0437aa99478f4862ccd63aca6, type: 2}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   lastJumpTime: 0
+  lastGroundedTime: 0
+  iceFactor: 0
 --- !u!114 &780378827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1087,6 +1096,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OrientationController
   orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
   target: {fileID: 780378821}
+  isRotateWithAim: 0
 --- !u!114 &780378830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1130,7 +1140,8 @@ MonoBehaviour:
   player: {fileID: 780378825}
   cameras:
   - {fileID: 11400000, guid: 18643bab7461d9a418593f61c249bbae, type: 2}
---- !u!114 &780378833
+  currentCameraIndex: 0
+--- !u!114 &780378834
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1139,12 +1150,141 @@ MonoBehaviour:
   m_GameObject: {fileID: 780378821}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df04d5d74dde74a30bc16692d7c15405, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ad0c937df5f09d4a8ce44a7d1cab664, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  m_EditorClassIdentifier: Assembly-CSharp::ElementSystem
+  currentSelectedElement: element.none
+  startingElements: []
+  cycleElementKey: 113
+  numberKeysSelectElement: 1
+--- !u!114 &780378835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780378821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5dc7bac669cbab4e8c8ceef591b274f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectListener
+  burnDuration: 4
+  burnTickInterval: 1
+  burnTickDamage: 5
+  freezeDuration: 3
+  stunDuration: 2
+  thunderChainRadius: 4
+  thunderChainDamage: 0
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hitStunDuration: 0.5
+--- !u!114 &780378836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780378821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d48916ef28f1bc45aa57904cecc9660, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  mustSpecifyElementToDamage: 0
+  specifiedElementToDamage: element.none
   maxHealth: 100
   currentHealth: 0
-  healthBarSlider: {fileID: 0}
+--- !u!114 &780378837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780378821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee3db7cc6f4b99e4c89790e0d8805847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponController
+  avaliableWeapons:
+  - weapon.melee
+  currentWeaponIndex: 0
+--- !u!114 &780378838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780378821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d715d14f9f9be1942bfba1875b2fd0c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeAttackComponent
+  baseDamage: 20
+  fallbackElementTag: element.none
+  attackRange: 1.5
+  attackAngle: 90
+  hitboxOffset: {x: 0, y: 1, z: 0.5}
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 320
+  targetKnockbackSpeed: 5
+  attackerRecoilSpeed: 10
+  attackCooldown: 0.4
+  attackDuration: 0.2
+  inputBufferTime: 0.2
+  animationTrigger: Attack
+  tagRequirements:
+    requiredTags:
+    - weapon.melee
+    blockingTags:
+    - status.stunned
+    - status.frozen
+    - weapon.ranged
+    - state.hit_stun
+    - state.dead
+    interruptTags:
+    - status.stunned
+    - status.frozen
+    - state.dead
+    tagsAddedWhileActive:
+    - state.combat.attacking
+  drawDebugHitbox: 0
+  debugDrawDuration: 0.5
+  hitboxColor: {r: 1, g: 0.2, b: 0.2, a: 0.85}
+  hitTargetColor: {r: 0, g: 1, b: 0, a: 1}
+--- !u!114 &780378839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780378821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18e7ed9fce09ef40bcab80fada2e9c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JumpComponent
+  numJumps: 0
+  jumpHeight: 2
+  timeToApex: 0.4
+  cooldown: 0
+  inputBufferTime: 0.2
+  tagRequirements:
+    requiredTags:
+    - state.grounded
+    blockingTags:
+    - lock.jump
+    - lock.movement
+    - status.stunned
+    - status.frozen
+    - state.hit_stun
+    - state.dead
+    interruptTags: []
+    tagsAddedWhileActive: []
 --- !u!1 &904831097
 GameObject:
   m_ObjectHideFlags: 0
