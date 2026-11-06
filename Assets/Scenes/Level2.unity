@@ -319,6 +319,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -495,6 +497,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -875,6 +879,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -1417,6 +1423,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -1585,6 +1593,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 2570833698471474609, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: drawDebugHitbox
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2960303969172491968, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -1684,6 +1696,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1271096956749367878, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
       insertIndex: -1
       addedObject: {fileID: 489690513}
+    - targetCorrespondingSourceObject: {fileID: 1271096956749367878, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 489690526}
   m_SourcePrefab: {fileID: 100100000, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
 --- !u!1 &489690496 stripped
 GameObject:
@@ -1772,7 +1787,7 @@ MonoBehaviour:
   mustSpecifyElementToDamage: 0
   specifiedElementToDamage: element.none
   maxHealth: 100
-  currentHealth: 50
+  currentHealth: 100
 --- !u!114 &489690513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1789,6 +1804,18 @@ MonoBehaviour:
   reloadDelay: 2
   waterMessage: Brrr! The lake is freezing. Back to the last checkpoint.
   deathMessage: You were defeated...
+--- !u!114 &489690526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489690496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f339ae0a74aed42b84276589505a2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level2AttackDebugger
 --- !u!1 &518069421
 GameObject:
   m_ObjectHideFlags: 0
@@ -2064,6 +2091,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -2240,6 +2269,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -2416,6 +2447,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -2623,6 +2656,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -2834,6 +2869,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -3010,6 +3047,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -3186,6 +3225,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -3362,6 +3403,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -4032,6 +4075,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
@@ -4343,6 +4388,8 @@ MonoBehaviour:
   warningSeconds: 2
   warningFlashSpeed: 8
   freezeTrapsEnemies: 1
+  addHitZone: 1
+  hitZoneHeight: 2
   onFrozen:
     m_PersistentCalls:
       m_Calls: []
