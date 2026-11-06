@@ -18,6 +18,10 @@ public class ElementPickup : MonoBehaviour
     public float bobHeight = 0.2f;
     public float bobSpeed = 2f;
 
+    [Header("Seal")]
+    [Tooltip("Optional: the orb can't be collected until this ice block is melted")]
+    public MeltableIceBlock sealedBy;
+
     [Header("Optional")]
     public GameObject collectVFX;
     public UnityEvent onCollected;
@@ -37,8 +41,15 @@ public class ElementPickup : MonoBehaviour
         transform.position = basePos + Vector3.up * (Mathf.Sin(Time.time * bobSpeed) * bobHeight);
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other) { TryCollect(other); }
+
+    // also checked every physics step, so a player already touching the orb collects it the moment the seal melts
+    void OnTriggerStay(Collider other) { TryCollect(other); }
+
+    void TryCollect(Collider other)
     {
+        if (sealedBy != null && !sealedBy.IsMelted) return;
+
         ElementSystem es = other.GetComponentInParent<ElementSystem>();
         if (es == null) return;
 
