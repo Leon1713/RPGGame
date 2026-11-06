@@ -2,7 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(TagSystem))]
-public class LocomotionController : MonoBehaviour
+public class LocomotionController : MonoBehaviour, IKnockbackable
 {
     public GameObject groundCheck;
     
@@ -36,6 +36,15 @@ public class LocomotionController : MonoBehaviour
     public bool isOnIce => isGrounded && iceFactor > 0.01f;
     Collider lastSurfaceCollider;
     IceSurface lastIceSurface;
+
+    private Vector3 platformVelocity = Vector3.zero;
+    private Vector3 lastPlatformVelocity = Vector3.zero;
+    private Vector3 activePlatformVelocity = Vector3.zero;
+
+    public void SetPlatformVelocity(Vector3 velocity)
+    {
+        platformVelocity = velocity;
+    }
 
     private void Awake()
     {
@@ -77,12 +86,13 @@ public class LocomotionController : MonoBehaviour
     public void move(float lerpAmount)
     {
         Vector3 targetVel = (tags.has(GameplayTags.Locked.movementLock)) ? Vector3.zero : moveDir * data.maxSpeed;
-        Vector3 currentHorizontalVel = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+        Vector3 platformHorizVel = new Vector3(activePlatformVelocity.x, 0f, activePlatformVelocity.z);
+        Vector3 currentHorizontalVel = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z) - platformHorizVel;
 
         // prevents sliding
         if (targetVel.sqrMagnitude < 0.01f && currentHorizontalVel.sqrMagnitude < 0.01f)
         {
-            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            rb.linearVelocity = new Vector3(platformHorizVel.x, rb.linearVelocity.y, platformHorizVel.z);
             return;
         }
 
@@ -167,12 +177,18 @@ public class LocomotionController : MonoBehaviour
             }
         }
 
-        Vector3 currentVel = onSlope ? rb.linearVelocity : new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        Vector3 platformHorizVel = new Vector3(activePlatformVelocity.x, 0f, activePlatformVelocity.z);
+        Vector3 currentVel = onSlope
+            ? (rb.linearVelocity - activePlatformVelocity)
+            : (new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z) - platformHorizVel);
 
         // Prevents sliding on flat ground when stationary
         if (!onSlope && targetVel.sqrMagnitude < 0.01f && currentVel.sqrMagnitude < 0.01f)
         {
-            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            float velY = (physicallyGrounded && Mathf.Abs(activePlatformVelocity.y) > 0.0001f)
+                ? activePlatformVelocity.y
+                : rb.linearVelocity.y;
+            rb.linearVelocity = new Vector3(platformHorizVel.x, velY, platformHorizVel.z);
             return;
         }
 
@@ -186,6 +202,11 @@ public class LocomotionController : MonoBehaviour
         Vector3 result = VelDif * accelRate;
 
         rb.AddForce(result, ForceMode.Force);
+
+        if (physicallyGrounded && Mathf.Abs(activePlatformVelocity.y) > 0.0001f)
+        {
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, activePlatformVelocity.y, rb.linearVelocity.z);
+        }
     }
 
     void updateSurface(Collider col)
@@ -229,6 +250,16 @@ public class LocomotionController : MonoBehaviour
         checkJump();
         isGrounded = isGround();
 
+        activePlatformVelocity = (isGrounded && !isJumping) ? platformVelocity : Vector3.zero;
+        if (isGrounded && !isJumping)
+        {
+            Vector3 platformDelta = activePlatformVelocity - lastPlatformVelocity;
+            if (platformDelta.sqrMagnitude > 0.000001f)
+            {
+                rb.linearVelocity += new Vector3(platformDelta.x, 0f, platformDelta.z);
+            }
+        }
+
         applyCustomGravity();
         applyBufferedForce();
         if(!tags.has(GameplayTags.State.hitStun))
@@ -237,7 +268,10 @@ public class LocomotionController : MonoBehaviour
         // On ice, locked movement keeps sliding (decelerated by moveSlope) instead of stopping dead
         bool slideLocked = data.iceSlideWhileLocked && iceFactor > 0.01f && !tags.has(GameplayTags.State.hitStun);
         if (tags.has(GameplayTags.Locked.movementLock) && !slideLocked)
-            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            rb.linearVelocity = new Vector3(activePlatformVelocity.x, rb.linearVelocity.y, activePlatformVelocity.z);
+
+        lastPlatformVelocity = activePlatformVelocity;
+        platformVelocity = Vector3.zero;
     }
 
     private bool isGround()
@@ -282,6 +316,33 @@ public class LocomotionController : MonoBehaviour
     {
         bufferedForce = force;
         bufferedForceMode = forceMode;
+    }
+
+    public Vector3 Velocity => rb != null ? rb.linearVelocity : Vector3.zero;
+
+    public void ApplyKnockback(Vector3 velocityChange)
+    {
+        setForce(velocityChange, ForceMode.VelocityChange);
+    }
+
+    /// <summary>
+    /// Applies jump gravity and vertical jump impulse while updating ground/jump buffer state.
+    /// </summary>
+    public void PerformJump(float initialJumpVelocity, float gravity, bool clearGroundedState = true)
+    {
+        setCustomGravity(Vector3.down * gravity);
+        float currentVelY = rb != null ? rb.linearVelocity.y : 0f;
+        float velDifY = initialJumpVelocity - currentVelY;
+        setForce(Vector3.up * velDifY, ForceMode.Impulse);
+        lastJumpTime = Time.time;
+        isJumping = true;
+
+        if (clearGroundedState)
+        {
+            lastGroundedTime = float.NegativeInfinity;
+            isGrounded = false;
+            tags?.removeStack(GameplayTags.State.grounded);
+        }
     }
 
     private void applyBufferedForce()

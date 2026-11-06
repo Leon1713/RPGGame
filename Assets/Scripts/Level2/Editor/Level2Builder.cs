@@ -251,24 +251,18 @@ public static class Level2Builder
         es.currentSelectedElement = GameplayTags.Element.fire;
         report.Add("ElementSystem: starts with NONE + FIRE (fire from Level 1), FROST is collected in the level");
 
-        AbilitySystem abs = player.GetComponent<AbilitySystem>();
-        if (abs != null)
+        JumpComponent jc = Ensure<JumpComponent>(player, report);
+        Undo.RecordObject(jc, "Jump setup");
+
+        MeleeAttackComponent mac = Ensure<MeleeAttackComponent>(player, report);
+        Undo.RecordObject(mac, "Melee setup");
+        int enemyL = LayerMask.NameToLayer("Enemy");
+        int interL = LayerMask.NameToLayer("Interactables");
+        if (enemyL >= 0 && interL >= 0)
         {
-            Undo.RecordObject(abs, "Abilities");
-            if (abs.rootEntity == null) abs.rootEntity = player;
-            if (abs.abilities == null) abs.abilities = new List<AbilitySO>();
-            foreach (string p in new[] { "Assets/Scriptable Objects/Ability/Melee_None.asset",
-                                         "Assets/Scriptable Objects/Ability/Melee_Fire.asset",
-                                         "Assets/Scriptable Objects/Ability/Melee_ice.asset" })
-            {
-                AbilitySO a = AssetDatabase.LoadAssetAtPath<AbilitySO>(p);
-                if (a == null) { report.Add("MISSING ability asset " + p); continue; }
-                bool has = false;
-                foreach (AbilitySO x in abs.abilities) if (x != null && x.abilityName == a.abilityName) has = true;
-                if (!has) { abs.abilities.Add(a); report.Add("Added ability " + a.name); }
-            }
+            mac.enemyLayers = (1 << enemyL) | (1 << interL);
         }
-        else report.Add("WARNING: no AbilitySystem on the player");
+        report.Add("Configured JumpComponent and MeleeAttackComponent (Enemy + Interactables layers)");
 
         LocomotionController lc = player.GetComponent<LocomotionController>();
         if (lc != null)

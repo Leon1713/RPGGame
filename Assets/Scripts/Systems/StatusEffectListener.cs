@@ -46,9 +46,21 @@ public class StatusEffectListener : MonoBehaviour
 
     private void OnDisable()
     {
-        tags.onTagAdded -= HandleTagAdded;
-        tags.onTagIncrement -= HandleTagIncremented;
-        tags.onTagRemoved -= HandleTagRemoved;
+        if (tags != null)
+        {
+            tags.onTagAdded -= HandleTagAdded;
+            tags.onTagIncrement -= HandleTagIncremented;
+            tags.onTagRemoved -= HandleTagRemoved;
+
+            if (activeRoutines.ContainsKey(GameplayTags.StatusEffect.frozen))
+            {
+                tags.remove(GameplayTags.Locked.movementLock);
+            }
+            if (activeRoutines.ContainsKey(GameplayTags.StatusEffect.stunned))
+            {
+                tags.remove(GameplayTags.Locked.movementLock);
+            }
+        }
         StopAllCoroutines();
         activeRoutines.Clear();
     }

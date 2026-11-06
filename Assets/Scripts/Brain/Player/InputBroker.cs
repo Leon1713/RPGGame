@@ -9,7 +9,8 @@ public class InputBroker : MonoBehaviour
     public CameraController camController;
     OrientationController orientationController;
 
-    AbilitySystem abilitySystem = null;
+    JumpComponent jumpComponent;
+    MeleeAttackComponent meleeAttackComponent;
     Vector2 mousePos;
     InputHandler input;
     Vector3 moveDir;
@@ -20,10 +21,9 @@ public class InputBroker : MonoBehaviour
         camController = player.GetComponent<CameraController>();
         input = player.GetComponent<InputHandler>();
         locomotionController = player.GetComponent<LocomotionController>();
-        abilitySystem = player.GetComponent<AbilitySystem>();
+        jumpComponent = player.GetComponent<JumpComponent>();
+        meleeAttackComponent = player.GetComponent<MeleeAttackComponent>();
         orientationController = player.GetComponent<OrientationController>();
-
-
     }
 
     // Update is called once per frame
@@ -37,15 +37,15 @@ public class InputBroker : MonoBehaviour
 
         if (InputSystem.actions["Player/Jump"].WasPressedThisFrame())
         {
-            abilitySystem.onInputPressed(AbilityInput.Jump);
+            jumpComponent?.RequestJump();
         }
-        if(Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            camController.nextCamera();
+            camController?.nextCamera();
         }
         if (InputSystem.actions["Player/Attack"].WasPressedThisFrame())
         {
-            abilitySystem.onInputPressed(AbilityInput.primary);
+            meleeAttackComponent?.RequestAttack();
         }
     }
 

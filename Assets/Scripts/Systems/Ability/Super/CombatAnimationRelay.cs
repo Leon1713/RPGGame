@@ -51,20 +51,16 @@ public class CombatAnimationRelay : MonoBehaviour
     {
         if (!showGizmosWhenSelected) return;
 
-        var abilitySys = GetComponentInParent<AbilitySystem>();
-        if (abilitySys == null && transform.root != null)
-            abilitySys = transform.root.GetComponentInChildren<AbilitySystem>();
-
-        if (abilitySys != null && abilitySys.abilities != null)
+        var meleeComp = GetComponentInParent<MeleeAttackComponent>();
+        if (meleeComp == null && transform.root != null)
         {
-            Transform rootTransform = abilitySys.rootEntity != null ? abilitySys.rootEntity.transform : transform.root;
-            foreach (var ability in abilitySys.abilities)
-            {
-                if (ability is MeleeAttackSO melee)
-                {
-                    melee.DrawGizmoPreview(rootTransform);
-                }
-            }
+            meleeComp = transform.root.GetComponentInChildren<MeleeAttackComponent>();
+        }
+
+        if (meleeComp != null)
+        {
+            meleeComp.DrawGizmoPreview(meleeComp.transform);
+            return;
         }
     }
 }

@@ -19,6 +19,8 @@ public class ElementSystem : MonoBehaviour
     List<string> unlockedElements = new List<string>();
     public IReadOnlyList<string> UnlockedElements => unlockedElements;
 
+    private string syncedElementTag;
+
     public event Action<string> onElementChanged;
     public event Action<string> onElementLearned;
 
@@ -33,7 +35,7 @@ public class ElementSystem : MonoBehaviour
             if (!string.IsNullOrEmpty(e) && !unlockedElements.Contains(e)) unlockedElements.Add(e);
         if (!unlockedElements.Contains(currentSelectedElement)) unlockedElements.Add(currentSelectedElement);
 
-        if (!tags.has(currentSelectedElement)) tags.add(currentSelectedElement);
+        SyncElementTags();
         onElementChanged?.Invoke(currentSelectedElement);
     }
 
@@ -44,11 +46,13 @@ public class ElementSystem : MonoBehaviour
         if (!isUnlocked(element)) return;
         if (element != currentSelectedElement)
         {
-            // swap the element tag so the matching melee ability (Melee_Fire / Melee_ice ...) can activate
-            tags.removeStack(currentSelectedElement);
+            if (tags != null && !string.IsNullOrEmpty(currentSelectedElement))
+            {
+                tags.remove(currentSelectedElement);
+            }
             currentSelectedElement = element;
         }
-        if (!tags.has(currentSelectedElement)) tags.add(currentSelectedElement);
+        SyncElementTags();
         onElementChanged?.Invoke(currentSelectedElement);
     }
 
@@ -66,19 +70,38 @@ public class ElementSystem : MonoBehaviour
         switchElement(unlockedElements[(index + 1) % unlockedElements.Count]);
     }
 
-    private void Update()
+    private void SyncElementTags()
     {
-        for(int i = 0; i < unlockedElements.Count; ++i)
+        if (tags == null) return;
+
+        if (!string.IsNullOrEmpty(syncedElementTag) && syncedElementTag != currentSelectedElement)
         {
-            if(unlockedElements.TryGetAtIndex(i, out string result))
+            tags.remove(syncedElementTag);
+        }
+
+        for (int i = 0; i < unlockedElements.Count; ++i)
+        {
+            string elem = unlockedElements[i];
+            if (!string.IsNullOrEmpty(elem) && elem != currentSelectedElement && tags.has(elem))
             {
-                if(result != currentSelectedElement)
-                {
-                    tags.removeStack(result);
-                }
+                tags.remove(elem);
             }
         }
-        if (!tags.has(currentSelectedElement)) tags.add(currentSelectedElement);
+
+        if (!string.IsNullOrEmpty(currentSelectedElement) && !tags.has(currentSelectedElement))
+        {
+            tags.add(currentSelectedElement);
+        }
+
+        syncedElementTag = currentSelectedElement;
+    }
+
+    private void Update()
+    {
+        if (syncedElementTag != currentSelectedElement || (tags != null && !string.IsNullOrEmpty(currentSelectedElement) && !tags.has(currentSelectedElement)))
+        {
+            SyncElementTags();
+        }
 
         // NOTE: the old debug key (E -> thunder) was removed because E also switches camera in InputBroker.
         if (Input.GetKeyDown(cycleElementKey)) cycleElement();

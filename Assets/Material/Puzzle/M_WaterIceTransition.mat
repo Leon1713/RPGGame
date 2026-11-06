@@ -45,10 +45,10 @@ Material:
     - _CrackSharpness: 12
     - _DirectionInfluence: 0.5
     - _FreezeNoiseScale: 4
-    - _FreezeProgress: 1
+    - _FreezeProgress: 0
     - _FrostFrontWidth: 0.051
     - _Smoothness: 0.85
-    - _WaveHeight: 0.0272
+    - _WaveHeight: 0.0287
     - _WaveScale: 3.5
     - _WaveSpeed: 1.8
     m_Colors:
