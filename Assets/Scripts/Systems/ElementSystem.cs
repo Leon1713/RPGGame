@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,32 +9,61 @@ public class ElementSystem : MonoBehaviour
 {
     TagSystem tags;
     public string currentSelectedElement = GameplayTags.Element.none;
+    [Tooltip("Elements already unlocked when the level starts (e.g. element.fire carried over from Level 1)")]
+    public List<string> startingElements = new List<string>();
+    [Tooltip("Press to cycle through unlocked elements")]
+    public KeyCode cycleElementKey = KeyCode.Q;
+    [Tooltip("1 = none, 2 = fire, 3 = frost, 4 = thunder (only if unlocked)")]
+    public bool numberKeysSelectElement = true;
+
     List<string> unlockedElements = new List<string>();
+    public IReadOnlyList<string> UnlockedElements => unlockedElements;
+
+    public event Action<string> onElementChanged;
+    public event Action<string> onElementLearned;
+
+    private void Awake()
+    {
+        tags = GetComponent<TagSystem>();
+    }
 
     private void Start()
     {
-        tags = GetComponent<TagSystem>();
-        tags.add(currentSelectedElement);
-        unlockedElements.Add(currentSelectedElement);
+        foreach (string e in startingElements)
+            if (!string.IsNullOrEmpty(e) && !unlockedElements.Contains(e)) unlockedElements.Add(e);
+        if (!unlockedElements.Contains(currentSelectedElement)) unlockedElements.Add(currentSelectedElement);
+
+        if (!tags.has(currentSelectedElement)) tags.add(currentSelectedElement);
+        onElementChanged?.Invoke(currentSelectedElement);
     }
+
+    public bool isUnlocked(string element) => unlockedElements.Contains(element);
+
     public void switchElement(string element)
     {
-        foreach (string e in unlockedElements)
+        if (!isUnlocked(element)) return;
+        if (element != currentSelectedElement)
         {
-            if(e == element)
-            {
-                currentSelectedElement = element;
-            }
+            // swap the element tag so the matching melee ability (Melee_Fire / Melee_ice ...) can activate
+            tags.removeStack(currentSelectedElement);
+            currentSelectedElement = element;
         }
+        if (!tags.has(currentSelectedElement)) tags.add(currentSelectedElement);
+        onElementChanged?.Invoke(currentSelectedElement);
     }
+
     public void learnElement(string ElementTag)
     {
-        foreach(string element in  unlockedElements)
-        {
-            if (ElementTag == element)
-                return;
-        }
+        if (string.IsNullOrEmpty(ElementTag) || isUnlocked(ElementTag)) return;
         unlockedElements.Add(ElementTag);
+        onElementLearned?.Invoke(ElementTag);
+    }
+
+    public void cycleElement()
+    {
+        if (unlockedElements.Count <= 1) return;
+        int index = unlockedElements.IndexOf(currentSelectedElement);
+        switchElement(unlockedElements[(index + 1) % unlockedElements.Count]);
     }
 
     private void Update()
@@ -48,11 +78,17 @@ public class ElementSystem : MonoBehaviour
                 }
             }
         }
+        if (!tags.has(currentSelectedElement)) tags.add(currentSelectedElement);
 
-        if(Input.GetKeyDown(KeyCode.E))
+        // NOTE: the old debug key (E -> thunder) was removed because E also switches camera in InputBroker.
+        if (Input.GetKeyDown(cycleElementKey)) cycleElement();
+
+        if (numberKeysSelectElement)
         {
-            tags.remove(GameplayTags.Element.frost);
-            tags.add(GameplayTags.Element.thunder);
+            if (Input.GetKeyDown(KeyCode.Alpha1)) switchElement(GameplayTags.Element.none);
+            if (Input.GetKeyDown(KeyCode.Alpha2)) switchElement(GameplayTags.Element.fire);
+            if (Input.GetKeyDown(KeyCode.Alpha3)) switchElement(GameplayTags.Element.frost);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) switchElement(GameplayTags.Element.thunder);
         }
     }
 }
