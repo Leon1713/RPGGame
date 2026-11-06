@@ -121,6 +121,7 @@ public static class Level2Builder
         GameObject seal = Box(shrine, "IceSeal", new Vector3(5f, 0.4f + 1.1f, 14f), new Vector3(1.8f, 2.2f, 1.8f), iceBlockMat, interLayer);
         MeltableIceBlock sealBlock = seal.AddComponent<MeltableIceBlock>();
         sealBlock.canRefreeze = false;
+        pickup.sealedBy = sealBlock;
         Label(shrine, "ICE SHRINE", new Vector3(5f, 3.4f, 14f));
 
         // ---------- Zone 2: tutorial channel (freeze to cross) ----------

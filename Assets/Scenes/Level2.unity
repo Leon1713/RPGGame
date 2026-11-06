@@ -3538,6 +3538,7 @@ MonoBehaviour:
   spinSpeed: 90
   bobHeight: 0.2
   bobSpeed: 2
+  sealedBy: {fileID: 1425243957}
   collectVFX: {fileID: 0}
   onCollected:
     m_PersistentCalls:
