@@ -291,6 +291,29 @@ public static class Level2Builder
         EditorUtility.DisplayDialog("Level 2", "Player configured:\n\n- " + string.Join("\n- ", report.ToArray()), "OK");
     }
 
+    // ------------------------------------------------------------------ HUD ONLY
+    [MenuItem("Tools/Level 2/Add Element HUD")]
+    public static void AddElementHUD()
+    {
+        Level2HUD existing = Object.FindFirstObjectByType<Level2HUD>(FindObjectsInactive.Include);
+        if (existing != null)
+        {
+            Selection.activeGameObject = existing.gameObject;
+            EditorUtility.DisplayDialog("Level 2", "This scene already has a Level 2 HUD (" + existing.name + ").", "OK");
+            return;
+        }
+        GameObject root = GameObject.Find(RootName);
+        BuildHUD(root != null ? root.transform : null);
+        Level2HUD hud = Object.FindFirstObjectByType<Level2HUD>(FindObjectsInactive.Include);
+        if (hud != null)
+        {
+            Undo.RegisterCreatedObjectUndo(hud.gameObject, "Add Level 2 HUD");
+            Selection.activeGameObject = hud.gameObject;
+        }
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        Debug.Log("[Level2] Element HUD added (bottom-left: current element, top-centre: hint messages).");
+    }
+
     // ------------------------------------------------------------------ PIECES
     static void Bank(Transform parent, string name, float x, float z, float sx, float sz)
     {

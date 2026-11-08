@@ -31,6 +31,8 @@ public class Level2EnemyAI : MonoBehaviour
 
     [Header("Animation (optional - Pigman controller names)")]
     public Animator animator;
+    [Tooltip("Bool set to true on start (Pigman needs 'aggressive' before its walk/attack/hit animations can play). Ignored if the animator doesn't have it")]
+    public string stanceBool = "aggressive";
     public string walkBool = "aggressive_walk";
     public string attackTrigger = "attack0";
     public string hitTrigger = "hit0";
@@ -100,6 +102,7 @@ public class Level2EnemyAI : MonoBehaviour
             player = pb.transform;
             playerHealth = pb.GetComponent<HealthComponent>();
         }
+        SetBool(stanceBool, true);
     }
 
     bool Locked
