@@ -32,6 +32,11 @@ public class LakeIceTile : Puzzle, IPuzzleCondition
     [Tooltip("Enemies standing on/in the tile get the frozen status when it freezes")]
     public bool freezeTrapsEnemies = true;
 
+    [Header("Melee reach")]
+    [Tooltip("Adds an invisible trigger above the tile at runtime so melee swings (centred at chest height) can reach the flat water surface")]
+    public bool addHitZone = true;
+    public float hitZoneHeight = 2f;
+
     [Header("Events")]
     public UnityEvent onFrozen;
     public UnityEvent onMelted;
@@ -60,6 +65,26 @@ public class LakeIceTile : Puzzle, IPuzzleCondition
         mpb = new MaterialPropertyBlock();
         if (rend != null && rend.sharedMaterial != null && rend.sharedMaterial.HasProperty(CrackIntensityId))
             baseCrack = rend.sharedMaterial.GetFloat(CrackIntensityId);
+        CreateHitZone();
+    }
+
+    /// <summary>
+    /// Invisible trigger box sitting on top of the tile (same layer, so attacks find it).
+    /// Hits on it reach this tile through GetComponentInParent. It never blocks movement.
+    /// Assumes a unit cube mesh (e.g. a primitive Cube).
+    /// </summary>
+    void CreateHitZone()
+    {
+        if (!addHitZone || transform.Find("HitZone") != null) return;
+        GameObject hz = new GameObject("HitZone");
+        hz.layer = gameObject.layer;
+        hz.transform.SetParent(transform, false);
+        BoxCollider box = hz.AddComponent<BoxCollider>();
+        box.isTrigger = true;
+        float sy = Mathf.Abs(transform.lossyScale.y) < 0.0001f ? 1f : Mathf.Abs(transform.lossyScale.y);
+        float localHeight = hitZoneHeight / sy;
+        box.size = new Vector3(1f, localHeight, 1f);
+        box.center = new Vector3(0f, 0.5f + localHeight * 0.5f, 0f);
     }
 
     void Start()

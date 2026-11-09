@@ -19,6 +19,8 @@ public class PuzzleGate : MonoBehaviour, IPuzzleCondition
     public UnityEvent onClosed;
 
     public bool IsOpen { get; private set; }
+    /// <summary>True once SealShut() was called: the gate stays closed for good.</summary>
+    public bool IsSealed { get; private set; }
     public bool IsSolved { get { return IsOpen; } }
 
     Vector3 closedPos;
@@ -28,6 +30,7 @@ public class PuzzleGate : MonoBehaviour, IPuzzleCondition
 
     void Update()
     {
+        if (IsSealed) return;
         bool solved = AllSolved();
         if (solved && !IsOpen) SetOpen(true);
         else if (!solved && IsOpen && !stayOpenOnceOpened) SetOpen(false);
@@ -50,7 +53,7 @@ public class PuzzleGate : MonoBehaviour, IPuzzleCondition
     {
         IsOpen = open;
         if (routine != null) StopCoroutine(routine);
-        routine = StartCoroutine(Move(open ? closedPos + openOffset : closedPos));
+        routine = StartCoroutine(Move(open ? closedPos + openOffset : closedPos, moveDuration));
         if (open)
         {
             if (!string.IsNullOrEmpty(openMessage)) Level2HUD.Show(openMessage);
@@ -59,13 +62,24 @@ public class PuzzleGate : MonoBehaviour, IPuzzleCondition
         else onClosed.Invoke();
     }
 
-    IEnumerator Move(Vector3 target)
+    /// <summary>Closes the gate permanently (used by OneWayGateTrigger once the player is through).</summary>
+    public void SealShut(float duration = 0.5f)
+    {
+        if (IsSealed) return;
+        IsSealed = true;
+        IsOpen = false;
+        if (routine != null) StopCoroutine(routine);
+        routine = StartCoroutine(Move(closedPos, duration));
+        onClosed.Invoke();
+    }
+
+    IEnumerator Move(Vector3 target, float duration)
     {
         Vector3 start = transform.localPosition;
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / Mathf.Max(0.01f, moveDuration);
+            t += Time.deltaTime / Mathf.Max(0.01f, duration);
             transform.localPosition = Vector3.Lerp(start, target, Mathf.SmoothStep(0f, 1f, t));
             yield return null;
         }

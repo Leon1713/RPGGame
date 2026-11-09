@@ -121,6 +121,7 @@ public static class Level2Builder
         GameObject seal = Box(shrine, "IceSeal", new Vector3(5f, 0.4f + 1.1f, 14f), new Vector3(1.8f, 2.2f, 1.8f), iceBlockMat, interLayer);
         MeltableIceBlock sealBlock = seal.AddComponent<MeltableIceBlock>();
         sealBlock.canRefreeze = false;
+        pickup.sealedBy = sealBlock;
         Label(shrine, "ICE SHRINE", new Vector3(5f, 3.4f, 14f));
 
         // ---------- Zone 2: tutorial channel (freeze to cross) ----------
@@ -288,6 +289,29 @@ public static class Level2Builder
         EditorSceneManager.MarkSceneDirty(player.scene);
         Debug.Log("[Level2] Player configured:\n - " + string.Join("\n - ", report.ToArray()));
         EditorUtility.DisplayDialog("Level 2", "Player configured:\n\n- " + string.Join("\n- ", report.ToArray()), "OK");
+    }
+
+    // ------------------------------------------------------------------ HUD ONLY
+    [MenuItem("Tools/Level 2/Add Element HUD")]
+    public static void AddElementHUD()
+    {
+        Level2HUD existing = Object.FindFirstObjectByType<Level2HUD>(FindObjectsInactive.Include);
+        if (existing != null)
+        {
+            Selection.activeGameObject = existing.gameObject;
+            EditorUtility.DisplayDialog("Level 2", "This scene already has a Level 2 HUD (" + existing.name + ").", "OK");
+            return;
+        }
+        GameObject root = GameObject.Find(RootName);
+        BuildHUD(root != null ? root.transform : null);
+        Level2HUD hud = Object.FindFirstObjectByType<Level2HUD>(FindObjectsInactive.Include);
+        if (hud != null)
+        {
+            Undo.RegisterCreatedObjectUndo(hud.gameObject, "Add Level 2 HUD");
+            Selection.activeGameObject = hud.gameObject;
+        }
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        Debug.Log("[Level2] Element HUD added (bottom-left: current element, top-centre: hint messages).");
     }
 
     // ------------------------------------------------------------------ PIECES
