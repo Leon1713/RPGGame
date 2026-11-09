@@ -46,6 +46,7 @@ public static class GameplayTags
     public static class Weapon
     {
         public const string melee = "weapon.melee";
+        public const string range = "weapon.range";
         public const string ranged = "weapon.ranged";
     }
 

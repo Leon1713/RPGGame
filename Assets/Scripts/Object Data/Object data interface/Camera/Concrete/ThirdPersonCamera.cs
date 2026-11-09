@@ -162,12 +162,14 @@ public class ThirdPersonCamera : CameraData
     {
         base.onEnter(camera, target, input);
         ResetState(camera, target);
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     public override void onStart(Camera camera, Transform target, InputBroker input = null)
     {
         base.onStart(camera, target, input);
         ResetState(camera, target);
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void ResetState(Camera camera, Transform target)
@@ -316,11 +318,26 @@ public class ThirdPersonCamera : CameraData
 
         lastResolvedPosition = finalPosition;
         lastResolvedRotation = rotation;
-
+        // get hitPoint
+        Ray ray = new Ray(camera.transform.position, camera.transform.forward);
+        LayerMask aimMask = ~(1 << target.gameObject.layer);
+        Vector3 aimPoint = Vector3.zero;
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, aimMask, QueryTriggerInteraction.Ignore))
+        {
+            aimPoint = hit.point;
+        }
         if (orientationProvider != null)
         {
             Vector3 forward = Vector3.Cross(camera.transform.right, Vector3.up);
             orientationProvider.setExplicitForward(forward);
+            if (aimPoint != Vector3.zero)
+            {
+                orientationProvider.lookAtPosition = aimPoint;
+            }
+            else
+            {
+                orientationProvider.lookAtPosition = camera.transform.position + camera.transform.forward.normalized * 100;
+            }
         }
 
         if (showDebugVisualization && showInGameView)

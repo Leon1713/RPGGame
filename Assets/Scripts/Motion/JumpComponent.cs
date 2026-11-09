@@ -87,6 +87,7 @@ public class JumpComponent : MonoBehaviour
         if (TryExecuteJump())
         {
             ClearInputBuffer();
+            gameObject.GetComponent<Animator>().SetTrigger("Jump");
             return;
         }
 

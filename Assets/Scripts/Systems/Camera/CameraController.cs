@@ -14,6 +14,8 @@ public class CameraController : MonoBehaviour
     public int currentCameraIndex = 0;
     private OrientationController orientationController;
 
+    public Transform IKTarget;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -43,6 +45,7 @@ public class CameraController : MonoBehaviour
         if (!activeCam)
             return;
         activeCam.onUpdate(mainCamera, player, Time.deltaTime, inputBroker);
+        IKTarget.position = orientationController.orientationProvider.lookAtPosition;
         configureOrientation();
     }
 

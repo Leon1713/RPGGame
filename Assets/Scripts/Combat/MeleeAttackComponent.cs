@@ -32,6 +32,10 @@ public class MeleeAttackComponent : MonoBehaviour
     [Header("Animation")]
     public string animationTrigger = "Attack";
 
+    [Header("VFX")]
+    [Tooltip("Optional slash particle effect played when the melee attack starts. Auto-resolved from child ParticleSystems if left empty.")]
+    public ParticleSystem slashVFX;
+
     [Header("Gameplay Tag Requirements")]
     public TagRequirements tagRequirements = new TagRequirements
     {
@@ -87,6 +91,19 @@ public class MeleeAttackComponent : MonoBehaviour
         selfKnockback = GetComponent<IKnockbackable>();
         animator = GetComponentInChildren<Animator>();
         animRelay = GetComponentInChildren<CombatAnimationRelay>();
+
+        if (slashVFX == null)
+        {
+            ParticleSystem[] childSystems = GetComponentsInChildren<ParticleSystem>(true);
+            foreach (ParticleSystem ps in childSystems)
+            {
+                if (ps.name.IndexOf("Slash", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    slashVFX = ps;
+                    break;
+                }
+            }
+        }
     }
 
     private void OnEnable()
@@ -195,6 +212,12 @@ public class MeleeAttackComponent : MonoBehaviour
         if (animator != null && !string.IsNullOrEmpty(animationTrigger))
         {
             animator.SetTrigger(animationTrigger);
+        }
+
+        if (slashVFX != null)
+        {
+            slashVFX.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            slashVFX.Play(true);
         }
 
         if (animRelay != null)

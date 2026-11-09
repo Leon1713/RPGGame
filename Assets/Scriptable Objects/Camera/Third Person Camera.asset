@@ -18,16 +18,16 @@ MonoBehaviour:
   lerpValue: 0.2
   fov: 0
   distance: 5
-  targetHeight: 1
-  minPitch: -20
-  maxPitch: 60
+  targetHeight: 1.5
+  minPitch: -89.9
+  maxPitch: 89.9
   mouseSensitivity: 3
   defaultPitch: 15
   enableAimMode: 1
   aimKey: 324
   switchShoulderKey: 325
   aimDistance: 2.2
-  shoulderOffset: {x: 0.65, y: 0.1, z: 0}
+  shoulderOffset: {x: 1.23, y: 0.5, z: 0}
   aimFOV: 45
   defaultFOV: 60
   aimSensitivityMultiplier: 0.7

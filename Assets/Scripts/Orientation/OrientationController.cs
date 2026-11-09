@@ -9,7 +9,20 @@ public class OrientationController : MonoBehaviour
     private bool isUseRigidbodyRotation;
     public bool isRotateWithAim;
 
+    [Header("Range Weapon IK Orientation")]
+    [Tooltip("Optional explicit aim target transform. Falls back to orientationProvider if unassigned.")]
+    public Transform aimTransform;
+    [Tooltip("Maximum angle (degrees) before the body rotates to follow aim when a range weapon is equipped.")]
+    public float maxRotate;
+    [Tooltip("Lerp factor used when rotating toward lookRotation in range weapon mode.")]
+    public float ikRotationLerp = 0.2f;
+    [Tooltip("Gameplay tag representing an equipped range weapon.")]
+    public string rangeWeaponTag = GameplayTags.Weapon.range;
+    public float angle;
+
     private Rigidbody rb = null;
+    private TagSystem tagSystem = null;
+    private Quaternion lookRotation = Quaternion.identity;
     private Vector3 movementDirection;
     private Transform lockOnTarget;
     private float lockOnRotationSpeed;
@@ -20,7 +33,8 @@ public class OrientationController : MonoBehaviour
 
     private void Awake()
     {
-        if (target.TryGetComponent<Rigidbody>(out Rigidbody rbb))
+        Transform rotTarget = RotationTarget;
+        if (rotTarget.TryGetComponent<Rigidbody>(out Rigidbody rbb))
         {
             rb = rbb;
             isUseRigidbodyRotation = true;
@@ -29,10 +43,29 @@ public class OrientationController : MonoBehaviour
         {
             isUseRigidbodyRotation = false;
         }
+
+        if (!rotTarget.TryGetComponent<TagSystem>(out tagSystem))
+        {
+            TryGetComponent<TagSystem>(out tagSystem);
+        }
+
+        lookRotation = Quaternion.identity;
+    }
+
+    private bool IsRangeWeaponEquipped()
+    {
+        if (tagSystem == null) return false;
+        return tagSystem.has(rangeWeaponTag) || tagSystem.has(GameplayTags.Weapon.ranged);
     }
 
     private void LateUpdate()
     {
+        if (IsRangeWeaponEquipped())
+        {
+            UpdateRangeIKOrientation();
+            return;
+        }
+
         Vector3 facingDirection;
         if (lockOnTarget != null)
         {
@@ -58,7 +91,43 @@ public class OrientationController : MonoBehaviour
                 lockOnRotationSpeed * Time.deltaTime);
         }
 
-        if(isUseRigidbodyRotation && rb != null)
+        ApplyRotation(rotation);
+    }
+
+    private void UpdateRangeIKOrientation()
+    {
+        Vector3 aimDir = Vector3.zero;
+        if (aimTransform != null)
+        {
+            aimDir = aimTransform.position - RotationTarget.position;
+        }
+        else if (orientationProvider != null)
+        {
+            aimDir = orientationProvider.lookAtDirection;
+        }
+
+        aimDir = Vector3.ProjectOnPlane(aimDir, Vector3.up);
+        if (aimDir.sqrMagnitude <= 0.001f) return;
+
+        angle = Vector3.SignedAngle(RotationTarget.forward, aimDir, Vector3.up);
+        if (Mathf.Abs(angle) > maxRotate)
+        {
+            lookRotation = Quaternion.LookRotation(aimDir);
+        }
+
+        if (lookRotation != Quaternion.identity)
+        {
+            Quaternion nextRotation = Quaternion.Lerp(RotationTarget.rotation, lookRotation, ikRotationLerp);
+            ApplyRotation(nextRotation);
+        }
+
+        Debug.DrawRay(RotationTarget.position, RotationTarget.forward, Color.yellow);
+        Debug.DrawRay(RotationTarget.position, aimDir, Color.red);
+    }
+
+    private void ApplyRotation(Quaternion rotation)
+    {
+        if (isUseRigidbodyRotation && rb != null)
         {
             rb.MoveRotation(rotation);
         }

@@ -240,6 +240,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -308,6 +312,10 @@ PrefabInstance:
     - target: {fileID: 4974813399359105425, guid: 0a73897e309a52756723c0b9c294cb70, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Light_BrazierTripodLit_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974813399359105425, guid: 0a73897e309a52756723c0b9c294cb70, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -439,6 +447,10 @@ PrefabInstance:
     - target: {fileID: 5037053950383538429, guid: 261b4535f7226d43f92bd3e868814505, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Struct_WallDoorway_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5037053950383538429, guid: 261b4535f7226d43f92bd3e868814505, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -643,6 +655,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingChequer_01
       objectReference: {fileID: 0}
+    - target: {fileID: 8767870923802521890, guid: 7ae68e2bbf640ba8fe759ade5bd194ed, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -711,6 +727,10 @@ PrefabInstance:
     - target: {fileID: 4974813399359105425, guid: 0a73897e309a52756723c0b9c294cb70, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Light_BrazierTripodLit_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974813399359105425, guid: 0a73897e309a52756723c0b9c294cb70, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -923,11 +943,76 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+--- !u!1001 &322241112
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1271096956749367878, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.18016
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 14.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337945478279531645, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6875858452629836228, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 1118091159}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2cb7a1e12823a304b9cda396106e5870, type: 3}
 --- !u!1001 &328436959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -992,6 +1077,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Furn_CupboardClosed_01
       objectReference: {fileID: 0}
+    - target: {fileID: 4698655088907473130, guid: 2ad2a16476b540b18b0c27d296bebe57, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1049,6 +1138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1070,6 +1163,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1168,6 +1265,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1225,6 +1326,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1241,6 +1346,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1324,6 +1433,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.049999982
@@ -1380,6 +1493,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1438,6 +1555,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.060000658
@@ -1483,97 +1604,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
---- !u!1 &476742789
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 476742790}
-  - component: {fileID: 476742792}
-  - component: {fileID: 476742791}
-  m_Layer: 0
-  m_Name: Sphere (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &476742790
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 476742789}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.252, y: 0, z: 0}
-  m_LocalScale: {x: 0.31057, y: 0.31057, z: 0.31057}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2073396341}
-  m_Father: {fileID: 809391351}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &476742791
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 476742789}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 8291237655c2eaf4a88ba170a032d0f0, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &476742792
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 476742789}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &504533539 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e133ebf29c4b5607bf36bcb6cfa6a0cb, type: 3}
@@ -1595,6 +1625,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1762,6 +1796,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Door_DoorBroken_01
       objectReference: {fileID: 0}
+    - target: {fileID: 6637215715994869524, guid: 4ae10e4f1f4cfd8a09984c65e941339a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1893,267 +1931,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
---- !u!1 &605107969
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 605107981}
-  - component: {fileID: 605107980}
-  - component: {fileID: 605107979}
-  - component: {fileID: 605107978}
-  - component: {fileID: 605107977}
-  - component: {fileID: 605107976}
-  - component: {fileID: 605107975}
-  - component: {fileID: 605107974}
-  - component: {fileID: 605107973}
-  - component: {fileID: 605107972}
-  - component: {fileID: 605107971}
-  - component: {fileID: 605107970}
-  m_Layer: 0
-  m_Name: Player
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &605107970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df04d5d74dde74a30bc16692d7c15405, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
---- !u!114 &605107971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61a81e3cd76792b449f7c07ee93caf1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  inputBroker: {fileID: 605107976}
-  mainCamera: {fileID: 1118091159}
-  player: {fileID: 605107981}
-  cameras:
-  - {fileID: 11400000, guid: 18643bab7461d9a418593f61c249bbae, type: 2}
-  currentCameraIndex: 0
---- !u!114 &605107972
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3799c0d1403ab654ca9951ba11664540, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocomotionController
-  groundCheck: {fileID: 1949588076}
-  moveDir: {x: 0, y: 0, z: 0}
-  isGrounded: 0
-  isJumping: 0
-  data: {fileID: 11400000, guid: 571b94a0437aa99478f4862ccd63aca6, type: 2}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  lastJumpTime: 0
-  lastGroundedTime: 0
-  iceFactor: 0
---- !u!114 &605107973
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c6a26787a53ffa4a908923347bc71c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TagSystem
-  tagCounts:
-    keys: []
-    values: 
---- !u!54 &605107974
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!114 &605107975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9ab4a0bf8591d2419c928e64ac868fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrientationController
-  orientationProvider: {fileID: 11400000, guid: 7cd7584715de2db45ba8c8badea9b339, type: 2}
-  target: {fileID: 605107969}
-  isRotateWithAim: 0
---- !u!114 &605107976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6eb14d7014886348ae5099c09b694f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputBroker
-  camController: {fileID: 0}
---- !u!114 &605107977
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f27a331c1b823f440bcbef56a2b41b26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputHandler
-  mouseSensitivity: 1
---- !u!136 &605107978
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &605107979
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: d4058203c416cc042a0bbda6ad1b7d55, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &605107980
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &605107981
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605107969}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.42, y: 1.3, z: 10.77}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2025369817}
-  - {fileID: 1949588077}
-  - {fileID: 809391351}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &617531284
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2206,6 +1983,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2222,6 +2003,10 @@ PrefabInstance:
     - target: {fileID: 5725639803492014872, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourseCorner_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5725639803492014872, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7171303754743608523, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
       propertyPath: m_LocalScale.x
@@ -2447,6 +2232,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5281304967002232344, guid: 96e2aaab2f6b95ada5bb15c8ee4addb4, type: 3}
+      propertyPath: m_Convex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5281304967002232344, guid: 96e2aaab2f6b95ada5bb15c8ee4addb4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5281304967002232344, guid: 96e2aaab2f6b95ada5bb15c8ee4addb4, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5544085093713670978, guid: 96e2aaab2f6b95ada5bb15c8ee4addb4, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Struct_WaterSteps_01
@@ -2472,6 +2269,10 @@ PrefabInstance:
     - target: {fileID: 2225058803963533782, guid: 571adc2d255cd38f8e19f06835f192e5, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Struct_WallWindowTwin_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2225058803963533782, guid: 571adc2d255cd38f8e19f06835f192e5, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6278942163538499270, guid: 571adc2d255cd38f8e19f06835f192e5, type: 3}
       propertyPath: m_LocalScale.x
@@ -2648,6 +2449,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2730,6 +2535,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2787,44 +2596,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
---- !u!1 &809391350
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 809391351}
-  m_Layer: 0
-  m_Name: Eyes
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &809391351
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 809391350}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.589, z: 0.381}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1734335054}
-  - {fileID: 476742790}
-  m_Father: {fileID: 605107981}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &817074373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2882,118 +2662,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
---- !u!1 &829292854
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 829292855}
-  - component: {fileID: 829292858}
-  - component: {fileID: 829292857}
-  - component: {fileID: 829292856}
-  m_Layer: 0
-  m_Name: Sphere (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &829292855
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829292854}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.27}
-  m_LocalScale: {x: 0.5227, y: 0.5227, z: 0.5227}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1734335054}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &829292856
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829292854}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &829292857
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829292854}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 99e209c55db7c00489f7da8e0f0cfe94, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &829292858
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829292854}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &874973238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
@@ -3010,6 +2678,10 @@ PrefabInstance:
     - target: {fileID: 5725639803492014872, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourseCorner_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5725639803492014872, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7171303754743608523, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
       propertyPath: m_LocalScale.x
@@ -3325,6 +2997,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.05000043
@@ -3498,7 +3174,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 969755698}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Furniture
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3575,7 +3251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1017303617}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: EntranceWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3658,6 +3334,10 @@ PrefabInstance:
     - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3777,6 +3457,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3899,7 +3583,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1096257790}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Zone1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3997,6 +3681,10 @@ PrefabInstance:
     - target: {fileID: 2426272960554223893, guid: e64cd5f6cfeab7deb445da6a356b8b2e, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Struct_WallCracked_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2426272960554223893, guid: e64cd5f6cfeab7deb445da6a356b8b2e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5720001896394224638, guid: e64cd5f6cfeab7deb445da6a356b8b2e, type: 3}
       propertyPath: m_LocalScale.x
@@ -4254,6 +3942,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4405,6 +4097,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.049999982
@@ -4528,6 +4224,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 9a1e28c9c46022fcb56dd46db53649a3, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Furn_ShelfLadder_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9a1e28c9c46022fcb56dd46db53649a3, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4669,7 +4369,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1290852843}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4757,6 +4457,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 23.760002
@@ -4818,6 +4522,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4927,6 +4635,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d2a98615e874993aeff14fd21f8c8549, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Crate_BinGrain_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d2a98615e874993aeff14fd21f8c8549, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5216,6 +4928,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5273,6 +4989,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5329,6 +5049,10 @@ PrefabInstance:
     - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5538,6 +5262,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5832,6 +5560,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6104,6 +5836,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Furn_BunkDouble_01
       objectReference: {fileID: 0}
+    - target: {fileID: 7915033400550279543, guid: 0832342be5ae5b2605f43ea2fffab45e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6187,6 +5923,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6301,6 +6041,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6502,6 +6246,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6571,6 +6319,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrel
       objectReference: {fileID: 0}
+    - target: {fileID: 7300675593001600721, guid: 23e2f26455dde5c41668b7a41346b986, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6627,6 +6379,10 @@ PrefabInstance:
     - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6690,7 +6446,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
---- !u!1 &1734335053
+--- !u!1 &1724719181
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6698,39 +6454,46 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1734335054}
-  - component: {fileID: 1734335056}
-  - component: {fileID: 1734335055}
+  - component: {fileID: 1724719185}
+  - component: {fileID: 1724719184}
+  - component: {fileID: 1724719183}
+  - component: {fileID: 1724719182}
   m_Layer: 0
-  m_Name: Sphere (1)
+  m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1734335054
-Transform:
+--- !u!64 &1724719182
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1734335053}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.11, y: 0, z: 0}
-  m_LocalScale: {x: 0.31057, y: 0.31057, z: 0.31057}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 829292855}
-  m_Father: {fileID: 809391351}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1734335055
+  m_GameObject: {fileID: 1724719181}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1724719183
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1734335053}
+  m_GameObject: {fileID: 1724719181}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -6749,7 +6512,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8291237655c2eaf4a88ba170a032d0f0, type: 2}
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6773,14 +6536,29 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1734335056
+--- !u!33 &1724719184
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1734335053}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_GameObject: {fileID: 1724719181}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1724719185
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724719181}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.22371235, y: -0.0013102001, z: -0.00085649954, w: 0.97465396}
+  m_LocalPosition: {x: 11.110978, y: 1.47, z: 22.26}
+  m_LocalScale: {x: 0.41180426, y: 1, z: 0.43405658}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: -25.854, y: -0.138, z: -0.069}
 --- !u!1 &1740022476
 GameObject:
   m_ObjectHideFlags: 0
@@ -6910,6 +6688,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourseCorner_01
       objectReference: {fileID: 0}
+    - target: {fileID: 5725639803492014872, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7171303754743608523, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -6977,143 +6759,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3107230749316017699, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
   m_PrefabInstance: {fileID: 1162781181}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1765290839
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1765290843}
-  - component: {fileID: 1765290842}
-  - component: {fileID: 1765290841}
-  - component: {fileID: 1765290840}
-  m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &1765290840
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1765290839}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
-  m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
-  m_Cameras: []
-  m_RendererIndex: -1
-  m_VolumeLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
-  m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
-  m_Antialiasing: 0
-  m_AntialiasingQuality: 2
-  m_StopNaN: 0
-  m_Dithering: 0
-  m_ClearDepth: 1
-  m_AllowXRRendering: 1
-  m_AllowHDROutput: 1
-  m_UseScreenCoordOverride: 0
-  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
-  m_RequiresDepthTexture: 0
-  m_RequiresColorTexture: 0
-  m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
-  m_Version: 2
---- !u!81 &1765290841
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1765290839}
-  m_Enabled: 1
---- !u!20 &1765290842
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1765290839}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &1765290843
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1765290839}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.9848078, z: -0.17364816, w: 0}
-  m_LocalPosition: {x: 14.24, y: 5.75, z: 16.82}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 20, y: 180, z: 0}
 --- !u!4 &1775945581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
@@ -7140,6 +6785,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7266,6 +6915,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7481,37 +7134,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
---- !u!1 &1949588076
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1949588077}
-  m_Layer: 0
-  m_Name: GroundCheck
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1949588077
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1949588076}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.988, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 605107981}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1949832813 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3107230749316017699, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
@@ -7574,6 +7196,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7590,6 +7216,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7693,6 +7323,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7709,6 +7343,10 @@ PrefabInstance:
     - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourse_01 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277202613219995058, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7760,37 +7398,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4706532595188744782, guid: 937af5c32981643aa9e29baa5e0803d6, type: 3}
   m_PrefabInstance: {fileID: 1785516057}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2025369816
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2025369817}
-  m_Layer: 0
-  m_Name: Orientation
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2025369817
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2025369816}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 605107981}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2027530620 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3107230749316017699, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
@@ -7807,6 +7414,10 @@ PrefabInstance:
     - target: {fileID: 2225058803963533782, guid: 571adc2d255cd38f8e19f06835f192e5, type: 3}
       propertyPath: m_Name
       value: SM_LPD_Struct_WallWindowTwin_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2225058803963533782, guid: 571adc2d255cd38f8e19f06835f192e5, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6278942163538499270, guid: 571adc2d255cd38f8e19f06835f192e5, type: 3}
       propertyPath: m_LocalScale.x
@@ -7882,6 +7493,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderCourseCorner_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5725639803492014872, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7171303754743608523, guid: 86aae265287fbf32b1a12e092afb590f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -7944,118 +7559,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3107230749316017699, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
   m_PrefabInstance: {fileID: 1512294032}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2073396340
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2073396341}
-  - component: {fileID: 2073396344}
-  - component: {fileID: 2073396343}
-  - component: {fileID: 2073396342}
-  m_Layer: 0
-  m_Name: Sphere (4)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2073396341
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2073396340}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.04, y: 0, z: 0.2700002}
-  m_LocalScale: {x: 0.5227, y: 0.5227, z: 0.5227}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 476742790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &2073396342
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2073396340}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &2073396343
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2073396340}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 99e209c55db7c00489f7da8e0f0cfe94, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &2073396344
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2073396340}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &2086601051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8165,6 +7668,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LPD_Floor_PavingBorderThreshold_01 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 8253021392207952613, guid: 76a0f6a7d00e11c5e60c6e8c7f54b2d7, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8179,9 +7686,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1765290843}
   - {fileID: 1445364942}
-  - {fileID: 605107981}
   - {fileID: 1118091160}
   - {fileID: 1096257790}
   - {fileID: 1419293271}
@@ -8189,3 +7694,5 @@ SceneRoots:
   - {fileID: 710605382}
   - {fileID: 1382183838}
   - {fileID: 998827866}
+  - {fileID: 1724719185}
+  - {fileID: 322241112}

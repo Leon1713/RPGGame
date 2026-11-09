@@ -23,6 +23,12 @@ public class TopDownCamera : CameraData
         camera.transform.position = desiredPos;
     }
 
+    public override void onEnter(Camera camera, Transform target, InputBroker input = null)
+    {
+        base.onEnter(camera, target, input);
+        Cursor.lockState = CursorLockMode.Confined;
+    }
+
     public override void onLateUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
     {
         base.onLateUpdate(camera, target, dt, input);

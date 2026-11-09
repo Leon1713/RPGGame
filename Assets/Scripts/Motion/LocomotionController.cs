@@ -10,6 +10,7 @@ public class LocomotionController : MonoBehaviour, IKnockbackable
     Vector3 moveDir; // input from player/AI
     public bool isGrounded; // Whether the character is grounded or not
     public bool isJumping; // Whether player or character initiate jump
+    public bool isMoving;
     TagSystem tags; // Reference to the TagSystem component
     Rigidbody rb;
     public Rigidbody rigidBody { get { return rb; } }
@@ -249,6 +250,15 @@ public class LocomotionController : MonoBehaviour, IKnockbackable
     {
         checkJump();
         isGrounded = isGround();
+
+        if(moveDir == Vector3.zero)
+        {
+            isMoving = false;
+        }
+        else
+        {
+            isMoving = true;
+        }
 
         activePlatformVelocity = (isGrounded && !isJumping) ? platformVelocity : Vector3.zero;
         if (isGrounded && !isJumping)
