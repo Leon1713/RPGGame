@@ -16,6 +16,8 @@ public class InputBroker : MonoBehaviour
     Vector2 mousePos;
     InputHandler input;
     Vector3 moveDir;
+
+    public KeyCode changeWeaponKey;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,9 +49,13 @@ public class InputBroker : MonoBehaviour
         {
             camController?.nextCamera();
         }
-        if(Input.GetKeyDown(KeyCode.Q))
+        if(Input.GetKeyDown(changeWeaponKey))
         {
             weapon.nextWeapon();
+        }
+        if(Input.GetKeyDown(KeyCode.X))
+        {
+            Time.timeScale = 0.01f;
         }
         if (InputSystem.actions["Player/Attack"].WasPressedThisFrame())
         {
