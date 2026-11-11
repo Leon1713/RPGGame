@@ -807,6 +807,7 @@ MonoBehaviour:
   moveDir: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isJumping: 0
+  isMoving: 0
   data: {fileID: 11400000, guid: b2cc59bdb57e15749b333ec66ce27182, type: 2}
   groundLayer:
     serializedVersion: 2
@@ -3381,6 +3382,7 @@ MonoBehaviour:
   avaliableWeapons:
   - weapon.melee
   currentWeaponIndex: 0
+  weaponRef: []
 --- !u!114 &489690499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6446,8 +6448,8 @@ Transform:
   m_GameObject: {fileID: 1210751235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 1.5, z: 1.6}
+  m_LocalPosition: {x: 0, y: -1.1295, z: -0.015198}
+  m_LocalScale: {x: 2.7203202, y: 2.0402403, z: 2.1762562}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1306435674}
@@ -6508,7 +6510,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1210751235}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -9135404275432165275, guid: f050d1cf44d6dc34ebb175fa860498a3, type: 3}
 --- !u!1 &1223254034
 GameObject:
   m_ObjectHideFlags: 0
@@ -6672,6 +6674,7 @@ MonoBehaviour:
   moveDir: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isJumping: 0
+  isMoving: 0
   data: {fileID: 11400000, guid: b2cc59bdb57e15749b333ec66ce27182, type: 2}
   groundLayer:
     serializedVersion: 2
@@ -7212,6 +7215,7 @@ MonoBehaviour:
   moveDir: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isJumping: 0
+  isMoving: 0
   data: {fileID: 11400000, guid: b2cc59bdb57e15749b333ec66ce27182, type: 2}
   groundLayer:
     serializedVersion: 2
@@ -9043,6 +9047,7 @@ MonoBehaviour:
   moveDir: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isJumping: 0
+  isMoving: 0
   data: {fileID: 11400000, guid: b2cc59bdb57e15749b333ec66ce27182, type: 2}
   groundLayer:
     serializedVersion: 2
@@ -10443,6 +10448,7 @@ MonoBehaviour:
   moveDir: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isJumping: 0
+  isMoving: 0
   data: {fileID: 11400000, guid: b2cc59bdb57e15749b333ec66ce27182, type: 2}
   groundLayer:
     serializedVersion: 2
