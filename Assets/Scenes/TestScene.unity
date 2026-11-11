@@ -5630,12 +5630,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 419706606}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.155109, y: 3.24, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.18454482, y: 3.5871375, z: 7.064313}
+  m_LocalScale: {x: 1.4859724, y: 1.4859724, z: 1.4859724}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1449820238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &458814834
 GameObject:
@@ -21784,6 +21784,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3799c0d1403ab654ca9951ba11664540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocomotionController
+--- !u!4 &1449820238 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7961248457249907254, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
+  m_PrefabInstance: {fileID: 7302251645022464881}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1451968780 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400070, guid: c6b644e8a94bba74e9224e50d333344a, type: 3}
@@ -33221,7 +33226,10 @@ PrefabInstance:
       objectReference: {fileID: 419706610}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7961248457249907254, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 419706610}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7293537703645264012, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
       insertIndex: -1
@@ -33248,4 +33256,3 @@ SceneRoots:
   - {fileID: 5171578482647991629}
   - {fileID: 1848798112}
   - {fileID: 7302251645022464881}
-  - {fileID: 419706610}
