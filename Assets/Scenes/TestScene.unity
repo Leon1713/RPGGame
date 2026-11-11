@@ -5572,7 +5572,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 419706606}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -21773,6 +21773,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatAnimationRelay
   showGizmosWhenSelected: 1
+--- !u!114 &1449820217 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2427672121681102747, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
+  m_PrefabInstance: {fileID: 7302251645022464881}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449820181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3799c0d1403ab654ca9951ba11664540, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocomotionController
 --- !u!4 &1451968780 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400070, guid: c6b644e8a94bba74e9224e50d333344a, type: 3}
@@ -32857,63 +32868,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2063079753}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &1500319790175194425
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1625762379648697636, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_Name
-      value: FireExplosionSmall
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.2749043
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.85000026
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -7.847997
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573202074360690964, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 285daf753e44091428f49f0bfbccd8ef, type: 3}
 --- !u!1001 &5171578482647991629
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33177,17 +33131,14 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 265111159}
+    - target: {fileID: 1216803803041808698, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
+      propertyPath: locomotionController
+      value: 
+      objectReference: {fileID: 1449820217}
     - target: {fileID: 2897668759265621844, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 419706610}
-    - target: {fileID: 4079176723336017996, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'Neck'\n\tTransform 'Neck'\n\tFrom animation
-        clip 'CharacterArmature_Dagger_Attack'"
-      objectReference: {fileID: 0}
     - target: {fileID: 4420979295642318252, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
       propertyPath: aimTransform
       value: 
@@ -33200,10 +33151,6 @@ PrefabInstance:
       propertyPath: aimTransform
       value: 
       objectReference: {fileID: 419706610}
-    - target: {fileID: 6240139984923075476, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
-      propertyPath: changeWeaponKey
-      value: 102
-      objectReference: {fileID: 0}
     - target: {fileID: 7257174035427497306, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
@@ -33211,6 +33158,10 @@ PrefabInstance:
     - target: {fileID: 7293537703645264012, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
       propertyPath: m_Name
       value: Untitled (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7293537703645264012, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7892010437836915629, guid: 852ff847d9b2d96429f285f5bdece73e, type: 3}
       propertyPath: cam
@@ -33298,4 +33249,3 @@ SceneRoots:
   - {fileID: 1848798112}
   - {fileID: 7302251645022464881}
   - {fileID: 419706610}
-  - {fileID: 1500319790175194425}
