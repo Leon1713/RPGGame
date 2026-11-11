@@ -19,6 +19,7 @@ public class OrientationController : MonoBehaviour
     [Tooltip("Gameplay tag representing an equipped range weapon.")]
     public string rangeWeaponTag = GameplayTags.Weapon.range;
     public float angle;
+    public Animator animator;
 
     private Rigidbody rb = null;
     private TagSystem tagSystem = null;
@@ -110,9 +111,28 @@ public class OrientationController : MonoBehaviour
         if (aimDir.sqrMagnitude <= 0.001f) return;
 
         angle = Vector3.SignedAngle(RotationTarget.forward, aimDir, Vector3.up);
-        if (Mathf.Abs(angle) > maxRotate)
+        if (Mathf.Abs(angle) > maxRotate && movementDirection.magnitude < 0.1f)
         {
+            if (movementDirection == Vector3.zero)
             lookRotation = Quaternion.LookRotation(aimDir);
+        }
+        else if(movementDirection.magnitude > 0.1f)
+        {
+            Vector3 flattenMove = Vector3.ProjectOnPlane(movementDirection, Vector3.up);
+            angle = Vector3.SignedAngle(movementDirection, aimDir, Vector3.up);
+            if (Mathf.Abs(angle) > maxRotate)
+            {
+                if(Vector3.Dot(flattenMove, aimDir) < -0.1f)
+                {
+                    lookRotation = Quaternion.LookRotation(-flattenMove.normalized);
+                    animator.SetFloat("moveSpeed", -1f);
+                }
+            }
+            else
+            {
+                lookRotation = Quaternion.LookRotation(flattenMove.normalized);
+                animator.SetFloat("moveSpeed", 1f);
+            }
         }
 
         if (lookRotation != Quaternion.identity)

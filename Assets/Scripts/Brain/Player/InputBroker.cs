@@ -57,9 +57,9 @@ public class InputBroker : MonoBehaviour
             weapon.nextWeapon();
             Invoke("ResetWeaponChanging",1f);
         }
-        if(Input.GetKeyDown(KeyCode.Q))
+        if(Input.GetKeyDown(KeyCode.X))
         {
-            
+            Time.timeScale = 0.01f;
         }
         if (InputSystem.actions["Player/Attack"].WasPressedThisFrame())
         {

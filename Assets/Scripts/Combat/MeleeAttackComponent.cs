@@ -4,7 +4,6 @@ using UnityEngine;
 /// <summary>
 /// Self-contained gameplay component managing melee attack activation, cooldowns, durations,
 /// input buffering, animation event relay, cone+sphere hit detection, and Gameplay Tag state.
-/// Replaces MeleeAttackSO and the 4 per-element melee ability assets.
 /// </summary>
 [RequireComponent(typeof(TagSystem))]
 public class MeleeAttackComponent : MonoBehaviour
@@ -203,6 +202,7 @@ public class MeleeAttackComponent : MonoBehaviour
         if (!CanAttack()) return false;
 
         isAttacking = true;
+        animator.SetBool("isAttack", isAttacking);
         durationTimer = attackDuration;
         cooldownTimer = attackCooldown;
 
@@ -212,12 +212,6 @@ public class MeleeAttackComponent : MonoBehaviour
         if (animator != null && !string.IsNullOrEmpty(animationTrigger))
         {
             animator.SetTrigger(animationTrigger);
-        }
-
-        if (slashVFX != null)
-        {
-            slashVFX.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            slashVFX.Play(true);
         }
 
         if (animRelay != null)
@@ -263,6 +257,12 @@ public class MeleeAttackComponent : MonoBehaviour
     /// </summary>
     public void PerformAttack()
     {
+        if (slashVFX != null)
+        {
+            slashVFX.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            slashVFX.Play(true);
+        }
+
         Transform attackerTransform = transform;
         Vector3 sphereCenter = attackerTransform.position + attackerTransform.TransformDirection(hitboxOffset);
 
@@ -346,6 +346,7 @@ public class MeleeAttackComponent : MonoBehaviour
     public void CompleteAttack()
     {
         CleanupActiveAttack();
+        animator.SetBool("isAttack", isAttacking);
     }
 
     public void InterruptAttack()
@@ -370,7 +371,6 @@ public class MeleeAttackComponent : MonoBehaviour
             tagRequirements.RemoveActiveTags(tags);
             hasAppliedActiveTags = false;
         }
-
         isAttacking = false;
         durationTimer = 0f;
     }
