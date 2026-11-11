@@ -16,6 +16,9 @@ public class InputBroker : MonoBehaviour
     Vector2 mousePos;
     InputHandler input;
     Vector3 moveDir;
+
+    bool canChangeWeapon;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +31,7 @@ public class InputBroker : MonoBehaviour
         RangeAttackComponent = player.GetComponent<RangeComponent>();
         orientationController = player.GetComponent<OrientationController>();
         weapon = player.GetComponent<WeaponController>();
+        canChangeWeapon = true;
     }
 
     // Update is called once per frame
@@ -47,9 +51,15 @@ public class InputBroker : MonoBehaviour
         {
             camController?.nextCamera();
         }
+        if(canChangeWeapon && (Input.GetAxis("Mouse ScrollWheel") > 0f || Input.GetAxis("Mouse ScrollWheel") < 0f))
+        {
+            canChangeWeapon = false;
+            weapon.nextWeapon();
+            Invoke("ResetWeaponChanging",1f);
+        }
         if(Input.GetKeyDown(KeyCode.Q))
         {
-            weapon.nextWeapon();
+            
         }
         if (InputSystem.actions["Player/Attack"].WasPressedThisFrame())
         {
@@ -57,6 +67,11 @@ public class InputBroker : MonoBehaviour
             RangeAttackComponent?.tryActivate();
 
         }
+    }
+
+    private void ResetWeaponChanging()
+    {
+        canChangeWeapon = true;
     }
 
     public Vector2 getMousePos()

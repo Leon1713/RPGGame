@@ -10,6 +10,11 @@ public class RangeProjectiles : MonoBehaviour
     public LayerMask interactables;
     private void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.GetComponentInParent<DragonBoss>() && PlayerElementManager.Instance)
+        {
+            collision.gameObject.GetComponentInParent<DragonBoss>().ApplyDamage(PlayerElementManager.Instance.lastElement, false);
+        }
+
         if(collision.gameObject.GetComponentInParent<IDamageable>() != null && collision.gameObject.GetComponent<InputBroker>() == null)
         {
             collision.gameObject.GetComponentInParent<IDamageable>().TakeDamage(data);

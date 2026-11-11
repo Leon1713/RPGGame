@@ -280,6 +280,11 @@ public class MeleeAttackComponent : MonoBehaviour
                 continue;
             }
 
+            if (col.gameObject.GetComponentInParent<DragonBoss>() && PlayerElementManager.Instance)
+            {
+                col.gameObject.GetComponentInParent<DragonBoss>().ApplyDamage(PlayerElementManager.Instance.lastElement, true);
+            }
+
             Vector3 dirToTarget = col.transform.position - attackerTransform.position;
             dirToTarget.y = 0f;
 
