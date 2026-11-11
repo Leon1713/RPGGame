@@ -135,7 +135,7 @@ public class OrientationController : MonoBehaviour
             }
         }
 
-        if (Quaternion.Angle(transform.rotation, lookRotation) > 0.1f)
+        if (Quaternion.Angle(RotationTarget.rotation, lookRotation) > 0.1f)
         {
             Quaternion nextRotation = Quaternion.Lerp(RotationTarget.rotation, lookRotation, ikRotationLerp);
             ApplyRotation(nextRotation);
