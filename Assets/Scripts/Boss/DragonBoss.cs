@@ -66,7 +66,7 @@ public class DragonBoss : MonoBehaviour
 
     private void Update()
     {
-        if(!isAlive)
+        if (!isAlive)
             return;
 
         switch (currentState)
@@ -99,7 +99,7 @@ public class DragonBoss : MonoBehaviour
 
         stateTimer = Random.Range(minIdleTime, maxIdleTime);
 
-        if(animator.GetBool("IsIdle") == false)
+        if (animator.GetBool("IsIdle") == false)
             animator.SetBool("IsIdle", true);
 
         Debug.Log("Boss: Enter Idle");
@@ -209,7 +209,7 @@ public class DragonBoss : MonoBehaviour
     {
         Debug.Log(">> Melee Attack");
         animator.SetBool("IsMeleeAttack", true);
-        if(playerInAttackRange)
+        if (playerInAttackRange)
         {
             BossGameManager.instance.player.GetComponent<HealthComponent>().TakeDamage(new DamageData(meleeAttackDamage, GameplayTags.Element.none, gameObject));
         }
@@ -259,22 +259,24 @@ public class DragonBoss : MonoBehaviour
         currentPhase++;
         if (currentPhase >= phaseMaterials.Length)
         {
-            currentPhase = phaseMaterials.Length-1;
+            currentPhase = phaseMaterials.Length - 1;
         }
         meshRenderer.material = phaseMaterials[currentPhase];
-        pillarLights[currentPhase-1].SetActive(false);
+        pillarLights[currentPhase - 1].SetActive(false);
         pillarLights[currentPhase].SetActive(true);
     }
 
-    private void OnTriggerStay(Collider other) {
-        if(other.gameObject.CompareTag("Player"))
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
         {
             playerInAttackRange = true;
         }
     }
 
-    private void OnTriggerExit(Collider other) {
-        if(other.gameObject.CompareTag("Player"))
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
         {
             playerInAttackRange = false;
         }
@@ -282,14 +284,14 @@ public class DragonBoss : MonoBehaviour
 
     public void ApplyDamage(string element, bool isMelee)
     {
-        if(currentHealth <= 0)
+        if (currentHealth <= 0)
         {
             return;
         }
 
-        Debug.Log(">> "+element);
+        Debug.Log(">> " + element);
         float appliedDamage = baseDamage;
-        if(isMelee)
+        if (isMelee)
         {
             appliedDamage += meleeDamageModifier;
         }
@@ -311,14 +313,14 @@ public class DragonBoss : MonoBehaviour
         {
             appliedDamage += elementDamageModifier;
         }
-        
+
         currentHealth -= appliedDamage;
         healthBar.value = currentHealth;
 
-        if(currentHealth <= 0)
+        if (currentHealth <= 0)
         {
             isAlive = false;
-            Debug.Log(">> "+name+" died");
+            Debug.Log(">> " + name + " died");
             animator.SetBool("IsDead", true);
             BossGameManager.instance.GameWin();
             return;
