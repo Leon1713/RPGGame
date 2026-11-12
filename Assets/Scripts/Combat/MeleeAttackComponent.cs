@@ -257,11 +257,6 @@ public class MeleeAttackComponent : MonoBehaviour
     /// </summary>
     public void PerformAttack()
     {
-        if (slashVFX != null)
-        {
-            slashVFX.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            slashVFX.Play(true);
-        }
 
         Transform attackerTransform = transform;
         Vector3 sphereCenter = attackerTransform.position + attackerTransform.TransformDirection(hitboxOffset);

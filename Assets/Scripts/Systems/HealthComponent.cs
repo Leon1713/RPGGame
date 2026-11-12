@@ -13,12 +13,14 @@ public class HealthComponent : MonoBehaviour, IDamageable
     public float MaxHealth => maxHealth;
     public event Action<float, float> onHealthChanged; // (oldVal, newVal)
     public event Action onDeath;
+
     private void Awake()
     {
         shield = GetComponent<ElementalShieldComponent>();
-
         tags = GetComponent<TagSystem>();
+        currentHealth = maxHealth;
     }
+    
     public void TakeDamage(DamageData damage)
     {
         if (currentHealth <= 0) return;
