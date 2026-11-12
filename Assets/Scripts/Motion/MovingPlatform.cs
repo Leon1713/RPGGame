@@ -38,7 +38,10 @@ public class MovingPlatform : MonoBehaviour
             }
             target = nearest;
         }
-        transform.DetachChildren();
+        foreach(Transform t in waypoints)
+        {
+            t.parent = null;
+        }
     }
 
     public void carry(bool x = true, bool y = true, bool z = true)
