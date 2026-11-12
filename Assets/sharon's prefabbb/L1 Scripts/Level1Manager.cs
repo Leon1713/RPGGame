@@ -13,17 +13,16 @@ public class Level1Manager : MonoBehaviour
     public Phase currentPhase = Phase.Intro;
 
     [Header("Phase 1 — First Pigmen")]
-    public int phase1PigmenCount = 2;
-    public TrapDoor trapDoor;              // reveals after phase 1 pigmen die
-
+    public TrapDoor trapDoor; // reveals after phase 1 pigmen die
+    public PigmanFSMController[] pigmans01;
     [Header("Phase 2 — Vines")]
     public BurnableObstacleL1[] vines;     // drag all vines here
     public GameObject vineGateDoor;        // door that opens when all vines burn
 
     [Header("Phase 3 — Second Pigmen + Braziers")]
-    public int phase3PigmenCount = 2;
     public L1Brazier[] braziers;           // drag all 3 braziers here
     public GameObject finalDoor;           // door that opens when phase 3 is complete
+    public PigmanFSMController[] pigmans03;
 
     [Header("Next Level")]
     public string nextLevelSceneName = "Zone2_Cave";   // or use a teleport point
@@ -32,11 +31,16 @@ public class Level1Manager : MonoBehaviour
     [Header("Optional VFX")]
     public GameObject doorOpenVfx;
 
+
+
     // State tracking
     int phase1Killed;
     int phase3Killed;
     int braziersLit;
     bool phase1Complete, phase2Complete, phase3Complete;
+
+    private int aliveCountPhase1;
+
 
     void Start()
     {
@@ -45,19 +49,28 @@ public class Level1Manager : MonoBehaviour
         Zone1HUD.ShowToast("Hold the flame. Walk the path.", 4f);
     }
 
-    // =========================================
-    // PHASE 1 — First pigmen
-    // =========================================
-
-    public void OnPigmanDied(PigmanAI pig)
+    public bool isAllDead(PigmanFSMController[] pigmans)
     {
-        if (currentPhase == Phase.Pigmen1)
+        foreach(PigmanFSMController pig in  pigmans)
         {
-            phase1Killed++;
-            if (phase1Killed == 1)
-                Zone1HUD.ShowToast("One down. The path continues.", 3f);
+            if(!(pig.FSM.CurrentState is PigmanDeadState))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
 
-            if (phase1Killed >= phase1PigmenCount && !phase1Complete)
+
+    private void Update()
+    {
+        if(currentPhase == Phase.Pigmen1)
+        {
+            if(pigmans01.Length - getAlive(pigmans01) == 1)
+            {
+                Zone1HUD.ShowToast("One down. The path continues.", 3f);
+            }
+            if(isAllDead(pigmans01) && !phase1Complete)
             {
                 phase1Complete = true;
                 Zone1HUD.SetObjective("Go through the trap door");
@@ -67,12 +80,25 @@ public class Level1Manager : MonoBehaviour
         }
         else if (currentPhase == Phase.PigmenAndBraziers)
         {
-            phase3Killed++;
-            Zone1HUD.ShowToast($"Enemy down ({phase3Killed}/{phase3PigmenCount})", 2f);
+            Zone1HUD.ShowToast($"Enemy down ({pigmans03.Length - getAlive(pigmans03)}/{pigmans03.Length})", 2f);
             CheckPhase3Complete();
         }
     }
-
+    // =========================================
+    // PHASE 1 — First pigmen
+    // =========================================
+    int getAlive(PigmanFSMController[] group)
+    {
+        int alive = group.Length;
+        foreach(PigmanFSMController pig in group)
+        {
+            if(pig.FSM.CurrentState is PigmanDeadState)
+            {
+                --alive;
+            }
+        }
+        return alive;
+    }
     void RevealTrapDoor()
     {
         if (trapDoor != null)
@@ -150,7 +176,7 @@ public class Level1Manager : MonoBehaviour
     {
         if (phase3Complete) return;
 
-        bool allPigmenDead = phase3Killed >= phase3PigmenCount;
+        bool allPigmenDead = isAllDead(pigmans03);
         bool allBraziersLit = braziersLit >= braziers.Length;
 
         if (allPigmenDead && allBraziersLit)

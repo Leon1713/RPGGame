@@ -7,7 +7,7 @@ using UnityEngine.Events;
 /// - Triggers UnityEvents (like SlidingDoor.Open) when lit.
 /// Put the collider on the "Interactables" layer.
 /// </summary>
-public class L1Brazier : MonoBehaviour
+public class L1Brazier : Puzzle
 {
     [Header("State")]
     public bool startLit = false;
@@ -32,7 +32,7 @@ public class L1Brazier : MonoBehaviour
         SetLit(startLit, true);
     }
 
-    public void OnDamaged(DamageData damage)
+    public override void OnDamaged(DamageData damage)
     {
         if (damage.element == GameplayTags.Element.fire && fireLights) 
         {

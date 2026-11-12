@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class StateMachine
 {
-
     public State CurrentState;
     private Dictionary<string, State> StateMap;
+
     public StateMachine(State newState = null)
     {
         CurrentState = newState;
@@ -20,30 +20,43 @@ public class StateMachine
 
     public void Init(string StateName)
     {
-        CurrentState = StateMap[StateName];
+        if (!StateMap.TryGetValue(StateName, out State initialState) || initialState == null)
+        {
+            Debug.LogWarning($"Initial state '{StateName}' not found, did you forget to call AddState(..)?");
+            return;
+        }
+
+        CurrentState = initialState;
         CurrentState.Enter();
     }
 
-    public void ChangeState(string name) // updates state machine
+    public void ChangeState(string name)
     {
-        State NewState = null;
-
-        if (StateMap.TryGetValue(name, out NewState))
+        if (!StateMap.TryGetValue(name, out State newState) || newState == null)
         {
-            Debug.Log("State Found!");
-        }
-        else
-        {
-            Debug.LogWarning("State not found, did you forgot to call AddState(..)?");
-        }
-
-        if (CurrentState.isExit)
+            Debug.LogWarning($"State '{name}' not found, did you forget to call AddState(..)?");
             return;
-        CurrentState.Exit();
-        CurrentState = NewState;
-        if (NewState == null)
-            Debug.Log(NewState.m_StateName);
+        }
 
+        if (CurrentState == newState)
+            return;
+
+        if (CurrentState != null && !CurrentState.isExit)
+        {
+            CurrentState.Exit();
+        }
+
+        CurrentState = newState;
         CurrentState.Enter();
+    }
+
+    public void LogicUpdate()
+    {
+        CurrentState?.LogicUpdate();
+    }
+
+    public void PhysicsUpdate()
+    {
+        CurrentState?.PhysicsUpdate();
     }
 }

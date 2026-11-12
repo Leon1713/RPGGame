@@ -9,7 +9,7 @@ using UnityEngine.Events;
 /// shrinks any parts that use a different material, disables the collider
 /// half-way through, then hides the obstacle.
 /// </summary>
-public class BurnableObstacleL1 : MonoBehaviour
+public class BurnableObstacleL1 : Puzzle
 {
     [Header("Burn Timing")]
     [Tooltip("How long in seconds it takes to completely burn away")]
@@ -138,5 +138,13 @@ public class BurnableObstacleL1 : MonoBehaviour
 
         if (visualRoot != gameObject) visualRoot.SetActive(false);
         gameObject.SetActive(false);
+    }
+
+    public override void OnDamaged(DamageData data)
+    {
+        if(data.element == GameplayTags.Element.fire)
+        {
+            Ignite();
+        }
     }
 }

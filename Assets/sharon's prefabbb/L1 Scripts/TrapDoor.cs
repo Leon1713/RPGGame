@@ -29,7 +29,7 @@ public class TrapDoor : MonoBehaviour
         if (inRange) Zone1HUD.ShowInteractHint();
         else         Zone1HUD.HideInteractHint();
 
-        if (inRange && Input.GetKeyDown(KeyCode.T))
+        if (inRange && Input.GetKeyDown(KeyCode.F))
         {
             Zone1HUD.OnInteractUsed();
             Zone1HUD.HideInteractHint();

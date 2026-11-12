@@ -258,7 +258,7 @@ public class PigmanAI : MonoBehaviour
         if (anim != null) anim.SetTrigger("Die");
 
         var mgr = FindFirstObjectByType<Level1Manager>();
-        if (mgr != null) mgr.OnPigmanDied(this);
+        //if (mgr != null) mgr.OnPigmanDied(this);
 
         Destroy(gameObject, 2f);
     }

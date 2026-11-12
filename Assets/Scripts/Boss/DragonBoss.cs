@@ -67,7 +67,10 @@ public class DragonBoss : MonoBehaviour
     private void Update()
     {
         if (!isAlive)
+        {
+            animator.SetBool("isDead", true);
             return;
+        }
 
         switch (currentState)
         {
@@ -322,6 +325,10 @@ public class DragonBoss : MonoBehaviour
             isAlive = false;
             Debug.Log(">> " + name + " died");
             animator.SetBool("IsDead", true);
+            animator.SetBool("IsMeleeAttack", false);
+            animator.SetBool("IsRangeAttack", false);
+            animator.SetBool("IsIdle", false);
+            animator.SetBool("IsWalking", false);
             BossGameManager.instance.GameWin();
             return;
         }

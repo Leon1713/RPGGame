@@ -21228,7 +21228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AimTargetIK
   cam: {fileID: 0}
   target: {fileID: 7763120727427908638}
-  player: {fileID: 0}
+  player: {fileID: 5767744463620738576}
 --- !u!114 &2223574635942601402
 MonoBehaviour:
   m_ObjectHideFlags: 0
