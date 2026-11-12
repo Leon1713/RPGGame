@@ -20,6 +20,11 @@ public class RangeProjectiles : MonoBehaviour
             if (hit.transform.gameObject == this.gameObject)
                 return;
 
+            if (hit.collider.GetComponentInParent<DragonBoss>() && PlayerElementManager.Instance)
+            {
+                hit.collider.GetComponentInParent<DragonBoss>().ApplyDamage(PlayerElementManager.Instance.lastElement, false);
+            }
+
             if(hit.collider.GetComponentInParent<IDamageable>() != null)
             {
                 hit.collider.GetComponentInParent<IDamageable>().TakeDamage(data);
