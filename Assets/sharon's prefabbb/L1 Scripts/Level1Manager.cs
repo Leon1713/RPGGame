@@ -83,6 +83,20 @@ public class Level1Manager : MonoBehaviour
             Zone1HUD.ShowToast($"Enemy down ({pigmans03.Length - getAlive(pigmans03)}/{pigmans03.Length})", 2f);
             CheckPhase3Complete();
         }
+        else if(currentPhase == Phase.Vines)
+        {
+            int burnedCount = 0;
+            foreach (var vine in vines)
+            {
+                if (vine != null && !vine.gameObject.activeSelf) burnedCount++;
+            }
+
+            if (burnedCount >= vines.Length && !phase2Complete)
+            {
+                phase2Complete = true;
+                StartPhase3();
+            }
+        }
     }
     // =========================================
     // PHASE 1 — First pigmen

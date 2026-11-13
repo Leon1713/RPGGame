@@ -19600,6 +19600,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 400224784}
+        m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
+        m_MethodName: OnBrazierLit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDoused:
     m_PersistentCalls:
       m_Calls: []
@@ -33166,6 +33178,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 400224784}
+        m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
+        m_MethodName: OnBrazierLit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDoused:
     m_PersistentCalls:
       m_Calls: []
@@ -35964,6 +35988,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 400224784}
+        m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
+        m_MethodName: OnBrazierLit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onDoused:
     m_PersistentCalls:
       m_Calls: []
@@ -36885,6 +36921,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1485345235}
   m_SourcePrefab: {fileID: 100100000, guid: 800ff543addec0e4e8031706c48e12c9, type: 3}
+--- !u!114 &2011611069 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7923316981992711931, guid: 800ff543addec0e4e8031706c48e12c9, type: 3}
+  m_PrefabInstance: {fileID: 2011611068}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485345209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61a81e3cd76792b449f7c07ee93caf1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
 --- !u!4 &2014746123 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f8fa107970440480b99d3c3df1d6f3a7, type: 3}
@@ -39873,7 +39920,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrapDoor
   zone2SpawnPoint: {fileID: 374652251}
   interactRange: 3
-  cameraController: {fileID: 0}
+  cameraController: {fileID: 2011611069}
+  l1Man: {fileID: 400224784}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

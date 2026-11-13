@@ -5,6 +5,7 @@ public class TrapDoor : MonoBehaviour
     public Transform zone2SpawnPoint;
     public float interactRange = 3f;
     public CameraController cameraController;   // drag your CameraController here
+    public Level1Manager l1Man;
 
     Transform player;
     bool teleported;
@@ -34,6 +35,7 @@ public class TrapDoor : MonoBehaviour
             Zone1HUD.OnInteractUsed();
             Zone1HUD.HideInteractHint();
             TeleportPlayer();
+            l1Man.OnTrapDoorEntered();
         }
     }
 
