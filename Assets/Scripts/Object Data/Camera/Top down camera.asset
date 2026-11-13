@@ -17,5 +17,8 @@ MonoBehaviour:
   type: 0
   lerpValue: 0.35
   fov: 0
+  zones: []
+  currentZone: {fileID: 0}
   angle: 55
-  offset: {x: 0, y: 16, z: -10}
+  distance: 16
+  offset: {x: 0, y: 0, z: -10}

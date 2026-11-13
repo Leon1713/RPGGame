@@ -29,9 +29,13 @@ public class RangeProjectiles : MonoBehaviour
             {
                 hit.collider.GetComponentInParent<IDamageable>().TakeDamage(data);
             }
-            GameObject impact = GameObject.Instantiate(impactPrefab);
-            impact.transform.position = hit.point;
-            GameObject.Destroy(this.gameObject);
+            if(hit.collider.gameObject.layer != LayerMask.NameToLayer("projectile.noCollision"))
+            {
+                GameObject impact = GameObject.Instantiate(impactPrefab);
+                impact.transform.position = hit.point;
+                GameObject.Destroy(this.gameObject);
+            }
+            
         }
 
     }

@@ -19,8 +19,7 @@ TagManager:
   - player.projectiles
   - Cave
   - DragonBoss
-  - 
-  - 
+  - projectile.noCollision
   - 
   - 
   - 
