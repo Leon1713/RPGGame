@@ -6,23 +6,32 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Top down camera", menuName = "Camera Data/Top Down Camera")]
 public class TopDownCamera : CameraData
 {
+    public Collider[] zones;
+    public Collider currentZone;
     public override bool usesWorldMovementAxes => true;
     public float angle;
-    public Vector3 offset = new Vector3(0f, 16f, -10f);
+
+    public float distance = 16;
+    public Vector3 offset = new Vector3(0f, 0f, -10f);
     private Quaternion rotationEuler;
     private Vector3 currentVelocity;
+
 
     public override void onStart(Camera camera, Transform target, InputBroker input = null)
     {
         base.onStart(camera, target, input);
         if (target == null || camera == null) return;
-        Vector3 desiredPos = target.position + offset;
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
+        Vector3 desiredPos = target.position + offset + Vector3.up * distance; 
         camera.transform.rotation = rotationEuler;
         currentVelocity = Vector3.zero;
         camera.transform.position = desiredPos;
     }
+    public override void onUpdate(Camera camera, Transform target, float dt, InputBroker input = null)
+    {
+        base.onUpdate(camera, target, dt, input);
 
+    }
     public override void onEnter(Camera camera, Transform target, InputBroker input = null)
     {
         base.onEnter(camera, target, input);
@@ -34,7 +43,7 @@ public class TopDownCamera : CameraData
         base.onLateUpdate(camera, target, dt, input);
         if (target == null || camera == null) return;
 
-        Vector3 desiredPos = target.position + offset;
+        Vector3 desiredPos = target.position + offset + Vector3.up * distance;
         camera.transform.position = Vector3.SmoothDamp(camera.transform.position, desiredPos, ref currentVelocity, lerpValue);
         rotationEuler = Quaternion.Euler(new Vector3(angle, 0, 0));
         camera.transform.rotation = rotationEuler;
