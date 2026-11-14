@@ -1,13 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Fire Beam (simplified): hold LMB to emit a fire beam from the player's hand toward the camera's aim point.
-/// Deals fire damage to IDamageables (enemies). Stops at walls.
-///
-/// Beam visuals use a stretched cube mesh — works great for low-poly aesthetics.
-/// When you build Crystal / Brazier / VineGate later, uncomment those sections.
-/// </summary>
 [RequireComponent(typeof(ElementSystem))]
 [RequireComponent(typeof(TagSystem))]
 public class FireBeamEmitter : MonoBehaviour
@@ -17,37 +10,33 @@ public class FireBeamEmitter : MonoBehaviour
     public bool requireFireElement = true;
 
     [Header("Beam")]
-    public Transform emitPoint;          // where the beam starts (player's hand)
-    public Camera aimCamera;             // beam aims at camera forward
+    public Transform emitPoint;
+    public Camera aimCamera;
     public float maxRange = 60f;
     public int maxBounces = 8;
     public float damagePerSecond = 25f;
 
     [Header("Beam Visuals (stretched cube)")]
-    public Transform beamMesh;           // a Cube child scaled along Z
+    public Transform beamMesh;
     public float beamWidth = 0.12f;
-    public Material beamMaterial;        // additive fire material (optional override)
+    public Material beamMaterial;
 
     [Header("Glow Light")]
-    public Light beamLight;              // point light at the beam tip
+    public Light beamLight;
     public Color lightColor = new Color(1f, 0.6f, 0.3f);
     public float lightRange = 6f;
     public float lightIntensity = 4f;
 
     [Header("Embers (hand)")]
-    public ParticleSystem emberPrefab;   // spawned at the hand while firing
-    public Transform emberSpawnPoint;    // defaults to emitPoint
+    public ParticleSystem emberPrefab;
+    public Transform emberSpawnPoint;
 
     [Header("Bounce Sparks")]
-    public ParticleSystem sparkPrefab;   // spawned at each bounce/hit point
+    public ParticleSystem sparkPrefab;
     public int sparkCount = 8;
 
     [Header("Layers")]
-    public LayerMask hitMask = ~0;       // what the beam collides with
-
-    [Header("Tags (uncomment when you add these scripts)")]
-    // public string crystalTag = "Crystal";
-    // public string brazierTag = "Brazier";
+    public LayerMask hitMask = ~0;
 
     [Header("Tag Requirements")]
     public bool checkWeaponRangedTag = false;
@@ -151,41 +140,6 @@ public class FireBeamEmitter : MonoBehaviour
 
             points.Add(hit.point);
 
-            // 1. Crystal → reflect  (UNCOMMENT WHEN YOU BUILD Crystal.cs)
-            // if (hit.collider.CompareTag(crystalTag))
-            // {
-            //     Vector3 normal = hit.normal;
-            //     var crystal = hit.collider.GetComponent<Crystal>();
-            //     if (crystal != null) normal = crystal.GetNormal();
-            //     dir = Vector3.Reflect(dir, normal).normalized;
-            //     origin = hit.point + dir * 0.02f;
-            //     SpawnSparks(hit.point, dir);
-            //     continue;
-            // }
-
-            // 2. Brazier → light it  (UNCOMMENT WHEN YOU BUILD Brazier.cs)
-            // if (hit.collider.CompareTag(brazierTag))
-            // {
-            //     var brazier = hit.collider.GetComponent<Brazier>();
-            //     if (brazier != null) brazier.ApplyFire(Time.deltaTime);
-            //     SpawnSparks(hit.point, -dir);
-            //     break;
-            // }
-
-            // 3. VineGate → burn it (beam passes through)  (UNCOMMENT WHEN YOU BUILD VineGate.cs)
-            // var vine = hit.collider.GetComponent<VineGate>();
-            // if (vine != null)
-            // {
-            //     vine.ApplyFire(Time.deltaTime);
-            //     SpawnSparks(hit.point, -dir);
-            //     continue;
-            // }
-
-            // 4. Enemy / damageable → deal fire damage over time
-
-            // 3. Burnable obstacle → ignite it (beam passes through)
-            
-            // Brazier → light it
             var brazier = hit.collider.GetComponent<L1Brazier>();
             if (brazier != null)
             {
@@ -205,12 +159,11 @@ public class FireBeamEmitter : MonoBehaviour
                 };
                 damageable.TakeDamage(dmg);
                 SpawnSparks(hit.point, -dir);
-                continue;  // beam passes through enemies
+                continue;
             }
 
             Debug.Log($"[FireBeam] Hit: {hit.collider.gameObject.name} (layer: {LayerMask.LayerToName(hit.collider.gameObject.layer)})");
 
-            // 3. Burnable obstacle → ignite it (beam passes through)
             var burnable = hit.collider.GetComponentInParent<BurnableObstacleL1>();
             if (burnable == null) burnable = hit.collider.GetComponentInChildren<BurnableObstacleL1>();
             if (burnable != null)

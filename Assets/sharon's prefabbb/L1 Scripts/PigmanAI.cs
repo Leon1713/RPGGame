@@ -15,14 +15,14 @@ public class PigmanAI : MonoBehaviour
     [SerializeField] float loseRange = 16f;
 
     [Header("Attack")]
-    [SerializeField] float attackRange = 2.0f;          // ↑ bumped from 1.8
+    [SerializeField] float attackRange = 2.0f;
     [SerializeField] float attackCooldown = 1.2f;
     [SerializeField] float attackDamage = 10f;
 
     [Header("Movement")]
     [SerializeField] float patrolSpeed = 1.5f;
     [SerializeField] float chaseSpeed = 3.5f;
-    [SerializeField] float agentStoppingDistance = 1.5f; // ← key fix
+    [SerializeField] float agentStoppingDistance = 1.5f;
 
     [Header("Waypoints (optional)")]
     [SerializeField] Transform[] waypoints;
@@ -59,16 +59,14 @@ public class PigmanAI : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         home = transform.position;
 
-        // Auto-find player if not assigned
         if (player == null)
         {
             var p = GameObject.FindWithTag("Player");
             if (p != null) player = p.transform;
         }
 
-        // Configure agent for combat
         agent.stoppingDistance = agentStoppingDistance;
-        agent.updateRotation = false;  // we handle rotation manually in Attack
+        agent.updateRotation = false;
 
         var health = GetComponent<HealthComponent>();
         if(health != null)
@@ -99,7 +97,7 @@ public class PigmanAI : MonoBehaviour
         if (debugLogs && player != null)
         {
             float d = Vector3.Distance(transform.position, player.position);
-            if (Time.frameCount % 30 == 0)   // log every 30 frames
+            if (Time.frameCount % 30 == 0)
                 Debug.Log($"[PigmanAI] state={state} dist={d:F2} attackRange={attackRange} agentStopped={agent.isStopped} agentRemaining={agent.remainingDistance:F2}");
         }
     }
@@ -160,25 +158,21 @@ public class PigmanAI : MonoBehaviour
         if (player == null) return;
         float d = Vector3.Distance(transform.position, player.position);
 
-        // Player ran away — go back to chase
         if (d > attackRange + 1.0f)
         {
             EnterState(State.Chase);
             return;
         }
 
-        // Keep the agent stopped so it doesn't push the player
         agent.isStopped = true;
         agent.velocity = Vector3.zero;
 
-        // Face the player
         Vector3 dir = player.position - transform.position;
         dir.y = 0;
         if (dir != Vector3.zero)
             transform.rotation = Quaternion.Slerp(transform.rotation,
                 Quaternion.LookRotation(dir), 10f * Time.deltaTime);
 
-        // Attack on cooldown
         if (Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + attackCooldown;
@@ -213,7 +207,6 @@ public class PigmanAI : MonoBehaviour
         if (isDead) return;
         if (player == null) return;
 
-        // Re-check range — player might have moved
         float d = Vector3.Distance(transform.position, player.position);
         if (d > attackRange + 0.5f)
         {
@@ -258,7 +251,6 @@ public class PigmanAI : MonoBehaviour
         if (anim != null) anim.SetTrigger("Die");
 
         var mgr = FindFirstObjectByType<Level1Manager>();
-        //if (mgr != null) mgr.OnPigmanDied(this);
 
         Destroy(gameObject, 2f);
     }

@@ -7311,7 +7311,6 @@ MonoBehaviour:
   vines:
   - {fileID: 1828723658}
   - {fileID: 859851573}
-  vineGateDoor: {fileID: 0}
   braziers:
   - {fileID: 1130723631}
   - {fileID: 1963426411}
@@ -13137,11 +13136,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9069115365609054727, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
   m_PrefabInstance: {fileID: 1053187000}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &765026173 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -2570119606754078633, guid: 49a5577f084654753921dce64e8d93b1, type: 3}
-  m_PrefabInstance: {fileID: 1828723654}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &765907442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15178,7 +15172,19 @@ MonoBehaviour:
       m_Calls: []
   onBurnCompleted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 400224784}
+        m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
+        m_MethodName: OnVineBurned
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &862568123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25460,11 +25466,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8fa107970440480b99d3c3df1d6f3a7, type: 3}
---- !u!1 &1381157724 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -2978126491149503491, guid: 49a5577f084654753921dce64e8d93b1, type: 3}
-  m_PrefabInstance: {fileID: 1828723654}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1381318158 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f8fa107970440480b99d3c3df1d6f3a7, type: 3}
@@ -33618,34 +33619,10 @@ MonoBehaviour:
   onBurnCompleted:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1381157724}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2048927498}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 765026173}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 400224784}
+        m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
+        m_MethodName: OnVineBurned
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -37613,11 +37590,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8fa107970440480b99d3c3df1d6f3a7, type: 3}
---- !u!1 &2048927498 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -9055558011443066853, guid: 49a5577f084654753921dce64e8d93b1, type: 3}
-  m_PrefabInstance: {fileID: 1828723654}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2050685227 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 38335279662569219, guid: 34d3f526198dae440bb2ce6005d86055, type: 3}
@@ -39871,6 +39843,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cad1de938876482eb40970e6a05b5f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapDoor
+  levelManager: {fileID: 0}
   zone2SpawnPoint: {fileID: 374652251}
   interactRange: 3
   cameraController: {fileID: 0}

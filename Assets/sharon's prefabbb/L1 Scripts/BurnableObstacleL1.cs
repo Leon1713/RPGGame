@@ -5,9 +5,7 @@ using UnityEngine.Events;
 
 /// <summary>
 /// Attach to burnable puzzle obstacles (vines, wooden barricades, cobwebs).
-/// Dissolves every BurnDissolve material under the visual root from 0 to 1,
-/// shrinks any parts that use a different material, disables the collider
-/// half-way through, then hides the obstacle.
+/// Transitions the BurnDissolve material from 0 to 1 and disables the collider.
 /// </summary>
 public class BurnableObstacleL1 : Puzzle
 {
@@ -18,13 +16,10 @@ public class BurnableObstacleL1 : Puzzle
     [Header("References")]
     [Tooltip("The obstacle collider to disable when burned")]
     [SerializeField] private Collider obstacleCollider;
-    [Tooltip("Root of the visible meshes. Leave empty if this object already contains them.")]
     [SerializeField] private GameObject visualRoot;
     [Tooltip("Optional sound or particle effect spawned while burning")]
     [SerializeField] private ParticleSystem fireParticles;
 
-    [Header("Parts without the dissolve shader")]
-    [Tooltip("Shrink meshes that do not use BurnDissolve (e.g. leaves) so they still vanish smoothly")]
     [SerializeField] private bool shrinkOtherParts = true;
 
     [Header("Events")]
@@ -48,7 +43,7 @@ public class BurnableObstacleL1 : Puzzle
             if (r is ParticleSystemRenderer) continue;
 
             bool hasDissolve = false;
-            foreach (Material m in r.materials)   // per-object copies
+            foreach (Material m in r.materials)
             {
                 if (m != null && m.HasProperty(DissolveAmountId))
                 {
@@ -78,9 +73,6 @@ public class BurnableObstacleL1 : Puzzle
         }
     }
 
-    /// <summary>
-    /// Triggered by fire attacks, torches, or external puzzle triggers
-    /// </summary>
     public void Ignite()
     {
         Debug.Log($"[Burnable] Ignite called on {name}");
@@ -120,7 +112,6 @@ public class BurnableObstacleL1 : Puzzle
                 }
             }
 
-            // Disable physical collision half-way through the burn
             if (progress >= 0.5f && obstacleCollider != null && obstacleCollider.enabled)
             {
                 obstacleCollider.enabled = false;

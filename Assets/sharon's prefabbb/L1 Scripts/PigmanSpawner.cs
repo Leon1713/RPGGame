@@ -4,9 +4,9 @@ using UnityEngine.AI;
 public class PigmanSpawner : MonoBehaviour
 {
     [SerializeField] GameObject pigmanPrefab;
-    [SerializeField] Transform spawnPoint;   // empty object placed on the path
+    [SerializeField] Transform spawnPoint;
     [SerializeField] Transform player;
-    [SerializeField] Transform[] waypoints;  // points along the path
+    [SerializeField] Transform[] waypoints;
 
     void Start()
     {

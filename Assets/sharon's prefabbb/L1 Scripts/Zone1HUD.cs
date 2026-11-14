@@ -3,12 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Minimal HUD for Zone 1 (tutorial area).
-/// Combines the Level2HUD pattern (element label + toast) with fade-out control hints.
-/// Any script can call Zone1HUD.ShowToast("..."), Zone1HUD.SetObjective("..."),
-/// Zone1HUD.OnMoveUsed(), Zone1HUD.OnAttackUsed(), etc.
-/// </summary>
 public class Zone1HUD : MonoBehaviour
 {
     public static Zone1HUD Instance { get; private set; }
@@ -17,7 +11,7 @@ public class Zone1HUD : MonoBehaviour
     public TMP_Text elementLabel;
     public TMP_Text objectiveLabel;
     public TMP_Text toastLabel;
-    public TMP_Text hintsLabel;          // single text element holding all 4 hints
+    public TMP_Text hintsLabel;
     public Image elementIcon;
 
     [Header("Element icons (optional)")]
@@ -79,7 +73,6 @@ public class Zone1HUD : MonoBehaviour
             }
         }
 
-        // Hint fade
         UpdateHintFade(move);
         UpdateHintFade(attack);
         UpdateHintFade(element);
@@ -154,7 +147,6 @@ public class Zone1HUD : MonoBehaviour
         toastRoutine = null;
     }
 
-    // ---------- Hint triggers (call from player input) ----------
     public static void OnMoveUsed()      => Instance?.MarkUsed(Instance.move);
     public static void OnAttackUsed()    => Instance?.MarkUsed(Instance.attack);
     public static void OnElementCycled() => Instance?.MarkUsed(Instance.element);
@@ -171,7 +163,7 @@ public class Zone1HUD : MonoBehaviour
     {
         if (Instance == null) return;
         Instance.interact.alpha = 0f;
-        Instance.interact.used = true;   // ← add this to lock it at 0
+        Instance.interact.used = true;
     }
 
     void MarkUsed(HintState h)

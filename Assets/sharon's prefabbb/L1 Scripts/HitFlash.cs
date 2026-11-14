@@ -11,9 +11,9 @@ public class HitFlash : MonoBehaviour
     [SerializeField] float duration = 0.15f;
 
     [Header("Fire flash")]
-    [SerializeField] Color fireFlashColor = new Color(1f, 0.4f, 0.1f);   // orange
+    [SerializeField] Color fireFlashColor = new Color(1f, 0.4f, 0.1f);
     [SerializeField] float fireDuration = 0.25f;
-    [SerializeField] bool fireOnly = false;   // if true, only flash on fire damage
+    [SerializeField] bool fireOnly = false;
 
     HealthComponent health;
     TagSystem tags;

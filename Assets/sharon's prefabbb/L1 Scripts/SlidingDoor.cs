@@ -4,11 +4,11 @@ using UnityEngine;
 public class SlidingDoor : MonoBehaviour
 {
     [Header("Door Settings")]
-    public Vector3 openOffset = new Vector3(0, -5, 0);   // how far to slide
+    public Vector3 openOffset = new Vector3(0, -5, 0);
     public float slideSpeed = 1f;
 
     [Header("Requirements")]
-    public List<L1Brazier> braziers; // Drag all 3 braziers here in the Inspector
+    public List<L1Brazier> braziers;
 
     Vector3 closedPos;
     Vector3 openPos;
@@ -28,18 +28,17 @@ public class SlidingDoor : MonoBehaviour
         }
     }
 
-    // Hook this up to each brazier's OnLit event
     public void CheckBraziers()
     {
         foreach (L1Brazier brazier in braziers)
         {
             if (brazier == null || !brazier.IsLit)
             {
-                return; // At least one brazier is still out, so stop here
+                return;
             }
         }
 
-        Open(); // All braziers are lit!
+        Open();
     }
 
     public void Open()
