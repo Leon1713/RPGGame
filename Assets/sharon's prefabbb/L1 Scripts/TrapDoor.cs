@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class TrapDoor : MonoBehaviour
 {
+    public Level1Manager levelManager;
     public Transform zone2SpawnPoint;
     public float interactRange = 3f;
     public CameraController cameraController;   // drag your CameraController here
@@ -17,6 +18,9 @@ public class TrapDoor : MonoBehaviour
         // Auto-find camera controller if not assigned
         if (cameraController == null)
             cameraController = FindFirstObjectByType<CameraController>();
+
+        if (levelManager == null)
+            levelManager = FindFirstObjectByType<Level1Manager>();
     }
 
     void Update()
@@ -62,6 +66,11 @@ public class TrapDoor : MonoBehaviour
 
         // Extra safety: clear the hint text after 1 frame
         Invoke(nameof(ClearHint), 0.1f);
+
+        if (levelManager != null)
+            levelManager.OnTrapDoorEntered();
+        else
+            Debug.LogWarning("TrapDoor has no Level1Manager reference");
     }
 
     void ClearHint()

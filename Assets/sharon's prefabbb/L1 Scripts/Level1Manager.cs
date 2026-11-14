@@ -35,6 +35,7 @@ public class Level1Manager : MonoBehaviour
 
     // State tracking
     int phase1Killed;
+    int vinesBurned;
     int phase3Killed;
     int braziersLit;
     bool phase1Complete, phase2Complete, phase3Complete;
@@ -131,15 +132,12 @@ public class Level1Manager : MonoBehaviour
 
     public void OnVineBurned()
     {
+        Debug.Log($"OnVineBurned called. phase={currentPhase}, vinesBurned={vinesBurned + 1}/{vines.Length}");
+
         if (currentPhase != Phase.Vines) return;
 
-        int burnedCount = 0;
-        foreach (var vine in vines)
-        {
-            if (vine != null && !vine.gameObject.activeSelf) burnedCount++;
-        }
-
-        if (burnedCount >= vines.Length && !phase2Complete)
+        vinesBurned++;
+        if (vinesBurned >= vines.Length && !phase2Complete)
         {
             phase2Complete = true;
             StartPhase3();
@@ -172,12 +170,20 @@ public class Level1Manager : MonoBehaviour
         CheckPhase3Complete();
     }
 
+    int CountLit()
+    {
+        int n = 0;
+        foreach (var b in braziers)
+            if (b != null && b.IsLit) n++;
+        return n;
+    }  
+
     void CheckPhase3Complete()
     {
         if (phase3Complete) return;
 
         bool allPigmenDead = isAllDead(pigmans03);
-        bool allBraziersLit = braziersLit >= braziers.Length;
+        bool allBraziersLit = CountLit() >= braziers.Length;
 
         if (allPigmenDead && allBraziersLit)
         {
