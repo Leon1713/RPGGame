@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.UI;
 
 /// <summary>
@@ -18,11 +20,12 @@ public static class Level2Builder
     const string RootName = "Level2_FrozenLake";
     const string MatFolder = "Assets/Material/Level2";
     const string DataFolder = "Assets/Scripts/Level2/Data";
+    const string PigmanFsmPrefabPath = "Assets/prefabs/Pigman_FSM_Test.prefab";
 
     static int groundLayer, interLayer, enemyLayer;
     static Material snowMat, rockMat, stoneMat, enemyMat, orbMat, waterIceMat, deepWaterMat, iceBlockMat, emberMat;
     static PhysicsMaterial icePhys;
-    static GameObject firePrefab, pigmanModel;
+    static GameObject firePrefab, pigmanModel, pigmanFsmPrefab;
     static RuntimeAnimatorController pigmanController;
     static LocomotionData enemyLoco;
 
@@ -132,8 +135,10 @@ public static class Level2Builder
         // ---------- Zone 3: Pigmen + thin (thawing) ice ----------
         Transform g1 = Group(enemies.gameObject, "Bank2_Pigmen");
         g1.gameObject.AddComponent<EnemyGroup>();
-        Enemy(g1, "LakePigman_A", new Vector3(-4f, 1f, 32.5f), 7f, 7f);
-        Enemy(g1, "LakePigman_B", new Vector3(4f, 1f, 32.5f), 7f, 7f);
+        PigmanEnemy(g1, "LakePigman_A", new Vector3(-4f, 0f, 32.5f),
+            new[] { new Vector3(-5.5f, 0f, 32.5f), new Vector3(-1.5f, 0f, 32.5f) }, 9f, 12f);
+        PigmanEnemy(g1, "LakePigman_B", new Vector3(4f, 0f, 32.5f),
+            new[] { new Vector3(5.5f, 0f, 32.5f), new Vector3(1.5f, 0f, 32.5f) }, 9f, 12f);
 
         Transform thin = Group(water.gameObject, "Z3_ThinIce");
         float[] xs = { 0f, 1f, 2f, 1f, 0f, -1f, 0f };
@@ -200,6 +205,13 @@ public static class Level2Builder
 
         // ---------- HUD ----------
         BuildHUD(root.transform);
+
+        // ---------- NavMesh ----------
+        NavMeshSurface navSurface = env.gameObject.AddComponent<NavMeshSurface>();
+        navSurface.collectObjects = CollectObjects.Children;
+        navSurface.layerMask = 1 << groundLayer;
+        navSurface.BuildNavMesh();
+        SaveNavMeshAsset(navSurface);
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         Selection.activeGameObject = root;
@@ -394,6 +406,77 @@ public static class Level2Builder
         flame.SetActive(lit);
         l.enabled = lit;
         return br;
+    }
+
+    static PigmanFSMController PigmanEnemy(Transform parent, string name, Vector3 pos, Vector3[] patrolPoints, float sightRange, float loseRange)
+    {
+        if (pigmanFsmPrefab == null)
+        {
+            PigmanFSMTestPrefabBuilder.CreateTestPrefab();
+            pigmanFsmPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PigmanFsmPrefabPath);
+        }
+
+        GameObject e = pigmanFsmPrefab != null
+            ? (GameObject)PrefabUtility.InstantiatePrefab(pigmanFsmPrefab, parent)
+            : new GameObject(name);
+        e.name = name;
+        e.transform.position = pos;
+        e.transform.rotation = Quaternion.Euler(0f, 180f, 0f); // face the player coming from -Z
+        e.layer = enemyLayer;
+
+        HealthComponent hp = e.GetComponent<HealthComponent>();
+        if (hp == null) hp = e.AddComponent<HealthComponent>();
+        hp.mustSpecifyElementToDamage = true; // <- weak to ICE only
+        hp.specifiedElementToDamage = GameplayTags.Element.frost;
+        SerializedObject hso = new SerializedObject(hp);
+        hso.FindProperty("maxHealth").floatValue = 60f;
+        hso.FindProperty("currentHealth").floatValue = 60f;
+        hso.ApplyModifiedPropertiesWithoutUndo();
+
+        LocomotionController lc = e.GetComponent<LocomotionController>();
+        if (lc != null)
+            lc.groundLayer = (1 << groundLayer) | (1 << interLayer) | 1;
+
+        PigmanFSMController fsm = e.GetComponent<PigmanFSMController>();
+        if (fsm == null) fsm = e.AddComponent<PigmanFSMController>();
+
+        Transform wpRoot = e.transform.Find("PatrolWayPoints");
+        if (wpRoot == null)
+        {
+            GameObject wpGo = new GameObject("PatrolWayPoints");
+            wpGo.transform.SetParent(e.transform, false);
+            wpRoot = wpGo.transform;
+        }
+        for (int i = wpRoot.childCount - 1; i >= 0; i--)
+            Object.DestroyImmediate(wpRoot.GetChild(i).gameObject);
+
+        List<Transform> wps = new List<Transform>();
+        if (patrolPoints != null)
+        {
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                GameObject wp = new GameObject("WP_" + i);
+                wp.transform.SetParent(wpRoot, false);
+                wp.transform.position = patrolPoints[i];
+                wps.Add(wp.transform);
+            }
+        }
+
+        SerializedObject fso = new SerializedObject(fsm);
+        fso.FindProperty("sightRange").floatValue = sightRange;
+        fso.FindProperty("sightAngle").floatValue = 180f;
+        fso.FindProperty("loseRange").floatValue = loseRange;
+        InputBroker ib = Object.FindFirstObjectByType<InputBroker>();
+        if (ib != null)
+            fso.FindProperty("player").objectReferenceValue = ib.transform;
+
+        SerializedProperty wpProp = fso.FindProperty("waypoints");
+        wpProp.arraySize = wps.Count;
+        for (int i = 0; i < wps.Count; i++)
+            wpProp.GetArrayElementAtIndex(i).objectReferenceValue = wps[i];
+
+        fso.ApplyModifiedPropertiesWithoutUndo();
+        return fsm;
     }
 
     static Level2EnemyAI Enemy(Transform parent, string name, Vector3 pos, float detect, float leash)
@@ -646,6 +729,12 @@ public static class Level2Builder
         firePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VFXPACK_FIRE_WALLCOEUR/Prefab/VFX_Fire.prefab");
         pigmanModel = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Packs/Pigman/Models/PigmanAnimated.fbx");
         pigmanController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Packs/Pigman/test_scene/controller.controller");
+        pigmanFsmPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PigmanFsmPrefabPath);
+        if (pigmanFsmPrefab == null)
+        {
+            PigmanFSMTestPrefabBuilder.CreateTestPrefab();
+            pigmanFsmPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PigmanFsmPrefabPath);
+        }
 
         string locoPath = DataFolder + "/L2_EnemyLocomotion.asset";
         enemyLoco = AssetDatabase.LoadAssetAtPath<LocomotionData>(locoPath);
@@ -690,5 +779,24 @@ public static class Level2Builder
     static void EnsureFolder(string parent, string child)
     {
         if (!AssetDatabase.IsValidFolder(parent + "/" + child)) AssetDatabase.CreateFolder(parent, child);
+    }
+
+    static void SaveNavMeshAsset(NavMeshSurface navSurface)
+    {
+        if (navSurface == null || navSurface.navMeshData == null) return;
+        string scenePath = navSurface.gameObject.scene.path;
+        if (string.IsNullOrEmpty(scenePath)) return;
+
+        string sceneDir = System.IO.Path.GetDirectoryName(scenePath).Replace("\\", "/");
+        string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+        EnsureFolder(sceneDir, sceneName);
+
+        string assetPath = sceneDir + "/" + sceneName + "/NavMesh-" + navSurface.gameObject.name + ".asset";
+        if (AssetDatabase.LoadAssetAtPath<NavMeshData>(assetPath) != null)
+            AssetDatabase.DeleteAsset(assetPath);
+
+        AssetDatabase.CreateAsset(navSurface.navMeshData, assetPath);
+        AssetDatabase.SaveAssets();
+        EditorUtility.SetDirty(navSurface);
     }
 }

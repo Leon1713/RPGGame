@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -65,6 +67,11 @@ public class PigmanFSMController : MonoBehaviour
     [SerializeField] private float destroyDelay = 2.0f;
     public UnityEvent onDefeated;
 
+    [Header("Level 2 / Elemental Feedback")]
+    [SerializeField] private Color hurtFlash = new Color(0.55f, 0.9f, 1f);
+    [SerializeField] private Color immuneFlash = new Color(0.45f, 0.45f, 0.45f);
+    [SerializeField, TextArea] private string immuneHint = "Immune! Lake Pigmen can only be hurt by FROST (press 3 / Q).";
+
     [Header("Debug")]
     [SerializeField] private bool debugLogs = false;
 
@@ -75,6 +82,8 @@ public class PigmanFSMController : MonoBehaviour
     private HealthComponent health;
     private Rigidbody rb;
     private Collider[] colliders;
+    private Renderer[] renderers;
+    private MaterialPropertyBlock mpb;
 
     private LocomotionData runtimeLocomotionData;
     private float baseMaxSpeed = 4.4f;
@@ -83,6 +92,9 @@ public class PigmanFSMController : MonoBehaviour
     private float nextAttackTime;
     private int waypointIndex;
     private string resumeStateName = States.Patrol;
+    private static bool immuneHintShown;
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int ColorId = Shader.PropertyToID("_Color");
     private readonly Dictionary<string, AnimatorControllerParameterType> animatorParamTypes =
         new Dictionary<string, AnimatorControllerParameterType>();
 
@@ -158,6 +170,9 @@ public class PigmanFSMController : MonoBehaviour
         health = GetComponent<HealthComponent>();
         rb = GetComponent<Rigidbody>();
         colliders = GetComponentsInChildren<Collider>(true);
+        renderers = GetComponentsInChildren<Renderer>(true);
+        mpb = new MaterialPropertyBlock();
+        immuneHintShown = false;
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -171,6 +186,12 @@ public class PigmanFSMController : MonoBehaviour
             GameObject playerObj = GameObject.FindWithTag("Player");
             if (playerObj != null)
                 player = playerObj.transform;
+            else
+            {
+                InputBroker ib = FindFirstObjectByType<InputBroker>();
+                if (ib != null)
+                    player = ib.transform;
+            }
         }
 
         if (waypoints != null)
@@ -206,7 +227,10 @@ public class PigmanFSMController : MonoBehaviour
             health.onDeath += HandleDeath;
 
         if (tags != null)
+        {
             tags.onTagAdded += HandleTagAdded;
+            tags.onTagIncrement += HandleTagAdded;
+        }
     }
 
     private void OnDisable()
@@ -215,7 +239,10 @@ public class PigmanFSMController : MonoBehaviour
             health.onDeath -= HandleDeath;
 
         if (tags != null)
+        {
             tags.onTagAdded -= HandleTagAdded;
+            tags.onTagIncrement -= HandleTagAdded;
+        }
     }
 
     private void OnDestroy()
@@ -355,6 +382,66 @@ public class PigmanFSMController : MonoBehaviour
         if (tag == GameplayTags.State.hit && !IsDead)
         {
             SetAnimTrigger(hitTriggerParam);
+
+            resumeStateName = States.Chase;
+            if (FSM.CurrentState != null &&
+                (FSM.CurrentState.m_StateName == States.Patrol || FSM.CurrentState.m_StateName == States.Return))
+            {
+                FSM.ChangeState(States.Chase);
+            }
+
+            if (health != null)
+                StartCoroutine(CheckHitFeedback(health.CurrentHealth));
+        }
+    }
+
+    private IEnumerator CheckHitFeedback(float healthBefore)
+    {
+        yield return null; // damage is applied right after the hit tag in the same frame
+        if (IsDead || health == null) yield break;
+
+        if (health.CurrentHealth < healthBefore)
+        {
+            StartCoroutine(FlashRenderers(hurtFlash));
+        }
+        else if (health.mustSpecifyElementToDamage)
+        {
+            StartCoroutine(FlashRenderers(immuneFlash));
+            if (!immuneHintShown && !string.IsNullOrEmpty(immuneHint))
+            {
+                immuneHintShown = true;
+                Level2HUD.Show(immuneHint, 4f);
+            }
+        }
+    }
+
+    private IEnumerator FlashRenderers(Color c)
+    {
+        if (renderers == null || mpb == null) yield break;
+
+        mpb.Clear();
+        mpb.SetColor(BaseColorId, c);
+        mpb.SetColor(ColorId, c);
+        ApplyFlashPropertyBlock(mpb);
+
+        yield return new WaitForSeconds(0.12f);
+
+        mpb.Clear();
+        ApplyFlashPropertyBlock(mpb);
+    }
+
+    private void ApplyFlashPropertyBlock(MaterialPropertyBlock block)
+    {
+        foreach (Renderer r in renderers)
+        {
+            if (r == null || r is ParticleSystemRenderer)
+                continue;
+            if (!(r is SkinnedMeshRenderer) && !(r is MeshRenderer))
+                continue;
+            if (r.gameObject.name.IndexOf("Shell", StringComparison.OrdinalIgnoreCase) >= 0)
+                continue;
+
+            r.SetPropertyBlock(block);
         }
     }
 
@@ -438,7 +525,8 @@ public class PigmanFSMController : MonoBehaviour
         if (Vector3.Angle(transform.forward, toPlayer) > sightAngle * 0.5f)
             return false;
 
-        if (Physics.Raycast(eye, toPlayer.normalized, out RaycastHit hit, sightRange, sightObstructionMask, QueryTriggerInteraction.Ignore))
+        int mask = sightObstructionMask & ~(1 << gameObject.layer);
+        if (Physics.Raycast(eye, toPlayer.normalized, out RaycastHit hit, sightRange, mask, QueryTriggerInteraction.Ignore))
         {
             return hit.transform == player || hit.transform.IsChildOf(player);
         }
@@ -497,6 +585,14 @@ public class PigmanFSMController : MonoBehaviour
     public void TriggerDestroyAfterDelay()
     {
         Destroy(gameObject, destroyDelay);
+    }
+
+    /// <summary>Called by WaterHazard when the Pigman falls into the lake.</summary>
+    public void Drown()
+    {
+        if (IsDead) return;
+        HandleDeath();
+        Level2HUD.Show("A Pigman sank into the freezing lake!", 2.5f);
     }
 
     private void HandleDeath()

@@ -25,6 +25,8 @@ public class WaterHazard : MonoBehaviour
         {
             Level2EnemyAI ai = other.GetComponentInParent<Level2EnemyAI>();
             if (ai != null) ai.Drown();
+            PigmanFSMController pigman = other.GetComponentInParent<PigmanFSMController>();
+            if (pigman != null) pigman.Drown();
         }
     }
 }
