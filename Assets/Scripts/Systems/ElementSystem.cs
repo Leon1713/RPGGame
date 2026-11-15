@@ -98,6 +98,9 @@ public class ElementSystem : MonoBehaviour
 
     private void Update()
     {
+        if (tags.has(GameplayTags.State.dead))
+            return;
+
         if (syncedElementTag != currentSelectedElement || (tags != null && !string.IsNullOrEmpty(currentSelectedElement) && !tags.has(currentSelectedElement)))
         {
             SyncElementTags();

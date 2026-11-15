@@ -61,6 +61,8 @@ public class OrientationController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (tagSystem.has(GameplayTags.State.dead))
+            return;
         if (IsRangeWeaponEquipped())
         {
             UpdateRangeIKOrientation();

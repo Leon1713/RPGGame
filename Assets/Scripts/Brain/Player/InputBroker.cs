@@ -51,15 +51,14 @@ public class InputBroker : MonoBehaviour
         {
             camController?.nextCamera();
         }
+        if (player.GetComponent<TagSystem>().has(GameplayTags.State.dead))
+            return;
+
         if(canChangeWeapon && (Input.GetAxis("Mouse ScrollWheel") > 0f || Input.GetAxis("Mouse ScrollWheel") < 0f))
         {
             canChangeWeapon = false;
             weapon.nextWeapon();
             Invoke("ResetWeaponChanging",1f);
-        }
-        if(Input.GetKeyDown(KeyCode.X))
-        {
-            Time.timeScale = 0.01f;
         }
         if (InputSystem.actions["Player/Attack"].WasPressedThisFrame())
         {

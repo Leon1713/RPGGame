@@ -18,6 +18,8 @@ public class PlayerHUDController : MonoBehaviour
     public TagSystem playerTags;
     public HealthComponent playerHealthComponent;
 
+    public float lerpAmt;
+
     public void UpdateHealthFill()
     {
         float maxPerHeartFill = playerHealthComponent.MaxHealth / hearts.Length;
@@ -26,6 +28,7 @@ public class PlayerHUDController : MonoBehaviour
        {
             float heartsFill = (playerHealthComponent.CurrentHealth - maxPerHeartFill * i)/ maxPerHeartFill;
             hearts[i].transform.GetChild(3).GetComponent<Image>().fillAmount = heartsFill;
+            hearts[i].transform.GetChild(2).GetComponent<Image>().fillAmount = Mathf.Lerp(hearts[i].transform.GetChild(2).GetComponent<Image>().fillAmount, heartsFill, lerpAmt * Time.deltaTime);
 
        }
 

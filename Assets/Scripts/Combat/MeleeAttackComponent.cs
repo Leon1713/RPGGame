@@ -462,8 +462,4 @@ public class MeleeAttackComponent : MonoBehaviour
         Gizmos.DrawRay(origin, forward * reach);
     }
 
-    private void OnDrawGizmosSelected()
-    {
-        DrawGizmoPreview(transform);
-    }
 }

@@ -1,26 +1,47 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
 [RequireComponent(typeof(Rigidbody))]
 public class MovingPlatform : MonoBehaviour
 {
+    public Vector3 chainReturn;
+
+    public bool isPartOfChain;
+    int previousDirCache;
     private float dx, dy, dz;
     public bool isPowered;
+
+    public bool onlyWaitStartEnd;
+
+    public int startIndex;
+    public int endIndex;
     Transform target;
     public Transform[] waypoints;
 
-    public Transform entity;
+    public List<Transform> entityList;
+
+    public MovingPlatform[] platformChain; // just for fun
+
     Rigidbody rb;
     private LocomotionController entityMotor;
     private Rigidbody entityRb;
 
     public float speed;
 
+    public float waitBeforeChangeInSecond;
+    public float waitTimer;
+
     int current;
+
+    int direction = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        chainReturn = this.transform.position;
+        entityList = new List<Transform>();
+        waitTimer = waitBeforeChangeInSecond;
         rb = GetComponent<Rigidbody>();
         rb.isKinematic = true;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -42,43 +63,50 @@ public class MovingPlatform : MonoBehaviour
         {
             t.parent = null;
         }
+
+        previousDirCache = direction;
     }
 
     public void carry(bool x = true, bool y = true, bool z = true)
     {
-        if (entity == null)
+        if (entityList.Count == 0)
+        {
+            entityMotor = null;
+            entityRb = null;
             return;
+        }
 
         Vector3 posDelta = new Vector3(x ? dx : 0f, y ? dy : 0f, z ? dz : 0f);
         Vector3 platformVel = Time.fixedDeltaTime > 0f ? posDelta / Time.fixedDeltaTime : Vector3.zero;
 
-        if (entityMotor == null && entity != null)
+        foreach(Transform entity in entityList)
         {
-            entity.TryGetComponent(out entityMotor);
-        }
-
-        if (entityMotor != null)
-        {
-            entityMotor.SetPlatformVelocity(platformVel);
-        }
-        else
-        {
-            if (entityRb == null && entity != null)
+            if (entity != null && entity.TryGetComponent(out LocomotionController motor))
             {
-                entity.TryGetComponent(out entityRb);
+                motor.SetPlatformVelocity(platformVel);
             }
-            if (entityRb != null)
+            else
             {
-                if (entityRb.isKinematic)
+                if (entity != null)
                 {
-                    entityRb.MovePosition(entityRb.position + posDelta);
+                   if(entity.TryGetComponent(out Rigidbody eb))
+                    {
+                        entityRb = eb;
+                    }
                 }
-                else
+                if (entityRb != null)
                 {
-                    entityRb.linearVelocity = new Vector3(
-                        x ? platformVel.x : entityRb.linearVelocity.x,
-                        y && Mathf.Abs(platformVel.y) > 0.0001f ? platformVel.y : entityRb.linearVelocity.y,
-                        z ? platformVel.z : entityRb.linearVelocity.z);
+                    if (entityRb.isKinematic)
+                    {
+                        entityRb.MovePosition(entityRb.position + posDelta);
+                    }
+                    else
+                    {
+                        entityRb.linearVelocity = new Vector3(
+                            x ? platformVel.x : entityRb.linearVelocity.x,
+                            y && Mathf.Abs(platformVel.y) > 0.0001f ? platformVel.y : entityRb.linearVelocity.y,
+                            z ? platformVel.z : entityRb.linearVelocity.z);
+                    }
                 }
             }
         }
@@ -86,7 +114,7 @@ public class MovingPlatform : MonoBehaviour
 
     public void moveTowards(Vector3 pos)
     {
-        if (!isPowered)
+        if (!isPowered && !isPartOfChain)
         {
             dx = 0f;
             dy = 0f;
@@ -103,22 +131,83 @@ public class MovingPlatform : MonoBehaviour
 
     private void Update()
     {
-        if (!isPowered)
+        if (!isPowered && !isPartOfChain)
         {
             dx = 0f;
             dy = 0f;
             dz = 0f;
         }
+        else
+        {
+            foreach(MovingPlatform p in platformChain)
+            {
+                p.isPowered = isPowered;
+            }
+        }
     }
 
     private void FixedUpdate()
     {
+        if (!isPowered && !isPartOfChain)
+            return;
+        else if(!isPowered)
+        {
+            moveTowards(chainReturn);
+            carry();
+            return;
+        }
         if (waypoints != null && waypoints.Length > 0 && target != null)
         {
             if (Vector3.Distance(rb.position, target.position) < 0.05f)
             {
-                current = (current + 1) % waypoints.Length;
-                target = waypoints[current];
+                if (direction != 0)
+                    previousDirCache = direction;
+
+                if (!onlyWaitStartEnd)
+                {
+                    direction = 0;
+                    if (waitTimer > 0)
+                    {
+                        waitTimer -= Time.fixedDeltaTime;
+                        return;
+                    }
+                    else
+                    {
+                        waitTimer = waitBeforeChangeInSecond;
+                    }
+                }
+                else if(onlyWaitStartEnd)
+                {
+                    if (waypoints[startIndex] == target || waypoints[endIndex] == target)
+                    {
+                        direction = 0;
+                        if (waitTimer > 0)
+                        {
+                            waitTimer -= Time.fixedDeltaTime;
+                            return;
+                        }
+                        else
+                        {
+                            waitTimer = waitBeforeChangeInSecond;
+
+                        }
+                    }
+                }
+                direction = previousDirCache;
+
+                if(current == waypoints.Length - 1)
+                {
+                    direction = -1;
+                }
+                else if(current == 0)
+                {
+                    direction = 1;
+                }
+                if(waypoints.Length > 1)
+                {
+                    current += direction;
+                    target = waypoints[current];
+                }
             }
             moveTowards(target.position);
         }
@@ -127,37 +216,46 @@ public class MovingPlatform : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (entity == null)
+        if(entityList.IndexOf(other.gameObject.transform) == -1 && other.TryGetComponent<LocomotionController>(out LocomotionController controller))
         {
-            TryAttachEntity(other);
+            entityList.Add(other.gameObject.transform);
         }
     }
 
     private void OnTriggerStay(Collider other)
     {
-        if (entity == null)
-        {
-            TryAttachEntity(other);
-        }
     }
 
     private void TryAttachEntity(Collider other)
     {
-        if (other.gameObject.TryGetComponent<LocomotionController>(out LocomotionController motor))
-        {
-            entity = other.transform;
-            entityMotor = motor;
-            entityRb = motor.rigidBody != null ? motor.rigidBody : other.GetComponent<Rigidbody>();
-        }
+        
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (entity != null && entity.gameObject == other.gameObject)
+        if(entityList.IndexOf(other.gameObject.transform) > -1)
         {
-            entity = null;
-            entityMotor = null;
-            entityRb = null;
+            entityList.Remove(other.gameObject.transform);
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (waypoints.Length <= 0)
+            return;
+
+        foreach(Transform t in waypoints)
+        {
+            MeshFilter meshFilter = GetComponentInParent<MeshFilter>();
+
+            if (meshFilter == null || meshFilter.sharedMesh == null)
+                return;
+
+            Gizmos.color = Color.green;
+            Gizmos.matrix = t.localToWorldMatrix;
+
+            Gizmos.DrawWireMesh(meshFilter.sharedMesh);
+        }
+        
     }
 }

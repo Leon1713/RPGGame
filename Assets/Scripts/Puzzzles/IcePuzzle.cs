@@ -38,7 +38,6 @@ public class IcePuzzle : Puzzle
 
     private void Awake()
     {
-        DamageData damageData = new DamageData(20, GameplayTags.Element.fire);
         tags = GetComponent<TagSystem>();
         if(!tags.has(defaultState))
         {
@@ -55,7 +54,6 @@ public class IcePuzzle : Puzzle
         tags.onTagAdded += OnHandleTagAdded;
         tags.onTagIncrement += OnHandleTagAdded;
 
-        OnDamaged(damageData);
 
     }
 

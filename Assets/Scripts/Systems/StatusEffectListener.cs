@@ -29,6 +29,8 @@ public class StatusEffectListener : MonoBehaviour
     private readonly Dictionary<string, Coroutine> activeRoutines = new Dictionary<string, Coroutine>();
 
     public Action<string> onStatusTick;
+    public Action<string> onHitStun;
+    public Action<IReadOnlyList<Transform>> onThunderChained;
 
     private void Awake()
     {
@@ -136,15 +138,19 @@ public class StatusEffectListener : MonoBehaviour
     private void ChainThunderToNearby()
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, thunderChainRadius, enemyLayerMask);
+        List<Transform> chainedTargets = new List<Transform>();
 
         foreach (Collider col in hits)
         {
             if (col.gameObject == gameObject) continue;
 
+            bool wasChained = false;
+
             // Optional chain damage
             if (thunderChainDamage > 0f && col.TryGetComponent<HealthComponent>(out var neighborHealth))
             {
                 neighborHealth.TakeDamage(new DamageData(thunderChainDamage, GameplayTags.Element.none, gameObject));
+                wasChained = true;
             }
 
             // Apply stun to nearby enemies that aren't protected by an active shield
@@ -154,8 +160,19 @@ public class StatusEffectListener : MonoBehaviour
                 if (!isShielded)
                 {
                     neighborTags.add(GameplayTags.StatusEffect.stunned);
+                    wasChained = true;
                 }
             }
+
+            if (wasChained && !chainedTargets.Contains(col.transform))
+            {
+                chainedTargets.Add(col.transform);
+            }
+        }
+
+        if (chainedTargets.Count > 0)
+        {
+            onThunderChained?.Invoke(chainedTargets);
         }
     }
 

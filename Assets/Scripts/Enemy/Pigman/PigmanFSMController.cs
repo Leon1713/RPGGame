@@ -173,6 +173,14 @@ public class PigmanFSMController : MonoBehaviour
                 player = playerObj.transform;
         }
 
+        if (waypoints != null)
+        {
+            foreach (Transform t in Waypoints)
+            {
+                t.parent = null;
+            }
+        }
+
         // Decouple NavMeshAgent from Transform: NavMeshAgent computes paths only,
         // while LocomotionController moves the Rigidbody and OrientationController rotates it.
         agent.updatePosition = false;
@@ -459,7 +467,10 @@ public class PigmanFSMController : MonoBehaviour
 
         TagSystem playerTags = player.GetComponent<TagSystem>();
         if (playerTags != null)
+        {
             playerTags.add(GameplayTags.State.hit);
+            playerTags.add(GameplayTags.State.hit_anim);
+        }
 
         IKnockbackable knockbackable = player.GetComponent<IKnockbackable>();
         if (knockbackable != null)

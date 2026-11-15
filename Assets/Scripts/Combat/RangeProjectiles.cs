@@ -27,6 +27,11 @@ public class RangeProjectiles : MonoBehaviour
 
             if(hit.collider.GetComponentInParent<IDamageable>() != null)
             {
+                if(hit.collider.GetComponent<TagSystem>() != null)
+                {
+                    if(!hit.collider.GetComponent<TagSystem>().has(GameplayTags.State.hit))
+                    hit.collider.GetComponent<TagSystem>().add(GameplayTags.State.hit);
+                }
                 hit.collider.GetComponentInParent<IDamageable>().TakeDamage(data);
             }
             if(hit.collider.gameObject.layer != LayerMask.NameToLayer("projectile.noCollision"))

@@ -248,6 +248,9 @@ public class LocomotionController : MonoBehaviour, IKnockbackable
 
     private void FixedUpdate()
     {
+        if (tags.has(GameplayTags.State.dead))
+            return;
+
         checkJump();
         isGrounded = isGround();
 
@@ -375,5 +378,11 @@ public class LocomotionController : MonoBehaviour, IKnockbackable
         {
             isJumping = false;
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.purple;
+        Gizmos.DrawLine(this.gameObject.transform.position, this.gameObject.transform.position + this.gameObject.transform.forward.normalized * 10f);
     }
 }

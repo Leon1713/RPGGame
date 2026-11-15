@@ -33,6 +33,7 @@ public class HealthComponent : MonoBehaviour, IDamageable
         // 2. Apply damage to health
         if (damageToHP > 0f)
         {
+            
             // Check if the damage element is allowed
             if (mustSpecifyElementToDamage && damage.element != specifiedElementToDamage)
             {

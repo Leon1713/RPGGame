@@ -25,6 +25,8 @@ public class RangeComponent : MonoBehaviour
     public float cooldownTimer;
     public float bufferTimer;
     public float durationTimer;
+    [Header("Offset")]
+    public float heightOffset;
 
     public bool isHitScan;
 
@@ -58,7 +60,7 @@ public class RangeComponent : MonoBehaviour
 
     public void performAttack()
     {
-        Vector3 projectileDir = target.position - exit.position;
+        Vector3 projectileDir = (target.position + Vector3.up * heightOffset) - exit.position;
         // send element + damage to arrow
         GameObject bolt = GameObject.Instantiate(boltPrefab);
         bolt.transform.position = exit.position;

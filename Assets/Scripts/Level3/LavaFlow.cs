@@ -19,6 +19,6 @@ public class LavaFlow : MonoBehaviour
             Time.time * speedY
         );
 
-        lavaRenderer.material.mainTextureOffset = offset;
+        lavaRenderer.material.SetVector("_TextureOffset", offset);    
     }
 }
