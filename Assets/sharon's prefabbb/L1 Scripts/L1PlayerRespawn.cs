@@ -18,7 +18,6 @@ public class L1PlayerRespawn : MonoBehaviour
     {
         health = GetComponent<HealthComponent>();
 
-        // Auto-find spawn point if not assigned
         if (startPoint == null)
         {
             var spawn = GameObject.FindWithTag("PlayerSpawn");
@@ -30,7 +29,6 @@ public class L1PlayerRespawn : MonoBehaviour
     void OnEnable()  { if (health != null) health.onDeath += OnDeath; }
     void OnDisable() { if (health != null) health.onDeath -= OnDeath; }
 
-    // Called externally (e.g. by a CheckpointTrigger) — remembered for future use
     public void SetCheckpoint(Vector3 position)
     {
         Checkpoint = position;

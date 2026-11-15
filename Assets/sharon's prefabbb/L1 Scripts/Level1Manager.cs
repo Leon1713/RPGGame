@@ -13,28 +13,25 @@ public class Level1Manager : MonoBehaviour
     public Phase currentPhase = Phase.Intro;
 
     [Header("Phase 1 — First Pigmen")]
-    public TrapDoor trapDoor; // reveals after phase 1 pigmen die
+    public TrapDoor trapDoor;
     public PigmanFSMController[] pigmans01;
     [Header("Phase 2 — Vines")]
-    public BurnableObstacleL1[] vines;     // drag all vines here
-    public GameObject vineGateDoor;        // door that opens when all vines burn
+    public BurnableObstacleL1[] vines;
 
     [Header("Phase 3 — Second Pigmen + Braziers")]
-    public L1Brazier[] braziers;           // drag all 3 braziers here
-    public GameObject finalDoor;           // door that opens when phase 3 is complete
+    public L1Brazier[] braziers;
+    public GameObject finalDoor;
     public PigmanFSMController[] pigmans03;
 
     [Header("Next Level")]
-    public string nextLevelSceneName = "Zone2_Cave";   // or use a teleport point
-    public Transform nextLevelSpawnPoint;               // alternative: teleport instead of scene load
+    public string nextLevelSceneName = "Zone2_Cave";
+    public Transform nextLevelSpawnPoint;
 
     [Header("Optional VFX")]
     public GameObject doorOpenVfx;
 
-
-
-    // State tracking
     int phase1Killed;
+    int vinesBurned;
     int phase3Killed;
     int braziersLit;
     bool phase1Complete, phase2Complete, phase3Complete;
@@ -131,15 +128,12 @@ public class Level1Manager : MonoBehaviour
 
     public void OnVineBurned()
     {
+        Debug.Log($"OnVineBurned called. phase={currentPhase}, vinesBurned={vinesBurned + 1}/{vines.Length}");
+
         if (currentPhase != Phase.Vines) return;
 
-        int burnedCount = 0;
-        foreach (var vine in vines)
-        {
-            if (vine != null && !vine.gameObject.activeSelf) burnedCount++;
-        }
-
-        if (burnedCount >= vines.Length && !phase2Complete)
+        vinesBurned++;
+        if (vinesBurned >= vines.Length && !phase2Complete)
         {
             phase2Complete = true;
             StartPhase3();
@@ -151,12 +145,6 @@ public class Level1Manager : MonoBehaviour
         currentPhase = Phase.PigmenAndBraziers;
         Zone1HUD.SetObjective("Defeat the enemies and light the braziers");
         Zone1HUD.ShowToast("The room ahead stirs with movement...", 4f);
-
-        if (vineGateDoor != null)
-        {
-            vineGateDoor.SetActive(false);   // or play an animation
-            SpawnVfx(vineGateDoor.transform.position);
-        }
     }
 
     // =========================================
@@ -172,12 +160,20 @@ public class Level1Manager : MonoBehaviour
         CheckPhase3Complete();
     }
 
+    int CountLit()
+    {
+        int n = 0;
+        foreach (var b in braziers)
+            if (b != null && b.IsLit) n++;
+        return n;
+    }  
+
     void CheckPhase3Complete()
     {
         if (phase3Complete) return;
 
         bool allPigmenDead = isAllDead(pigmans03);
-        bool allBraziersLit = braziersLit >= braziers.Length;
+        bool allBraziersLit = CountLit() >= braziers.Length;
 
         if (allPigmenDead && allBraziersLit)
         {
@@ -202,11 +198,10 @@ public class Level1Manager : MonoBehaviour
 
         if (finalDoor != null)
         {
-            finalDoor.SetActive(false);   // or play an animation
+            finalDoor.SetActive(false);
             SpawnVfx(finalDoor.transform.position);
         }
 
-        // Optional: load next scene after a delay
         Invoke(nameof(LoadNextLevel), 3f);
     }
 

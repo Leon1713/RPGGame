@@ -1,18 +1,12 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Standalone Fire-only Brazier.
-/// - FIRE attack lights it.
-/// - Triggers UnityEvents (like SlidingDoor.Open) when lit.
-/// Put the collider on the "Interactables" layer.
-/// </summary>
 public class L1Brazier : Puzzle
 {
     [Header("State")]
     public bool startLit = false;
     public bool fireLights = true;
-    [Tooltip("Relights by itself after this many seconds of being put out. 0 = stays out")]
+    [Tooltip("Relights by itself after this many seconds of being put out.")]
     public float relightAfterSeconds = 0f;
 
     [Header("Visuals")]

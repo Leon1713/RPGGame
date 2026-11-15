@@ -1,10 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Reads input and drives the player's melee combat.
-/// Element switching is already handled by ElementSystem.Update() (Q + 1-4 keys),
-/// so this script only handles melee attacks and tutorial hint triggers.
-/// </summary>
 [RequireComponent(typeof(InputHandler))]
 [RequireComponent(typeof(MeleeAttackComponent))]
 public class PlayerCombatController : MonoBehaviour
@@ -43,7 +38,6 @@ public class PlayerCombatController : MonoBehaviour
     {
         if (input.getMouseButtonThisFrame(0))
         {
-            // Don't melee if fire element is equipped (let the beam handle it)
             if (elements != null && elements.currentSelectedElement == GameplayTags.Element.fire)
                 return;
 
@@ -59,7 +53,6 @@ public class PlayerCombatController : MonoBehaviour
         }
     }
 
-    // Just triggers the tutorial hint fade — ElementSystem handles the actual switching
     void HandleElementHintTrigger()
     {
         if (logHintEvents && !firstElement)
