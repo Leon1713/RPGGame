@@ -75,4 +75,15 @@ public class HealthComponent : MonoBehaviour, IDamageable
         onDeath?.Invoke();
         Debug.Log($"{gameObject.name} died.");
     }
+
+    public void ResetHealth()
+    {
+        float oldHealth = currentHealth;
+        currentHealth = maxHealth;
+        if (tags != null && tags.has(GameplayTags.State.dead))
+        {
+            tags.removeStack(GameplayTags.State.dead);
+        }
+        onHealthChanged?.Invoke(oldHealth, currentHealth);
+    }
 }

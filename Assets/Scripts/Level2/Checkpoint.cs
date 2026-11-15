@@ -13,11 +13,16 @@ public class Checkpoint : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        PlayerRespawn r = other.GetComponentInParent<PlayerRespawn>();
-        if (r == null) return;
         Vector3 p = spawnPoint != null ? spawnPoint.position : transform.position;
         p.y = Mathf.Max(p.y, 0.5f);
-        r.SetCheckpoint(p);
+
+        PlayerRespawn r = other.GetComponentInParent<PlayerRespawn>();
+        Level3PlayerRespawn r3 = other.GetComponentInParent<Level3PlayerRespawn>();
+        if (r == null && r3 == null) return;
+
+        if (r != null) r.SetCheckpoint(p);
+        if (r3 != null) r3.SetCheckpoint(p);
+
         if (!used && !string.IsNullOrEmpty(message)) Level2HUD.Show(message, 1.5f);
         used = true;
     }

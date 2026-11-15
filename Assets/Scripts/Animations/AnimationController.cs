@@ -58,6 +58,13 @@ public class AnimationController : MonoBehaviour
             aimRig.weight = 1;
             animator.SetBool("isHitStun", false);
         }
+        else if (tags == GameplayTags.State.dead)
+        {
+            isDead = false;
+            animator.SetBool("isDead", false);
+            animator.SetLayerWeight(animator.GetLayerIndex("Aim layer"), 1);
+            aimRig.weight = 1;
+        }
     }
     private void Start()
     {
