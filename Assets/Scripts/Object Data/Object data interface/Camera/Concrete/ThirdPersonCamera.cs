@@ -59,6 +59,25 @@ public class ThirdPersonCamera : CameraData
     [Tooltip("Whether the character automatically rotates to match camera aim while aiming.")]
     public bool rotateCharacterWhenAiming = true;
 
+    [Header("Crosshair (Aim Mode)")]
+    [Tooltip("Show a screen-center crosshair while holding the aim key in third-person mode.")]
+    public bool showCrosshairWhenAiming = true;
+
+    [Tooltip("Primary color of the aim crosshair.")]
+    public Color crosshairColor = new Color(1f, 1f, 1f, 0.9f);
+
+    [Tooltip("Length of each crosshair tick mark in pixels.")]
+    public float crosshairSize = 10f;
+
+    [Tooltip("Thickness of each crosshair tick mark in pixels.")]
+    public float crosshairThickness = 2f;
+
+    [Tooltip("Gap from the center of the screen to each tick mark in pixels.")]
+    public float crosshairGap = 6f;
+
+    [Tooltip("Draw a center dot inside the crosshair.")]
+    public bool showCenterDot = true;
+
     [Header("Whisker Collision System")]
     [Tooltip("Layers the camera will collide with (excludes Player, UI, and Ignore Raycast by default).")]
     public LayerMask collisionLayers = ~((1 << 2) | (1 << 5) | (1 << 7));
@@ -141,6 +160,9 @@ public class ThirdPersonCamera : CameraData
     [System.NonSerialized] private Vector3 currentShoulderOffset;
     [System.NonSerialized] private Vector3 shoulderOffsetVelocity;
     [System.NonSerialized] private float fovVelocity;
+
+    public bool IsAiming => isAiming;
+    public float AimWeight => aimWeight;
 
     private static readonly RaycastHit[] s_HitBuffer = new RaycastHit[16];
 
