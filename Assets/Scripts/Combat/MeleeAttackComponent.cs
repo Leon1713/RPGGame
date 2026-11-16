@@ -192,6 +192,7 @@ public class MeleeAttackComponent : MonoBehaviour
         if (!CanAttack()) return false;
 
         isAttacking = true;
+        GameAudioManager.PlayMeleeAttack();
         animator.SetBool("isAttack", isAttacking);
         durationTimer = attackDuration;
         cooldownTimer = attackCooldown;

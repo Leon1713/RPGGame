@@ -44,6 +44,7 @@ public class PigmanAttackState : PigmanState
         {
             pigman.NextAttackTime = Time.time + pigman.AttackCooldown;
             SetAnimTrigger(pigman.AttackTriggerParam);
+            GameAudioManager.PlayEnemyAttack();
 
             pigman.DealDamageToPlayer();
 

@@ -212,6 +212,7 @@ public class DragonBoss : MonoBehaviour
     {
         Debug.Log(">> Melee Attack");
         animator.SetBool("IsMeleeAttack", true);
+        GameAudioManager.PlayEnemyAttack();
         if (playerInAttackRange)
         {
             BossGameManager.instance.player.GetComponent<HealthComponent>().TakeDamage(new DamageData(meleeAttackDamage, GameplayTags.Element.none, gameObject));
@@ -248,6 +249,7 @@ public class DragonBoss : MonoBehaviour
     {
         Debug.Log(">> Ranged Attack");
         animator.SetBool("IsRangeAttack", true);
+        GameAudioManager.PlayEnemyAttack();
         rangeFire.SetActive(true);
     }
 
@@ -324,6 +326,7 @@ public class DragonBoss : MonoBehaviour
         {
             isAlive = false;
             Debug.Log(">> " + name + " died");
+            GameAudioManager.PlayEnemyDeath();
             animator.SetBool("IsDead", true);
             animator.SetBool("IsMeleeAttack", false);
             animator.SetBool("IsRangeAttack", false);
@@ -332,6 +335,8 @@ public class DragonBoss : MonoBehaviour
             BossGameManager.instance.GameWin();
             return;
         }
+
+        GameAudioManager.PlayEnemyHit();
 
         float healthPercentage = currentHealth / totalHealth;
 

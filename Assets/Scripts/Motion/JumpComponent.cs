@@ -179,6 +179,7 @@ public class JumpComponent : MonoBehaviour
             cooldownTimer = cooldown;
         }
 
+        GameAudioManager.PlayJump();
         CleanupActiveState();
         return true;
     }

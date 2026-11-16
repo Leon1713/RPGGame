@@ -38964,6 +38964,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3107230749316017699, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
   m_PrefabInstance: {fileID: 1047934453}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1049875372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1049875374}
+  - component: {fileID: 1049875373}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1049875373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049875372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90687e8ac72d6734db36c4b1a7fef683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioManager
+  persistAcrossScenes: 0
+  backgroundMusic: {fileID: 8300000, guid: da9ab4efeac01854b892c76f1760c517, type: 3}
+  musicVolume: 0.5
+  loopMusic: 1
+  footstepSfx: {fileID: 8300000, guid: 00e991ddda6dd1c4e844debb3ef83c2d, type: 3}
+  footstepVolume: 0.6
+  footstepInterval: 0.4
+  jumpSfx: {fileID: 0}
+  jumpVolume: 0.8
+  meleeAttackSfx: {fileID: 8300000, guid: 8e30608848b01a74ebf309b63441c1c6, type: 3}
+  rangedAttackSfx: {fileID: 8300000, guid: 51e6cc456b59b9b40b0abca3579c41da, type: 3}
+  attackVolume: 0.85
+  orbCollectSfx: {fileID: 0}
+  orbCollectVolume: 0.9
+  enemyAttackSfx: {fileID: 8300000, guid: 8e30608848b01a74ebf309b63441c1c6, type: 3}
+  enemyHitSfx: {fileID: 8300000, guid: 628c6ec10f8ec1d488c4020e9b13802a, type: 3}
+  enemyDeathSfx: {fileID: 8300000, guid: 6395fd95a0a34374999969b9d69c7f54, type: 3}
+  enemyVolume: 0.312
+--- !u!4 &1049875374
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049875372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -24.93867, y: -0, z: -35.35941}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1052228866 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3107230749316017699, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
@@ -70773,3 +70835,4 @@ SceneRoots:
   - {fileID: 138246101}
   - {fileID: 1471193495}
   - {fileID: 451328355}
+  - {fileID: 1049875374}

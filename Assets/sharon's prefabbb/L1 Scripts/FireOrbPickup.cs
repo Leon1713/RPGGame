@@ -62,6 +62,7 @@ public class FireOrbPickup : MonoBehaviour
         if (collectSfx != null)
             AudioSource.PlayClipAtPoint(collectSfx, transform.position);
 
+        GameAudioManager.PlayOrbCollect();
         onCollected.Invoke();
         gameObject.SetActive(false);
     }

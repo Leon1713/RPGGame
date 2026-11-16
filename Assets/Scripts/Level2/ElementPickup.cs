@@ -58,6 +58,7 @@ public class ElementPickup : MonoBehaviour
 
         if (!string.IsNullOrEmpty(pickupMessage)) Level2HUD.Show(pickupMessage, 5f);
         if (collectVFX != null) Instantiate(collectVFX, transform.position, Quaternion.identity);
+        GameAudioManager.PlayOrbCollect();
         onCollected.Invoke();
         gameObject.SetActive(false);
     }

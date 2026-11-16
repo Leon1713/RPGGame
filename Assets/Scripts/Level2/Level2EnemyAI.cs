@@ -159,6 +159,7 @@ public class Level2EnemyAI : MonoBehaviour
         attacking = true;
         nextAttackTime = Time.time + attackCooldown;
         SetTrigger(attackTrigger);
+        GameAudioManager.PlayEnemyAttack();
 
         float t = 0f;
         while (t < attackWindup)
@@ -208,6 +209,7 @@ public class Level2EnemyAI : MonoBehaviour
         if (health.CurrentHealth < healthBefore)
         {
             SetTrigger(hitTrigger);
+            GameAudioManager.PlayEnemyHit();
             StartCoroutine(Flash(hurtFlash));
         }
         else
@@ -245,6 +247,7 @@ public class Level2EnemyAI : MonoBehaviour
     {
         if (IsDead) return;
         IsDead = true;
+        GameAudioManager.PlayEnemyDeath();
         StopAllCoroutines();
         motor.setMoveDir(Vector3.zero);
         SetBool(walkBool, false);

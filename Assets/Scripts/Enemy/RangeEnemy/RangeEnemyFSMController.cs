@@ -328,6 +328,7 @@ public class RangeEnemyFSMController : MonoBehaviour
         if (tag == GameplayTags.State.hit && !IsDead)
         {
             SetAnimTrigger(hitTriggerParam);
+            GameAudioManager.PlayEnemyHit();
         }
     }
 
@@ -456,6 +457,7 @@ public class RangeEnemyFSMController : MonoBehaviour
 
     public void ShootProjectile()
     {
+        GameAudioManager.PlayEnemyAttack();
         // TODO: Spawn/fire projectile from firePoint towards player
         GameObject proj = GameObject.Instantiate(projectilePrefab);
         if(proj.TryGetComponent<RangeProjectiles>(out RangeProjectiles projectile))
@@ -492,6 +494,7 @@ public class RangeEnemyFSMController : MonoBehaviour
             return;
 
         IsDead = true;
+        GameAudioManager.PlayEnemyDeath();
         onDefeated?.Invoke();
         FSM.ChangeState(States.Dead);
     }

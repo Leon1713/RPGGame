@@ -382,6 +382,7 @@ public class PigmanFSMController : MonoBehaviour
         if (tag == GameplayTags.State.hit && !IsDead)
         {
             SetAnimTrigger(hitTriggerParam);
+            GameAudioManager.PlayEnemyHit();
 
             resumeStateName = States.Chase;
             if (FSM.CurrentState != null &&
@@ -601,6 +602,7 @@ public class PigmanFSMController : MonoBehaviour
             return;
 
         IsDead = true;
+        GameAudioManager.PlayEnemyDeath();
         onDefeated?.Invoke();
         FSM.ChangeState(States.Dead);
     }

@@ -49,6 +49,15 @@ public class RangeComponent : MonoBehaviour
         cooldownTimer = coolDown;
         tagRequirements.ApplyActiveTags(tags);
 
+        if (TryGetComponent<InputBroker>(out _) || CompareTag("Player"))
+        {
+            GameAudioManager.PlayRangedAttack();
+        }
+        else
+        {
+            GameAudioManager.PlayEnemyAttack();
+        }
+
         if(animator != null)
         {
             animator.SetBool("isShooting", true);
