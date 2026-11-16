@@ -338,9 +338,6 @@ public class LocomotionController : MonoBehaviour, IKnockbackable
         setForce(velocityChange, ForceMode.VelocityChange);
     }
 
-    /// <summary>
-    /// Applies jump gravity and vertical jump impulse while updating ground/jump buffer state.
-    /// </summary>
     public void PerformJump(float initialJumpVelocity, float gravity, bool clearGroundedState = true)
     {
         setCustomGravity(Vector3.down * gravity);

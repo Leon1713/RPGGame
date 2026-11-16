@@ -1,16 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Self-contained gameplay component managing melee attack activation, cooldowns, durations,
-/// input buffering, animation event relay, cone+sphere hit detection, and Gameplay Tag state.
-/// </summary>
 [RequireComponent(typeof(TagSystem))]
 public class MeleeAttackComponent : MonoBehaviour
 {
     [Header("Damage & Element")]
     public float baseDamage = 20f;
-    [Tooltip("Fallback element tag used only when no ElementSystem or active element.* tag is present.")]
     public string fallbackElementTag = GameplayTags.Element.none;
 
     [Header("Hitbox Shape")]
@@ -23,7 +18,7 @@ public class MeleeAttackComponent : MonoBehaviour
     public float targetKnockbackSpeed = 5f;
     public float attackerRecoilSpeed = 10f;
 
-    [Header("Timing & Input Buffering")]
+    [Header("Timers Config")]
     public float attackCooldown = 0.4f;
     public float attackDuration = 0.2f;
     public float inputBufferTime = 0.2f;
@@ -32,7 +27,6 @@ public class MeleeAttackComponent : MonoBehaviour
     public string animationTrigger = "Attack";
 
     [Header("VFX")]
-    [Tooltip("Optional slash particle effect played when the melee attack starts. Auto-resolved from child ParticleSystems if left empty.")]
     public ParticleSystem slashVFX;
 
     [Header("Gameplay Tag Requirements")]
@@ -128,10 +122,6 @@ public class MeleeAttackComponent : MonoBehaviour
         CleanupActiveAttack();
     }
 
-    /// <summary>
-    /// Requests a melee attack. If the attack cannot activate immediately (e.g., on cooldown),
-    /// buffers the request for <see cref="inputBufferTime"/> seconds.
-    /// </summary>
     public void RequestAttack()
     {
         if (TryStartAttack())
@@ -223,16 +213,13 @@ public class MeleeAttackComponent : MonoBehaviour
         }
         else
         {
-            // Fallback when no CombatAnimationRelay is present on the character
+            // no anim relay, trigger hit immediately
             PerformAttack();
         }
 
         return true;
     }
 
-    /// <summary>
-    /// Resolves the active element from the authoritative ElementSystem, falling back to TagSystem.
-    /// </summary>
     public string GetActiveElement()
     {
         if (elementSystem != null && !string.IsNullOrEmpty(elementSystem.currentSelectedElement))
@@ -252,9 +239,6 @@ public class MeleeAttackComponent : MonoBehaviour
         return string.IsNullOrEmpty(fallbackElementTag) ? GameplayTags.Element.none : fallbackElementTag;
     }
 
-    /// <summary>
-    /// Executes sphere + cone hit detection and applies tags, knockback, and damage via interfaces.
-    /// </summary>
     public void PerformAttack()
     {
         if (slashVFX != null)
@@ -324,7 +308,7 @@ public class MeleeAttackComponent : MonoBehaviour
                 }
             }
 
-            // Deliver DamageData via IDamageable (covers HealthComponent, Puzzle subclasses, etc.)
+            // apply damage via IDamageable
             if (col.TryGetComponent<IDamageable>(out var directDamageable) && damagedInCurrentSwing.Add(directDamageable))
             {
                 directDamageable.TakeDamage(damage);

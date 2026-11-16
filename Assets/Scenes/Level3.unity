@@ -14431,6 +14431,37 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 581041787}
   m_SourcePrefab: {fileID: 100100000, guid: 3428782a51991144a81a7258b05f48fb, type: 3}
+--- !u!1 &289996012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 289996013}
+  m_Layer: 6
+  m_Name: Aimpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &289996013
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289996012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.14, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 514211986}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &293053795
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15023,7 +15054,7 @@ GameObject:
   - component: {fileID: 305682855}
   - component: {fileID: 305682854}
   - component: {fileID: 305682853}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CP1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17722,6 +17753,9 @@ PrefabInstance:
     - {fileID: 8671998331634065918, guid: c6f69e1fa9e7432478b7d30208e3d7a3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2535877707379115143, guid: c6f69e1fa9e7432478b7d30208e3d7a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 289996013}
     - targetCorrespondingSourceObject: {fileID: 6983751669665251902, guid: c6f69e1fa9e7432478b7d30208e3d7a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1245076844}
@@ -21446,7 +21480,7 @@ MonoBehaviour:
   durationTimer: 0
   heightOffset: 1
   isHitScan: 1
-  exit: {fileID: 514211986}
+  exit: {fileID: 289996013}
   target: {fileID: 1758410377}
   tagRequirements:
     requiredTags: []
@@ -33915,7 +33949,7 @@ GameObject:
   - component: {fileID: 893963483}
   - component: {fileID: 893963482}
   - component: {fileID: 893963481}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CP1 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38646,6 +38680,9 @@ PrefabInstance:
     - {fileID: 8671998331634065918, guid: c6f69e1fa9e7432478b7d30208e3d7a3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2535877707379115143, guid: c6f69e1fa9e7432478b7d30208e3d7a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1220778668}
     - targetCorrespondingSourceObject: {fileID: 6983751669665251902, guid: c6f69e1fa9e7432478b7d30208e3d7a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2078181146}
@@ -43522,6 +43559,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75e6b59520a4fbac4b4f56387746d4d0, type: 3}
+--- !u!1 &1220778667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1220778668}
+  m_Layer: 6
+  m_Name: Aimpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1220778668
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1220778667}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1004905405}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1222935068
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53770,7 +53838,7 @@ GameObject:
   - component: {fileID: 1595656317}
   - component: {fileID: 1595656316}
   - component: {fileID: 1595656315}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CP1 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54741,7 +54809,7 @@ GameObject:
   - component: {fileID: 1634534697}
   - component: {fileID: 1634534696}
   - component: {fileID: 1634534695}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CP1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54934,7 +55002,7 @@ GameObject:
   - component: {fileID: 1642401600}
   - component: {fileID: 1642401599}
   - component: {fileID: 1642401598}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CP1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64214,7 +64282,7 @@ GameObject:
   - component: {fileID: 1973040744}
   - component: {fileID: 1973040743}
   - component: {fileID: 1973040742}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: CP1 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

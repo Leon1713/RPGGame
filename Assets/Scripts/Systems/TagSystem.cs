@@ -138,11 +138,7 @@ public class TagSystem : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Hierarchical tag check: returns true if an exact match exists OR any active child tag
-    /// starts with "<paramref name="tagOrPrefix"/>." using ordinal comparison.
-    /// Does not alter exact-match <see cref="has(string)"/> semantics.
-    /// </summary>
+    // checks exact tag or any child tag starting with "tagOrPrefix."
     public bool hasHierarchical(string tagOrPrefix)
     {
         if (string.IsNullOrEmpty(tagOrPrefix)) return false;
@@ -163,10 +159,7 @@ public class TagSystem : MonoBehaviour
         return false;
     }
 
-    /// <summary>
-    /// Deterministically returns the lexicographically smallest (Ordinal) active tag matching the given hierarchy prefix,
-    /// or <see cref="string.Empty"/> if no matching tag is active.
-    /// </summary>
+    // returns the first sorted active tag matching prefix
     public string getActiveTagWithPrefix(string prefix)
     {
         if (string.IsNullOrEmpty(prefix)) return string.Empty;
@@ -193,30 +186,14 @@ public class TagSystem : MonoBehaviour
     }
 }
 
-/// <summary>
-/// Reusable, serializable tag condition rules for gameplay components.
-/// Separates activation eligibility (<see cref="requiredTags"/>, <see cref="blockingTags"/>)
-/// from active interruption (<see cref="interruptTags"/>) and reference-counted active state tags (<see cref="tagsAddedWhileActive"/>).
-/// </summary>
 [Serializable]
 public struct TagRequirements
 {
-    [Tooltip("All of these tags must be present on the TagSystem to activate.")]
     public List<string> requiredTags;
-
-    [Tooltip("If any of these tags are present on the TagSystem, activation is blocked.")]
     public List<string> blockingTags;
-
-    [Tooltip("If any of these tags are present or added while active, the active behaviour is interrupted.")]
     public List<string> interruptTags;
-
-    [Tooltip("Tags added to the TagSystem when activated and reference-count removed when deactivated/interrupted.")]
     public List<string> tagsAddedWhileActive;
 
-    /// <summary>
-    /// Evaluates activation eligibility. Returns false if TagSystem is null.
-    /// Evaluates ONLY requiredTags and blockingTags (interruptTags are evaluated while active).
-    /// </summary>
     public bool CanActivate(TagSystem tags)
     {
         if (tags == null) return false;
@@ -234,9 +211,6 @@ public struct TagRequirements
         return true;
     }
 
-    /// <summary>
-    /// Evaluates whether an active behaviour should be interrupted based on interruptTags.
-    /// </summary>
     public bool ShouldInterrupt(TagSystem tags)
     {
         if (tags == null || interruptTags == null || interruptTags.Count == 0)
@@ -247,9 +221,6 @@ public struct TagRequirements
         return tags.hasAny(interruptTags);
     }
 
-    /// <summary>
-    /// Checks if a newly added tag triggers an interruption.
-    /// </summary>
     public bool IsInterruptTag(string tag)
     {
         if (string.IsNullOrEmpty(tag) || interruptTags == null || interruptTags.Count == 0)
@@ -260,9 +231,6 @@ public struct TagRequirements
         return interruptTags.Contains(tag);
     }
 
-    /// <summary>
-    /// Applies tagsAddedWhileActive using reference-counted addAll.
-    /// </summary>
     public void ApplyActiveTags(TagSystem tags)
     {
         if (tags == null || tagsAddedWhileActive == null || tagsAddedWhileActive.Count == 0)
@@ -273,9 +241,6 @@ public struct TagRequirements
         tags.addAll(tagsAddedWhileActive);
     }
 
-    /// <summary>
-    /// Removes tagsAddedWhileActive using reference-counted removeAll (never removeStack).
-    /// </summary>
     public void RemoveActiveTags(TagSystem tags)
     {
         if (tags == null || tagsAddedWhileActive == null || tagsAddedWhileActive.Count == 0)

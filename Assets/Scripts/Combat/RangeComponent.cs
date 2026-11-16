@@ -66,8 +66,10 @@ public class RangeComponent : MonoBehaviour
         bolt.transform.position = exit.position;
         bolt.transform.rotation = Quaternion.LookRotation(projectileDir.normalized);
         bolt.GetComponent<RangeProjectiles>().data = new DamageData(damage, GetActiveElement());
+        bolt.GetComponent<RangeProjectiles>().origin = (1 << this.gameObject.layer);
         //bolt.GetComponent<Rigidbody>().AddForce(projectileSpeed  * projectileDir.normalized, ForceMode.Impulse);
         bolt.GetComponent<Rigidbody>().linearVelocity = (projectileSpeed * projectileDir.normalized) / bolt.GetComponent<Rigidbody>().mass;
+        
     }
 
     private void Update()

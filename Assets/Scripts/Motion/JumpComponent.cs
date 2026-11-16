@@ -1,18 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Self-contained gameplay component managing ground and air jump activation,
-/// jump physics calculation, cooldowns, input buffering, and Gameplay Tag restrictions.
-/// Replaces JumpAbility (AbilitySO) and Ground Jump.asset.
-/// </summary>
 [RequireComponent(typeof(LocomotionController))]
 [RequireComponent(typeof(TagSystem))]
 public class JumpComponent : MonoBehaviour
 {
-    [Header("Jump Parameters")]
-    [Tooltip("Number of allowed air jumps after leaving the ground (0 = ground jump only).")]
-    public int numJumps = 0;
+    [Header("Jump Settings")]
+    public int numJumps = 0; // 0 = ground jump only
     public float jumpHeight = 2.0f;
     public float timeToApex = 0.4f;
 
@@ -78,10 +72,6 @@ public class JumpComponent : MonoBehaviour
         CleanupActiveState();
     }
 
-    /// <summary>
-    /// Requests a jump. If the character cannot jump on this frame (e.g. slightly airborne before landing),
-    /// the request is buffered for <see cref="inputBufferTime"/> seconds.
-    /// </summary>
     public void RequestJump()
     {
         if (TryExecuteJump())
@@ -189,7 +179,6 @@ public class JumpComponent : MonoBehaviour
             cooldownTimer = cooldown;
         }
 
-        // Jump is an instant impulse; clean up any active-only tags immediately upon completion
         CleanupActiveState();
         return true;
     }

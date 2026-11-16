@@ -15,7 +15,7 @@ public class RangeProjectiles : MonoBehaviour
         Vector3 castDir = (nextPos - transform.position).normalized;
         Ray ray = new Ray(transform.position, castDir);
         Debug.Log(rb.linearVelocity);
-        if(Physics.SphereCast(ray, 0.2f, out RaycastHit hit, Mathf.Abs((nextPos - transform.position).magnitude), ~(1 << origin), QueryTriggerInteraction.Collide))
+        if(Physics.SphereCast(ray, 0.2f, out RaycastHit hit, Mathf.Abs((nextPos - transform.position).magnitude), ~origin, QueryTriggerInteraction.Collide))
         {
             if (hit.transform.gameObject == this.gameObject)
                 return;

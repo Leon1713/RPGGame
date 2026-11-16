@@ -473,8 +473,8 @@ MonoBehaviour:
   burnTickDamage: 5
   freezeDuration: 3
   stunDuration: 2
-  thunderChainRadius: 4
-  thunderChainDamage: 0
+  thunderChainRadius: 7.78
+  thunderChainDamage: 10
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -569,6 +569,9 @@ MonoBehaviour:
   onDefeated:
     m_PersistentCalls:
       m_Calls: []
+  hurtFlash: {r: 0.55, g: 0.9, b: 1, a: 1}
+  immuneFlash: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  immuneHint: Immune! Lake Pigmen can only be hurt by FROST (press 3 / Q).
   debugLogs: 0
 --- !u!1 &5933264603347993826
 GameObject:
